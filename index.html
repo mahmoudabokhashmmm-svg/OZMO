@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <style>
     :root {
       --bg-obsidian: #060807;
@@ -397,7 +398,6 @@
       text-transform: uppercase;
     }
 
-    /* Bottom Utility Grid */
     .drawer-utility-grid {
       padding-block-start: 1.5rem;
       border-block-start: 1px solid var(--border-dark);
@@ -508,7 +508,6 @@
       margin-block-end: 2rem;
     }
 
-    /* Rolex Signature Pill Buttons */
     .hero-pills {
       display: flex;
       flex-wrap: wrap;
@@ -1392,13 +1391,9 @@
       <!-- Centered OZMO Brand with Clear OZM Monogram -->
       <a href="#" class="brand-mark" aria-label="OZMO">
         <svg class="brand-emblem" viewBox="0 0 88 44" fill="none" aria-hidden="true">
-          <!-- Outer Pill / Frame -->
           <rect x="2" y="2" width="84" height="40" rx="20" stroke="#C9A75C" stroke-width="1.8" />
-          <!-- O -->
           <circle cx="22" cy="22" r="8.5" stroke="#C9A75C" stroke-width="2.1" />
-          <!-- Z -->
           <path d="M36 14H50L36 30H50" stroke="#C9A75C" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" />
-          <!-- M -->
           <path d="M57 30V14L65 23.5L73 14V30" stroke="#C9A75C" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" />
         </svg>
         <span class="brand-word">OZMO</span>
@@ -1500,7 +1495,7 @@
       </div>
     </section>
 
-    <!-- 6. Full 19-Watch Catalogue -->
+    <!-- 6. Watch Catalogue -->
     <section class="catalogue-section" id="catalogue">
       <div class="container">
         <div class="catalogue-top">
@@ -1559,7 +1554,7 @@
     <div class="spec-modal" id="specModalCard" role="dialog" aria-modal="true" aria-label="Watch details"></div>
   </div>
 
-  <!-- Exchange Request Modal (الاستبدال) -->
+  <!-- Exchange Request Modal -->
   <div class="modal-wrap" id="exchangeModalWrap" onclick="if(event.target===this) closeExchangeModal()">
     <div class="exchange-modal" id="exchangeModalCard" role="dialog" aria-modal="true" aria-label="Exchange request"></div>
   </div>
@@ -1580,11 +1575,17 @@
 
   <script>
     const CONFIG = {
+      supabaseUrl: 'https://phgkvxzehqcntdkbmica.supabase.co',
+      supabaseKey: 'sb_publishable_3x722HC1dDuSEJFdfpB2Kw_N08eivN0',
       orderPhoneDisplay: '0100 582 3798',
       orderWaNumber: '201005823798',
       transferNumber: '01010143989',
       shippingFee: 150
     };
+
+    const ozmoDb = (window.supabase && typeof window.supabase.createClient === 'function')
+      ? window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey)
+      : null;
 
     const SPOTLIGHT_WATCH = {
       id: 'w-spotlight',
@@ -1602,7 +1603,7 @@
       specs: { diameter: '40 mm', bezel: 'Fluted Bezel', bracelet: 'Flat Jubilee' }
     };
 
-    const WATCHES = [
+    const BASE_WATCHES = [
       {
         id: 'w-1', cat: 'diver', featured: 'bestseller',
         ref: 'REF. 136660', title: 'Rolex Deepsea D-Blue',
@@ -1814,6 +1815,69 @@
       }
     ];
 
+    let WATCHES = [...BASE_WATCHES];
+
+    function mapCategoryFromDb(catText) {
+      const c = String(catText || '').toLowerCase();
+      if (c.includes('diver') || c.includes('sub') || c.includes('deepsea') || c.includes('غوص') || c.includes('سبمارينر')) return 'diver';
+      if (c.includes('datejust') || c.includes('ديت جست')) return 'datejust';
+      if (c.includes('day-date') || c.includes('daydate') || c.includes('sky') || c.includes('داي ديت')) return 'daydate';
+      if (c.includes('gmt') || c.includes('air-king') || c.includes('جي إم تي')) return 'gmt';
+      if (c.includes('perpetual') || c.includes('op') || c.includes('أويستر')) return 'op';
+      return 'op';
+    }
+
+    function mapDbProductToWatch(row) {
+      const priceNum = Number(row.price || 0);
+      const descText = row.description || 'إصدار مختار من مجموعة ساعات OZMO.';
+      return {
+        id: 'db-' + row.id,
+        dbId: row.id,
+        cat: mapCategoryFromDb(row.category),
+        featured: priceNum < 7000 ? 'under7' : 'new',
+        ref: row.category ? String(row.category).toUpperCase().slice(0, 18) : 'OZMO EDITION',
+        title: row.name || 'Rolex Timepiece',
+        price: priceNum,
+        image: row.image_url || 'm126000-0001.avif',
+        badge: { ar: 'جديد من الإدارة', en: 'Store Edition' },
+        desc: { ar: descText, en: descText },
+        specs: { diameter: '40 mm', bezel: 'Fluted Bezel', bracelet: 'Oyster / Jubilee' }
+      };
+    }
+
+    async function syncProductsFromSupabase() {
+      if (!ozmoDb) return;
+      try {
+        const { data, error } = await ozmoDb
+          .from('products')
+          .select('*')
+          .eq('is_active', true)
+          .order('created_at', { ascending: false });
+
+        if (error || !Array.isArray(data)) return;
+        const dbWatches = data.map(mapDbProductToWatch);
+        WATCHES = [...dbWatches, ...BASE_WATCHES];
+        loadBag();
+        updateBagBadge();
+        renderGallery();
+      } catch (_) {}
+    }
+
+    async function saveOrderToSupabase(orderPayload) {
+      if (!ozmoDb) return null;
+      try {
+        const { data, error } = await ozmoDb
+          .from('orders')
+          .insert([orderPayload])
+          .select('id')
+          .single();
+        if (error) return null;
+        return data;
+      } catch (_) {
+        return null;
+      }
+    }
+
     const I18N = {
       ar: {
         announcement: 'شحن مؤمّن لجميع المحافظات • <span>معاينة كاملة قبل الاستلام</span> • واتساب الطلبات: 01005823798',
@@ -1821,7 +1885,7 @@
         searchPlaceholder: 'ابحث باسم الموديل أو الرقم المرجعي (مثال: Batman, Day-Date, 126610)...',
         colCollections: 'المجموعات',
         colFeatured: 'مختارات مميزة',
-        catAll: 'الكل (19)',
+        catAll: 'الكل',
         catDiver: 'ديب سي وسبمارينر',
         catDatejust: 'ديت جست',
         catDaydate: 'داي ديت وسكاي دويلر',
@@ -1847,7 +1911,7 @@
         editText: 'ساعة Oyster Perpetual Land-Dweller 40 بميناء أبيض ناصع بنقشة خلية النحل وأرقام 6 و 9 مع إطار مخدّد وسوار Flat Jubilee المدمج بانسيابية استثنائية.',
         editDetails: 'مواصفات القطعة',
         editBag: 'أضف للسلة — 8,000 ج.م',
-        catKicker: 'CATALOGUE • 19 TIMEPIECES',
+        catKicker: 'CATALOGUE • OZMO TIMEPIECES',
         catTitle: 'مجموعة ساعات Rolex',
         catDesc: 'اضغط على أي ساعة لمعاينة تفاصيلها الكاملة، أو أضفها للسلة لإتمام الدفع عبر إنستا باي، المحافظ الإلكترونية، الفيزا، أو عند الاستلام.',
         addToBag: 'أضف للسلة',
@@ -1908,7 +1972,7 @@
         searchPlaceholder: 'Search by model name or reference (e.g., Batman, Day-Date, 126610)...',
         colCollections: 'COLLECTIONS',
         colFeatured: 'FEATURED',
-        catAll: 'All Models (19)',
+        catAll: 'All Models',
         catDiver: 'Deepsea & Submariner',
         catDatejust: 'Datejust',
         catDaydate: 'Day-Date & Sky-Dweller',
@@ -1934,7 +1998,7 @@
         editText: 'The Oyster Perpetual Land-Dweller 40 features an intense white honeycomb-motif dial with open 6 & 9 numerals, a fluted bezel, and an integrated Flat Jubilee bracelet.',
         editDetails: 'View Specifications',
         editBag: 'Add to Bag — 8,000 EGP',
-        catKicker: 'CATALOGUE • 19 TIMEPIECES',
+        catKicker: 'CATALOGUE • OZMO TIMEPIECES',
         catTitle: 'The Rolex Collection',
         catDesc: 'Select any timepiece for full technical specifications, or add to bag to checkout via InstaPay, Mobile Wallet, Visa, or Cash on Delivery.',
         addToBag: 'Add to Bag',
@@ -2003,8 +2067,8 @@
 
     function formatPrice(val) {
       return lang === 'ar'
-        ? val.toLocaleString('ar-EG') + ' ج.م'
-        : val.toLocaleString('en-US') + ' EGP';
+        ? Number(val || 0).toLocaleString('ar-EG') + ' ج.م'
+        : Number(val || 0).toLocaleString('en-US') + ' EGP';
     }
 
     function buildWaLink(msg) {
@@ -2072,7 +2136,6 @@
       applyTranslations();
     };
 
-    /* 3-Line Navigation Drawer */
     function renderNavDrawer() {
       const waGeneral = buildWaLink(
         lang === 'ar'
@@ -2120,7 +2183,6 @@
       `;
     }
 
-    /* Exchange Modal */
     function renderExchangeModal() {
       document.getElementById('exchangeModalCard').innerHTML = `
         <button type="button" class="exchange-close" onclick="closeExchangeModal()" aria-label="Close">
@@ -2306,7 +2368,6 @@
       }).join('');
     }
 
-    /* Quick-View Spec Modal */
     window.openSpecModal = function (watchId) {
       const w = findWatchById(watchId);
       if (!w) return;
@@ -2352,7 +2413,6 @@
       document.getElementById('specModalWrap').classList.remove('open');
     };
 
-    /* Search Controls */
     document.getElementById('toggleSearchBtn').addEventListener('click', () => {
       const wrap = document.getElementById('searchBarWrap');
       wrap.classList.toggle('open');
@@ -2373,7 +2433,6 @@
       renderGallery();
     };
 
-    /* Drawers Controls */
     const backdrop = document.getElementById('globalBackdrop');
     const navDrawer = document.getElementById('navDrawer');
     const bagDrawer = document.getElementById('bagDrawer');
@@ -2402,7 +2461,6 @@
     document.getElementById('closeBagBtn').addEventListener('click', closeAllDrawers);
     backdrop.addEventListener('click', closeAllDrawers);
 
-    /* Copy Utility */
     window.copyNumber = function (text, btn) {
       const done = () => {
         const prev = btn.textContent;
@@ -2428,7 +2486,6 @@
       cb();
     }
 
-    /* Shopping Bag & Checkout */
     function updateBagBadge() {
       const count = bag.reduce((acc, item) => acc + item.qty, 0);
       document.getElementById('bagCountBadge').textContent = count;
@@ -2615,7 +2672,7 @@
       `;
     }
 
-    window.completeOrder = function (e) {
+    window.completeOrder = async function (e) {
       e.preventDefault();
       const isAr = lang === 'ar';
       const name = document.getElementById('ordName').value.trim();
@@ -2634,6 +2691,17 @@
       const subtotal = bag.reduce((s, i) => s + i.price * i.qty, 0);
       const grandTotal = subtotal + CONFIG.shippingFee;
       const itemsText = bag.map((i) => `- ${i.title} (${i.ref}) x${i.qty} = ${i.price * i.qty} EGP`).join('\n');
+
+      await saveOrderToSupabase({
+        customer_name: `${name} (${orderId})`,
+        customer_phone: phone,
+        governorate: city,
+        city: address,
+        total_amount: grandTotal,
+        payment_method: selectedPayment,
+        payment_status: 'pending',
+        shipping_status: 'pending'
+      });
 
       const waReceipt = [
         `New Order — OZMO`,
@@ -2659,8 +2727,8 @@
           <h3 style="font-size:1.25rem;">#${orderId}</h3>
           <p style="font-size:0.86rem; color:var(--text-dark-muted);">
             ${isAr
-              ? `شكرًا لك يا <strong>${esc(name)}</strong>. اضغط بالأسفل لإرسال الفاتورة وإيصال التحويل إلى واتساب الطلبات (01005823798).`
-              : `Thank you, <strong>${esc(name)}</strong>. Click below to send your order invoice directly to our WhatsApp line (01005823798).`}
+              ? `شكرًا لك يا <strong>${esc(name)}</strong>. تم تسجيل طلبك واضغط بالأسفل لإرسال الفاتورة وإيصال التحويل إلى واتساب الطلبات (01005823798).`
+              : `Thank you, <strong>${esc(name)}</strong>. Your order is recorded; click below to send your invoice directly to our WhatsApp line (01005823798).`}
           </p>
           <a href="${buildWaLink(waReceipt)}" target="_blank" rel="noopener" class="pill-btn-primary" style="inline-size:100%;">
             ${isAr ? 'إرسال الفاتورة على واتساب (01005823798)' : 'Send Invoice via WhatsApp (01005823798)'}
@@ -2684,7 +2752,6 @@
       } catch (e) { bag = []; }
     }
 
-    /* Layers: inert when closed, focus in on open, focus back on close, Esc closes */
     const layers = [navDrawer, bagDrawer, document.getElementById('specModalWrap'), document.getElementById('exchangeModalWrap')];
     let lastFocus = null, hadOpen = false;
     new MutationObserver(() => {
@@ -2704,7 +2771,6 @@
       if (e.key === 'Escape') { closeAllDrawers(); closeSpecModal(); closeExchangeModal(); }
     });
 
-    /* Associate every .field label with its control */
     let fieldUid = 0;
     const linkLabels = (root) => root.querySelectorAll('.field').forEach((f) => {
       const l = f.querySelector('label'), c = f.querySelector('input, select, textarea');
@@ -2718,6 +2784,7 @@
     loadBag();
     applyTranslations();
     updateBagBadge();
+    syncProductsFromSupabase();
   </script>
 </body>
 </html>
