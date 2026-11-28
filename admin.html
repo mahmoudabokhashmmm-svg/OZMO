@@ -178,11 +178,17 @@
       <h2>إعدادات المتجر</h2>
       <form id="settingsForm">
         <label for="setStoreName">اسم المتجر</label>
-        <input id="setStoreName" type="text" value="OZMO" />
+        <input id="setStoreName" type="text" value="OZMO" required />
+
         <label for="setShippingDefault">رسوم الشحن الافتراضية (EGP)</label>
-        <input id="setShippingDefault" type="number" min="0" value="70" />
-        <label for="setSupportPhone">رقم واتساب / دعم المتجر</label>
-        <input id="setSupportPhone" type="text" />
+        <input id="setShippingDefault" type="number" min="0" value="150" required />
+
+        <label for="setSupportPhone">رقم واتساب الطلبات والصور (مثال: 0100 582 3798)</label>
+        <input id="setSupportPhone" type="text" value="0100 582 3798" required />
+
+        <label for="setTransferNumber">رقم تحويل الأموال (InstaPay / محفظة إلكترونية)</label>
+        <input id="setTransferNumber" type="text" value="01010143989" required />
+
         <div class="check-row">
           <input id="setCodEnabled" type="checkbox" checked />
           <label for="setCodEnabled" style="margin: 0;">تفعيل الدفع عند الاستلام (COD)</label>
@@ -198,6 +204,6 @@
     </section>
   </div>
 
-  <script src="./admin.js?v=2"></script>
+  <script src="./admin.js?v=3"></script>
 </body>
 </html>
