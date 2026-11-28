@@ -34,6 +34,19 @@ const supabaseClient = (window.supabase && typeof window.supabase.createClient =
     })
   : null;
 
+let isLoadingAdmin = false;
+
+async function isCurrentUserAdmin(userId) {
+  if (!supabaseClient || !userId) return false;
+  const { data, error } = await supabaseClient
+    .from("profiles")
+    .select("role")
+    .eq("id", userId)
+    .maybeSingle();
+  if (error || !data) return false;
+  return data.role === "admin";
+}
+
 async function openAdminPanel() {
   loginMsg.classList.add("hidden");
   loginScreen.classList.add("hidden");
@@ -43,13 +56,29 @@ async function openAdminPanel() {
 }
 
 async function checkSessionOnce() {
-  if (!supabaseClient) return;
-  const { data } = await supabaseClient.auth.getSession();
-  if (data && data.session) {
+  if (!supabaseClient || isLoadingAdmin) return;
+  isLoadingAdmin = true;
+  try {
+    const { data } = await supabaseClient.auth.getSession();
+    const session = data && data.session;
+    if (!session || !session.user) {
+      adminApp.classList.add("hidden");
+      loginScreen.classList.remove("hidden");
+      return;
+    }
+
+    const allowed = await isCurrentUserAdmin(session.user.id);
+    if (!allowed) {
+      await supabaseClient.auth.signOut();
+      adminApp.classList.add("hidden");
+      loginScreen.classList.remove("hidden");
+      showLoginError("هذا الحساب لا يملك صلاحية Admin.");
+      return;
+    }
+
     await openAdminPanel();
-  } else {
-    adminApp.classList.add("hidden");
-    loginScreen.classList.remove("hidden");
+  } finally {
+    isLoadingAdmin = false;
   }
 }
 
@@ -63,11 +92,24 @@ loginForm.addEventListener("submit", async (e) => {
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
 
+  if (!email || password.length < 6) {
+    showLoginError("أدخل بريدًا إلكترونيًا صحيحًا وكلمة مرور صالحة.");
+    return;
+  }
+
   const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-  if (error || !data.session) {
+  if (error || !data || !data.session || !data.session.user) {
     showLoginError(error?.message || "بيانات الدخول غير صحيحة.");
     return;
   }
+
+  const allowed = await isCurrentUserAdmin(data.session.user.id);
+  if (!allowed) {
+    await supabaseClient.auth.signOut();
+    showLoginError("هذا الحساب لا يملك صلاحية Admin.");
+    return;
+  }
+
   await openAdminPanel();
 });
 
@@ -135,8 +177,8 @@ function renderProducts(products) {
       <td>${Number(p.stock ?? 0)}</td>
       <td>${p.is_active !== false ? "نشط" : "مخفي"}</td>
       <td class="row-actions">
-        <button type="button" class="small secondary" data-edit="${p.id}">تعديل</button>
-        <button type="button" class="small danger" data-del="${p.id}">حذف</button>
+        <button type="button" class="small secondary" data-edit="${escapeHtml(p.id)}">تعديل</button>
+        <button type="button" class="small danger" data-del="${escapeHtml(p.id)}">حذف</button>
       </td>
     `;
     tbody.appendChild(tr);
@@ -185,16 +227,25 @@ document.getElementById("productForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!supabaseClient) return;
   const id = document.getElementById("prodId").value.trim();
+  const priceVal = Number(document.getElementById("prodPrice").value || 0);
+  const stockVal = Math.max(0, Math.floor(Number(document.getElementById("prodStock").value || 0)));
+  const compareVal = document.getElementById("prodComparePrice").value
+    ? Number(document.getElementById("prodComparePrice").value)
+    : null;
+
+  if (priceVal < 0 || (compareVal !== null && compareVal < 0)) {
+    showNotice("السعر لا يمكن أن يكون سالبًا.", true);
+    return;
+  }
+
   const payload = {
-    name: document.getElementById("prodName").value.trim(),
-    category: document.getElementById("prodCategory").value.trim() || null,
-    price: Number(document.getElementById("prodPrice").value || 0),
-    compare_at_price: document.getElementById("prodComparePrice").value
-      ? Number(document.getElementById("prodComparePrice").value)
-      : null,
-    stock: Number(document.getElementById("prodStock").value || 0),
-    image_url: document.getElementById("prodImage").value.trim() || null,
-    description: document.getElementById("prodDesc").value.trim() || null,
+    name: document.getElementById("prodName").value.trim().slice(0, 120),
+    category: document.getElementById("prodCategory").value.trim().slice(0, 60) || null,
+    price: priceVal,
+    compare_at_price: compareVal,
+    stock: stockVal,
+    image_url: document.getElementById("prodImage").value.trim().slice(0, 300) || null,
+    description: document.getElementById("prodDesc").value.trim().slice(0, 500) || null,
     is_active: document.getElementById("prodActive").checked
   };
 
@@ -212,6 +263,8 @@ document.getElementById("productForm").addEventListener("submit", async (e) => {
   await refreshAllData();
 });
 
+const ALLOWED_SHIP_STATUSES = new Set(["pending", "confirmed", "shipped", "delivered", "cancelled"]);
+
 function renderOrders(orders) {
   const tbody = document.getElementById("ordersTableBody");
   tbody.innerHTML = "";
@@ -225,7 +278,7 @@ function renderOrders(orders) {
       <td>${Number(o.total_amount || 0).toLocaleString("ar-EG")} EGP</td>
       <td>${escapeHtml(o.payment_method || "")} (${escapeHtml(o.payment_status || "pending")})</td>
       <td>
-        <select data-ship="${o.id}">
+        <select data-ship="${escapeHtml(o.id)}">
           <option value="pending" ${o.shipping_status === "pending" ? "selected" : ""}>قيد الانتظار</option>
           <option value="confirmed" ${o.shipping_status === "confirmed" ? "selected" : ""}>مؤكد</option>
           <option value="shipped" ${o.shipping_status === "shipped" ? "selected" : ""}>تم الشحن</option>
@@ -233,7 +286,7 @@ function renderOrders(orders) {
           <option value="cancelled" ${o.shipping_status === "cancelled" ? "selected" : ""}>ملغي</option>
         </select>
       </td>
-      <td><button type="button" class="small" data-save-order="${o.id}">حفظ</button></td>
+      <td><button type="button" class="small" data-save-order="${escapeHtml(o.id)}">حفظ</button></td>
     `;
     tbody.appendChild(tr);
   });
@@ -242,9 +295,14 @@ function renderOrders(orders) {
     btn.addEventListener("click", async () => {
       const orderId = btn.dataset.saveOrder;
       const selectEl = tbody.querySelector(`[data-ship="${orderId}"]`);
+      const nextStatus = selectEl ? selectEl.value : "pending";
+      if (!ALLOWED_SHIP_STATUSES.has(nextStatus)) {
+        showNotice("حالة شحن غير صالحة.", true);
+        return;
+      }
       const { error } = await supabaseClient
         .from("orders")
-        .update({ shipping_status: selectEl.value })
+        .update({ shipping_status: nextStatus })
         .eq("id", orderId);
       if (error) {
         showNotice("تعذر تحديث حالة الطلب.", true);
@@ -277,7 +335,17 @@ function normalizeWaDigits(rawPhone) {
   let digits = String(rawPhone || "").replace(/\D+/g, "");
   if (!digits) return "201005823798";
   if (digits.startsWith("0")) digits = "2" + digits;
-  return digits;
+  return digits.slice(0, 15);
+}
+
+function sanitizePhoneDisplay(rawPhone) {
+  const cleaned = String(rawPhone || "").replace(/[^\d+\s-]/g, "").trim().slice(0, 25);
+  return cleaned || "0100 582 3798";
+}
+
+function sanitizeTransferNumber(rawNum) {
+  const cleaned = String(rawNum || "").replace(/[^\d+\s-]/g, "").trim().slice(0, 25);
+  return cleaned || "01010143989";
 }
 
 async function loadSettings() {
@@ -303,12 +371,12 @@ async function loadSettings() {
 
 document.getElementById("settingsForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const storeName = document.getElementById("setStoreName").value.trim() || "OZMO";
-  const shippingFee = Number(document.getElementById("setShippingDefault").value || 0);
-  const supportPhoneDisplay = document.getElementById("setSupportPhone").value.trim() || "0100 582 3798";
+  const storeName = document.getElementById("setStoreName").value.trim().slice(0, 60) || "OZMO";
+  const shippingFee = Math.max(0, Number(document.getElementById("setShippingDefault").value || 0));
+  const supportPhoneDisplay = sanitizePhoneDisplay(document.getElementById("setSupportPhone").value);
   const supportWaNumber = normalizeWaDigits(supportPhoneDisplay);
   const trEl = document.getElementById("setTransferNumber");
-  const transferNumber = trEl ? (trEl.value.trim() || "01010143989") : "01010143989";
+  const transferNumber = sanitizeTransferNumber(trEl ? trEl.value : "01010143989");
 
   localStorage.setItem(SETTINGS_KEY, JSON.stringify({
     storeName,
@@ -336,7 +404,7 @@ document.getElementById("settingsForm").addEventListener("submit", async (e) => 
     }
   }
 
-  showNotice("تم حفظ إعدادات المتجر بنجاح.");
+  showNotice("تم حفظ إعدادات المتجر وتحديثها بأمان.");
 });
 
 function escapeHtml(str) {
