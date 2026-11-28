@@ -1,6 +1,5 @@
 const SUPABASE_URL = "https://phgkvxzehqcntdkbmica.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBoZ2t2eHplaHFjbnRka2JtaWNhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM5MzM3MjEsImV4cCI6MjA4OTUwOTcyMX0.f6cI2V5j4462Y_aT1J79092229b31196215c2551b2c";
-const SALES_RESET_KEY = "ozmo_sales_reset_offset";
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -14,7 +13,6 @@ const globalNotice = document.getElementById("globalNotice");
 let cachedProducts = [];
 let cachedOrders = [];
 let cachedCustomers = [];
-let rawSalesTotal = 0;
 
 function showNotice(text, isError = false) {
   if (!globalNotice) return;
@@ -25,46 +23,6 @@ function showNotice(text, isError = false) {
   showNotice._timer = setTimeout(() => {
     globalNotice.classList.add("hidden");
   }, 3500);
-}
-
-function getSalesResetOffset() {
-  const saved = localStorage.getItem(SALES_RESET_KEY);
-  const num = Number(saved);
-  return Number.isFinite(num) && num >= 0 ? num : 0;
-}
-
-function renderSalesStat() {
-  const statSalesEl = document.getElementById("statSales");
-  if (!statSalesEl) return;
-
-  const offset = getSalesResetOffset();
-  const displayTotal = Math.max(0, rawSalesTotal - offset);
-  statSalesEl.textContent = `${displayTotal.toLocaleString("en-US")} EGP`;
-}
-
-function bindSalesActionButtons() {
-  const resetBtn = document.getElementById("resetSalesBtn");
-  const restoreBtn = document.getElementById("restoreSalesBtn");
-
-  if (resetBtn && !resetBtn.dataset.ozmoBound) {
-    resetBtn.dataset.ozmoBound = "1";
-    resetBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      localStorage.setItem(SALES_RESET_KEY, String(rawSalesTotal));
-      renderSalesStat();
-      showNotice("تم تصفير عرض إجمالي المبيعات.");
-    });
-  }
-
-  if (restoreBtn && !restoreBtn.dataset.ozmoBound) {
-    restoreBtn.dataset.ozmoBound = "1";
-    restoreBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      localStorage.removeItem(SALES_RESET_KEY);
-      renderSalesStat();
-      showNotice("تمت استعادة إجمالي المبيعات الفعلي.");
-    });
-  }
 }
 
 function switchTab(tabName) {
@@ -89,10 +47,8 @@ async function ensureAdmin(user) {
 }
 
 function renderDashboard() {
-  rawSalesTotal = cachedOrders.reduce((sum, o) => sum + (Number(o.total_amount) || 0), 0);
-  renderSalesStat();
-  bindSalesActionButtons();
-
+  const totalSales = cachedOrders.reduce((sum, o) => sum + (Number(o.total_amount) || 0), 0);
+  document.getElementById("statSales").textContent = `${totalSales.toLocaleString("en-US")} EGP`;
   document.getElementById("statOrders").textContent = String(cachedOrders.length);
   document.getElementById("statCustomers").textContent = String(cachedCustomers.length);
 
@@ -344,7 +300,7 @@ loginForm.addEventListener("submit", async (e) => {
 
   const { data, error } = await sb.auth.signInWithPassword({ email, password });
   if (error) {
-    loginMsg.textContent = error.message || "بيانات الدخول غير صحيحة.";
+    loginMsg.textContent = "بيانات الدخول غير صحيحة.";
     loginMsg.classList.remove("hidden");
     return;
   }
@@ -369,7 +325,6 @@ logoutBtn.addEventListener("click", async () => {
 });
 
 (async function init() {
-  bindSalesActionButtons();
   const { data } = await sb.auth.getSession();
   const user = data?.session?.user;
   if (user && (await ensureAdmin(user))) {
