@@ -96,7 +96,6 @@
       padding-inline: clamp(1.25rem, 4vw, 3.5rem);
     }
 
-    /* 1. Top Announcement Strip */
     .announcement-bar {
       background-color: #030404;
       color: var(--text-light-muted);
@@ -113,7 +112,6 @@
       font-weight: 600;
     }
 
-    /* 2. Minimalist Luxury Header */
     .site-header {
       position: sticky;
       inset-block-start: 0;
@@ -240,7 +238,6 @@
       outline: none;
     }
 
-    /* 3. Navigation Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -401,7 +398,6 @@
       color: var(--text-dark);
     }
 
-    /* 4. Hero */
     .hero-rolex {
       position: relative;
       min-block-size: clamp(600px, 86vh, 860px);
@@ -492,7 +488,6 @@
 
     .pill-btn-glass:hover { border-color: #ffffff; background-color: rgba(255, 255, 255, 0.12); }
 
-    /* 5. Editorial Spotlight */
     .editorial-band {
       background-color: var(--bg-ivory);
       color: var(--text-dark);
@@ -554,7 +549,6 @@
       object-position: center 32%;
     }
 
-    /* 6. Watch Catalogue */
     .catalogue-section {
       background-color: var(--bg-obsidian);
       padding-block: clamp(4.5rem, 8vw, 7rem);
@@ -735,7 +729,6 @@
 
     .btn-wa-pill:hover { border-color: var(--champagne-light); color: var(--champagne-light); }
 
-    /* 7. Concierge & Payment Numbers */
     .concierge-section {
       background-color: var(--bg-ivory);
       color: var(--text-dark);
@@ -786,7 +779,6 @@
 
     .copy-pill-dark:hover { background-color: var(--rolex-green); }
 
-    /* 7.5 Guarantee & FAQ Section */
     .faq-section {
       background-color: var(--bg-deep);
       color: var(--text-light);
@@ -856,7 +848,6 @@
       padding-block-start: 0.75rem;
     }
 
-    /* 8. Modals */
     .modal-wrap {
       position: fixed;
       inset: 0;
@@ -995,7 +986,6 @@
     .spec-row span:first-child { color: var(--text-light-muted); }
     .spec-row span:last-child { color: #ffffff; font-weight: 500; }
 
-    /* 9. Shopping Bag */
     .bag-drawer {
       position: fixed;
       inset-block: 0;
@@ -1354,7 +1344,6 @@
       </div>
     </section>
 
-    <!-- Guarantee & FAQ Section -->
     <section class="faq-section" id="guaranteeFaq">
       <div class="container" id="faqContainer"></div>
     </section>
@@ -1443,9 +1432,25 @@
 
     let WATCHES = [...BASE_WATCHES];
 
+    function normalizePhone(raw) {
+      const digits = String(raw || '').replace(/\D+/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('20')) return digits;
+      if (digits.startsWith('0')) return '2' + digits;
+      return '20' + digits;
+    }
+
+    function formatDisplayPhone(raw) {
+      const digits = String(raw || '').replace(/\D+/g, '');
+      if (digits.length === 11) {
+        return `${digits.slice(0, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}`;
+      }
+      return String(raw || '').trim();
+    }
+
     function mapCategoryFromDb(catText) {
       const c = String(catText || '').toLowerCase();
-      if (c.includes('diver') || c.includes('sub') || c.includes('deepsea') || c.includes('غوص') || c.includes('سبمارينر')) return 'diver';
+      if (c.includes('diver') || c.includes('sub') || c.includes('deepsea') || c.includes('yacht') || c.includes('غوص') || c.includes('سبمارينر')) return 'diver';
       if (c.includes('datejust') || c.includes('ديت جست')) return 'datejust';
       if (c.includes('day-date') || c.includes('daydate') || c.includes('sky') || c.includes('داي ديت')) return 'daydate';
       if (c.includes('gmt') || c.includes('air-king') || c.includes('جي إم تي')) return 'gmt';
@@ -1455,18 +1460,19 @@
 
     function mapDbProductToWatch(row) {
       const priceNum = Number(row.price || 0);
-      const stockNum = Number(row.stock ?? 0);
+      const stockNum = Number(row.stock ?? 10);
       const descText = row.description || 'إصدار مختار من مجموعة ساعات OZMO.';
+      const cleanImg = String(row.image_url || '').trim() || 'm126000-0001.avif';
       return {
         id: 'db-' + row.id,
         dbId: row.id,
         cat: mapCategoryFromDb(row.category),
         featured: priceNum < 7000 ? 'under7' : 'new',
-        ref: row.category ? String(row.category).toUpperCase().slice(0, 18) : 'OZMO EDITION',
+        ref: row.category ? String(row.category).toUpperCase().slice(0, 22) : 'OZMO EDITION',
         title: row.name || 'Rolex Timepiece',
         price: priceNum,
         stock: stockNum,
-        image: row.image_url || 'm126000-0001.avif',
+        image: cleanImg,
         badge: stockNum <= 0
           ? { ar: 'نفدت الكمية', en: 'Sold Out' }
           : (stockNum <= 2 ? { ar: `آخر ${stockNum} قطع`, en: `Only ${stockNum} Left` } : { ar: 'متاح الآن', en: 'Available' }),
@@ -1481,14 +1487,22 @@
         const { data, error } = await ozmoDb
           .from('store_settings')
           .select('*')
-          .eq('id', 1)
-          .single();
+          .limit(1)
+          .maybeSingle();
 
         if (!error && data) {
-          if (data.whatsapp_number) CONFIG.orderWaNumber = data.whatsapp_number;
-          if (data.whatsapp_display) CONFIG.orderPhoneDisplay = data.whatsapp_display;
-          if (data.transfer_number) CONFIG.transferNumber = data.transfer_number;
-          if (data.shipping_fee !== null && data.shipping_fee !== undefined) CONFIG.shippingFee = Number(data.shipping_fee);
+          const waRaw = data.whatsapp_number || data.support_phone || data.whatsapp_display;
+          if (waRaw) {
+            const waDigits = normalizePhone(waRaw);
+            if (waDigits) CONFIG.orderWaNumber = waDigits;
+            CONFIG.orderPhoneDisplay = data.whatsapp_display || formatDisplayPhone(waRaw);
+          }
+          if (data.transfer_number) {
+            CONFIG.transferNumber = String(data.transfer_number).replace(/\s+/g, '');
+          }
+          if (data.shipping_fee !== null && data.shipping_fee !== undefined && !Number.isNaN(Number(data.shipping_fee))) {
+            CONFIG.shippingFee = Number(data.shipping_fee);
+          }
           applyTranslations();
         }
       } catch (_) {}
@@ -1500,11 +1514,16 @@
         const { data, error } = await ozmoDb
           .from('products')
           .select('*')
-          .eq('is_active', true)
-          .order('created_at', { ascending: false });
+          .eq('is_active', true);
 
         if (error || !Array.isArray(data)) return;
-        const dbWatches = data.map(mapDbProductToWatch);
+        const sorted = [...data].sort((a, b) => {
+          const tA = a.created_at ? new Date(a.created_at).getTime() : 0;
+          const tB = b.created_at ? new Date(b.created_at).getTime() : 0;
+          if (tB !== tA) return tB - tA;
+          return String(b.id).localeCompare(String(a.id));
+        });
+        const dbWatches = sorted.map(mapDbProductToWatch);
         WATCHES = [...dbWatches, ...BASE_WATCHES];
         loadBag();
         updateBagBadge();
@@ -2087,7 +2106,7 @@
           <article class="watch-piece">
             <div class="piece-stage" role="button" tabindex="0" aria-label="${w.title}" onclick="openSpecModal('${w.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSpecModal('${w.id}')}">
               <span class="piece-tag ${isSoldOut ? 'soldout' : ''}">${isSoldOut ? t('soldOutBtn') : w.badge[lang]}</span>
-              <img src="${w.image}" alt="${w.title}" loading="lazy" />
+              <img src="${w.image}" alt="${w.title}" loading="lazy" onerror="this.onerror=null;this.src='m126000-0001.avif';" />
             </div>
             <div class="piece-meta">
               <span class="piece-ref">${w.ref}</span>
@@ -2123,7 +2142,7 @@
           </svg>
         </button>
         <div class="spec-media" style="${w.id === 'w-spotlight' ? 'padding:0;' : ''}">
-          <img src="${w.image}" alt="${w.title}" style="${w.id === 'w-spotlight' ? 'inline-size:100%; block-size:100%; max-block-size:440px; object-fit:cover; object-position:center 32%;' : ''}" />
+          <img src="${w.image}" alt="${w.title}" onerror="this.onerror=null;this.src='m126000-0001.avif';" style="${w.id === 'w-spotlight' ? 'inline-size:100%; block-size:100%; max-block-size:440px; object-fit:cover; object-position:center 32%;' : ''}" />
         </div>
         <div class="spec-details">
           <div>
@@ -2226,7 +2245,7 @@
     }
 
     function updateBagBadge() {
-      const count = bag.reduce((acc, item) => acc + item.qty, 0);ه
+      const count = bag.reduce((acc, item) => acc + item.qty, 0);
       document.getElementById('bagCountBadge').textContent = count;
       saveBag();
     }
@@ -2333,7 +2352,7 @@
 
       const itemsMarkup = bag.map((item) => `
         <div class="bag-item">
-          <img src="${item.image}" alt="${item.title}" style="${item.id === 'w-spotlight' ? 'object-fit:cover; object-position:center 32%;' : ''}" />
+          <img src="${item.image}" alt="${item.title}" onerror="this.onerror=null;this.src='m126000-0001.avif';" style="${item.id === 'w-spotlight' ? 'object-fit:cover; object-position:center 32%;' : ''}" />
           <div>
             <div class="ltr" style="font-weight:600; font-size:0.9rem;">${item.title}</div>
             <div style="font-size:0.84rem; font-weight:700; color:var(--rolex-green);">${formatPrice(item.price)}</div>
