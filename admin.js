@@ -42,22 +42,30 @@ function renderSalesStat() {
   statSalesEl.textContent = `${displayTotal.toLocaleString("en-US")} EGP`;
 }
 
-document.addEventListener("click", (e) => {
-  const target = e.target instanceof Element ? e.target : null;
-  if (!target) return;
+function bindSalesActionButtons() {
+  const resetBtn = document.getElementById("resetSalesBtn");
+  const restoreBtn = document.getElementById("restoreSalesBtn");
 
-  if (target.closest("#resetSalesBtn")) {
-    localStorage.setItem(SALES_RESET_KEY, String(rawSalesTotal));
-    renderSalesStat();
-    showNotice("تم تصفير عرض إجمالي المبيعات.");
+  if (resetBtn && !resetBtn.dataset.ozmoBound) {
+    resetBtn.dataset.ozmoBound = "1";
+    resetBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      localStorage.setItem(SALES_RESET_KEY, String(rawSalesTotal));
+      renderSalesStat();
+      showNotice("تم تصفير عرض إجمالي المبيعات.");
+    });
   }
 
-  if (target.closest("#restoreSalesBtn")) {
-    localStorage.removeItem(SALES_RESET_KEY);
-    renderSalesStat();
-    showNotice("تمت استعادة إجمالي المبيعات الفعلي.");
+  if (restoreBtn && !restoreBtn.dataset.ozmoBound) {
+    restoreBtn.dataset.ozmoBound = "1";
+    restoreBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      localStorage.removeItem(SALES_RESET_KEY);
+      renderSalesStat();
+      showNotice("تمت استعادة إجمالي المبيعات الفعلي.");
+    });
   }
-});
+}
 
 function switchTab(tabName) {
   document.querySelectorAll(".tab-panel").forEach((panel) => {
@@ -83,6 +91,7 @@ async function ensureAdmin(user) {
 function renderDashboard() {
   rawSalesTotal = cachedOrders.reduce((sum, o) => sum + (Number(o.total_amount) || 0), 0);
   renderSalesStat();
+  bindSalesActionButtons();
 
   document.getElementById("statOrders").textContent = String(cachedOrders.length);
   document.getElementById("statCustomers").textContent = String(cachedCustomers.length);
@@ -335,7 +344,7 @@ loginForm.addEventListener("submit", async (e) => {
 
   const { data, error } = await sb.auth.signInWithPassword({ email, password });
   if (error) {
-    loginMsg.textContent = "بيانات الدخول غير صحيحة.";
+    loginMsg.textContent = error.message || "بيانات الدخول غير صحيحة.";
     loginMsg.classList.remove("hidden");
     return;
   }
@@ -360,6 +369,7 @@ logoutBtn.addEventListener("click", async () => {
 });
 
 (async function init() {
+  bindSalesActionButtons();
   const { data } = await sb.auth.getSession();
   const user = data?.session?.user;
   if (user && (await ensureAdmin(user))) {
