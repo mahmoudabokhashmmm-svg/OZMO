@@ -7,7 +7,6 @@
   <meta name="description" content="OZMO — مجموعة مختارة من ساعات Rolex بتقفيل استثنائي مع معاينة كاملة قبل الاستلام وطلب مباشر عبر واتساب." />
   <meta name="theme-color" content="#060807" />
 
-  <!-- Open Graph / Social Share Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="OZMO" />
   <meta property="og:title" content="OZMO — Luxury Rolex Timepieces" />
@@ -241,10 +240,10 @@
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(0, 0, 0, 0.68);
+      background-color: rgba(0, 0, 0, 0.72);
       backdrop-filter: blur(4px);
       display: none;
-      z-index: 120;
+      z-index: 200;
     }
 
     .drawer-backdrop.open { display: block; }
@@ -254,18 +253,25 @@
       inset-block: 0;
       inset-inline-start: 0;
       inline-size: min(100vw, 440px);
+      max-inline-size: 100vw;
       background-color: var(--bg-ivory);
       color: var(--text-dark);
-      z-index: 130;
+      z-index: 210;
       display: flex;
       flex-direction: column;
-      transition: transform 0.38s var(--ease);
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.35s var(--ease), visibility 0.35s ease;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
     html[dir="rtl"] .nav-drawer { transform: translateX(100%); }
     html[dir="ltr"] .nav-drawer { transform: translateX(-100%); }
-    .nav-drawer.open { transform: translateX(0) !important; }
+    .nav-drawer.open {
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(0) !important;
+    }
 
     .nav-drawer-top {
       display: flex;
@@ -851,8 +857,8 @@
     .modal-wrap {
       position: fixed;
       inset: 0;
-      z-index: 140;
-      background-color: rgba(0, 0, 0, 0.8);
+      z-index: 220;
+      background-color: rgba(0, 0, 0, 0.82);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -991,17 +997,26 @@
       inset-block: 0;
       inset-inline-end: 0;
       inline-size: min(100vw, 480px);
+      max-inline-size: 100vw;
       background-color: var(--bg-ivory);
       color: var(--text-dark);
-      z-index: 135;
+      z-index: 215;
       display: flex;
       flex-direction: column;
-      transition: transform 0.38s var(--ease);
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateX(100%);
+      transition: transform 0.35s var(--ease), visibility 0.35s ease;
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
     }
 
-    html[dir="rtl"] .bag-drawer { transform: translateX(-100%); }
     html[dir="ltr"] .bag-drawer { transform: translateX(100%); }
-    .bag-drawer.open { transform: translateX(0) !important; }
+    html[dir="rtl"] .bag-drawer { transform: translateX(-100%); }
+    .bag-drawer.open {
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(0) !important;
+    }
 
     .bag-head {
       padding: 1.25rem 1.5rem;
@@ -1010,6 +1025,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-shrink: 0;
     }
 
     .bag-body {
@@ -1487,6 +1503,7 @@
         const { data, error } = await ozmoDb
           .from('store_settings')
           .select('*')
+          .order('id', { ascending: false })
           .limit(1)
           .maybeSingle();
 
@@ -1495,7 +1512,7 @@
           if (waRaw) {
             const waDigits = normalizePhone(waRaw);
             if (waDigits) CONFIG.orderWaNumber = waDigits;
-            CONFIG.orderPhoneDisplay = data.whatsapp_display || formatDisplayPhone(waRaw);
+            CONFIG.orderPhoneDisplay = formatDisplayPhone(waRaw);
           }
           if (data.transfer_number) {
             CONFIG.transferNumber = String(data.transfer_number).replace(/\s+/g, '');
@@ -2211,9 +2228,9 @@
 
     document.getElementById('openBagBtn').addEventListener('click', () => {
       closeAllDrawers();
+      renderBag();
       backdrop.classList.add('open');
       bagDrawer.classList.add('open');
-      renderBag();
     });
 
     document.getElementById('closeBagBtn').addEventListener('click', closeAllDrawers);
@@ -2263,9 +2280,9 @@
 
       updateBagBadge();
       closeAllDrawers();
+      renderBag();
       backdrop.classList.add('open');
       bagDrawer.classList.add('open');
-      renderBag();
     };
 
     window.updateBagQty = function (watchId, delta) {
@@ -2518,21 +2535,6 @@
       } catch (e) { bag = []; }
     }
 
-    const layers = [navDrawer, bagDrawer, document.getElementById('specModalWrap'), document.getElementById('exchangeModalWrap')];
-    let lastFocus = null, hadOpen = false;
-    new MutationObserver(() => {
-      layers.forEach((el) => { el.inert = !el.classList.contains('open'); });
-      const open = layers.find((el) => el.classList.contains('open'));
-      if (open && !hadOpen) {
-        lastFocus = document.activeElement;
-        const first = open.querySelector('button, a[href], input, select, textarea');
-        if (first) first.focus({ preventScroll: true });
-      } else if (!open && hadOpen && lastFocus && lastFocus.focus) {
-        lastFocus.focus({ preventScroll: true });
-      }
-      hadOpen = !!open;
-    }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
-    layers.forEach((el) => { el.inert = true; });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { closeAllDrawers(); closeSpecModal(); closeExchangeModal(); }
     });
@@ -2544,7 +2546,7 @@
     });
     ['bagDrawerBody', 'exchangeModalCard'].forEach((id) => {
       const el = document.getElementById(id);
-      new MutationObserver(() => linkLabels(el)).observe(el, { childList: true, subtree: true });
+      if (el) new MutationObserver(() => linkLabels(el)).observe(el, { childList: true, subtree: true });
     });
 
     loadBag();
