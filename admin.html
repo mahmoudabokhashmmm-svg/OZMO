@@ -93,12 +93,6 @@
       padding: 16px;
       margin-bottom: 16px;
     }
-    .stat-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
     .stat-val { font-size: 24px; font-weight: bold; margin-top: 6px; color: var(--accent); }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; }
     th, td {
@@ -153,13 +147,7 @@
       <div id="tab-dashboard" class="tab-panel">
         <div class="grid-4">
           <div class="card">
-            <div class="stat-head">
-              <div class="muted">إجمالي المبيعات</div>
-              <div class="row-actions">
-                <button type="button" id="resetSalesBtn" class="secondary small">تصفير</button>
-                <button type="button" id="restoreSalesBtn" class="secondary small">استعادة</button>
-              </div>
-            </div>
+            <div class="muted">إجمالي المبيعات</div>
             <div id="statSales" class="stat-val">0 EGP</div>
           </div>
           <div class="card">
@@ -312,6 +300,6 @@
     </main>
   </section>
 
-  <script src="admin.js?v=6"></script>
+  <script src="admin.js?v=7"></script>
 </body>
 </html>
