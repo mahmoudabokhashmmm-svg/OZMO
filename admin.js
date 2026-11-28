@@ -24,83 +24,55 @@ function showLoginError(text) {
   loginMsg.classList.remove("hidden");
 }
 
-function getSupabase() {
-  if (!window.supabase || typeof window.supabase.createClient !== "function") {
-    showLoginError("تعذر تحميل مكتبة Supabase. تأكد من الإنترنت وأعد تحميل الصفحة.");
-    return null;
-  }
-  return window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-    auth: {
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: false
-    }
-  });
+const supabaseClient = (window.supabase && typeof window.supabase.createClient === "function")
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: false
+      }
+    })
+  : null;
+
+async function openAdminPanel() {
+  loginMsg.classList.add("hidden");
+  loginScreen.classList.add("hidden");
+  adminApp.classList.remove("hidden");
+  await loadSettings();
+  await refreshAllData();
 }
 
-const supabaseClient = getSupabase();
-let isLoadingAdmin = false;
-
-async function verifyAdminAndLoad() {
-  if (!supabaseClient || isLoadingAdmin) return;
-  isLoadingAdmin = true;
-
-  try {
-    const { data: sessionData, error: sessionErr } = await supabaseClient.auth.getSession();
-    if (sessionErr || !sessionData.session) {
-      adminApp.classList.add("hidden");
-      loginScreen.classList.remove("hidden");
-      return;
-    }
-
-    const userId = sessionData.session.user.id;
-    const { data: profile, error: profErr } = await supabaseClient
-      .from("profiles")
-      .select("role, full_name")
-      .eq("id", userId)
-      .maybeSingle();
-
-    if (profErr) {
-      showNotice("تعذر التحقق من صلاحية الحساب مؤقتًا، جرّب تحديث الصفحة.", true);
-      return;
-    }
-
-    if (!profile || profile.role !== "admin") {
-      showLoginError("هذا الحساب لا يملك صلاحية Admin.");
-      adminApp.classList.add("hidden");
-      loginScreen.classList.remove("hidden");
-      return;
-    }
-
-    loginMsg.classList.add("hidden");
-    loginScreen.classList.add("hidden");
-    adminApp.classList.remove("hidden");
-    await loadSettings();
-    await refreshAllData();
-  } finally {
-    isLoadingAdmin = false;
+async function checkSessionOnce() {
+  if (!supabaseClient) return;
+  const { data } = await supabaseClient.auth.getSession();
+  if (data && data.session) {
+    await openAdminPanel();
+  } else {
+    adminApp.classList.add("hidden");
+    loginScreen.classList.remove("hidden");
   }
 }
 
 loginForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  if (!supabaseClient) return;
-
+  if (!supabaseClient) {
+    showLoginError("تعذر تحميل Supabase. جرّب تحديث الصفحة.");
+    return;
+  }
   loginMsg.classList.add("hidden");
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
 
-  const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
-  if (error) {
-    showLoginError(error.message || "تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور.");
+  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+  if (error || !data.session) {
+    showLoginError(error?.message || "بيانات الدخول غير صحيحة.");
     return;
   }
-  await verifyAdminAndLoad();
+  await openAdminPanel();
 });
 
 logoutBtn.addEventListener("click", async () => {
-  if (!supabaseClient) return;
-  await supabaseClient.auth.signOut();
+  if (supabaseClient) await supabaseClient.auth.signOut();
   adminApp.classList.add("hidden");
   loginScreen.classList.remove("hidden");
 });
@@ -122,7 +94,7 @@ async function refreshAllData() {
     const [productsRes, ordersRes, profilesRes] = await Promise.all([
       supabaseClient.from("products").select("*").order("created_at", { ascending: false }),
       supabaseClient.from("orders").select("*").order("created_at", { ascending: false }),
-      supabaseClient.from("profiles").select("*").order("created_at", { ascending: false })
+      supabaseClient.from("profiles").select("*")
     ]);
 
     const products = productsRes.data || [];
@@ -133,8 +105,8 @@ async function refreshAllData() {
     renderProducts(products);
     renderOrders(orders);
     renderCustomers(profiles);
-  } catch (err) {
-    showNotice("حدث خطأ أثناء تحميل بيانات لوحة التحكم.", true);
+  } catch (_) {
+    showNotice("حدث خطأ أثناء تحميل البيانات.", true);
   }
 }
 
@@ -232,7 +204,7 @@ document.getElementById("productForm").addEventListener("submit", async (e) => {
 
   const { error } = await query;
   if (error) {
-    showNotice("تعذر حفظ بيانات المنتج. تأكد من أسماء الأعمدة وصلاحيات الأدمن.", true);
+    showNotice("تعذر حفظ بيانات المنتج.", true);
     return;
   }
   showNotice("تم حفظ المنتج بنجاح.");
@@ -321,23 +293,11 @@ async function loadSettings() {
         document.getElementById("setStoreName").value = data.store_name || "OZMO";
         document.getElementById("setShippingDefault").value = data.shipping_fee ?? 150;
         document.getElementById("setSupportPhone").value = data.whatsapp_display || "0100 582 3798";
-        document.getElementById("setTransferNumber").value = data.transfer_number || "01010143989";
-        localStorage.setItem(SETTINGS_KEY, JSON.stringify({
-          storeName: data.store_name || "OZMO",
-          shippingDefault: Number(data.shipping_fee ?? 150),
-          supportPhone: data.whatsapp_display || "0100 582 3798",
-          transferNumber: data.transfer_number || "01010143989"
-        }));
+        const trEl = document.getElementById("setTransferNumber");
+        if (trEl) trEl.value = data.transfer_number || "01010143989";
         return;
       }
     }
-
-    const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
-    if (!saved) return;
-    document.getElementById("setStoreName").value = saved.storeName || "OZMO";
-    document.getElementById("setShippingDefault").value = saved.shippingDefault ?? 150;
-    document.getElementById("setSupportPhone").value = saved.supportPhone || "0100 582 3798";
-    document.getElementById("setTransferNumber").value = saved.transferNumber || "01010143989";
   } catch (_) {}
 }
 
@@ -347,7 +307,8 @@ document.getElementById("settingsForm").addEventListener("submit", async (e) => 
   const shippingFee = Number(document.getElementById("setShippingDefault").value || 0);
   const supportPhoneDisplay = document.getElementById("setSupportPhone").value.trim() || "0100 582 3798";
   const supportWaNumber = normalizeWaDigits(supportPhoneDisplay);
-  const transferNumber = document.getElementById("setTransferNumber").value.trim() || "01010143989";
+  const trEl = document.getElementById("setTransferNumber");
+  const transferNumber = trEl ? (trEl.value.trim() || "01010143989") : "01010143989";
 
   localStorage.setItem(SETTINGS_KEY, JSON.stringify({
     storeName,
@@ -370,12 +331,12 @@ document.getElementById("settingsForm").addEventListener("submit", async (e) => 
       }], { onConflict: "id" });
 
     if (error) {
-      showNotice("تعذر حفظ الإعدادات في قاعدة البيانات. تأكد من صلاحية الأدمن.", true);
+      showNotice("تعذر حفظ الإعدادات في قاعدة البيانات.", true);
       return;
     }
   }
 
-  showNotice("تم حفظ إعدادات المتجر وتحديثها في قاعدة البيانات والمتجر.");
+  showNotice("تم حفظ إعدادات المتجر بنجاح.");
 });
 
 function escapeHtml(str) {
@@ -386,4 +347,4 @@ function escapeHtml(str) {
     .replaceAll('"', "&quot;");
 }
 
-verifyAdminAndLoad();
+checkSessionOnce();
