@@ -1,5 +1,8 @@
 const SUPABASE_URL = "https://phgkvxzehqcntdkbmica.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_3x722HC1dDuSEJFdfpB2Kw_N08eivN0";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBoZ2t2eHplaHFjbnRka2JtaWNhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM5MzM3MjEsImV4cCI6MjA4OTUwOTcyMX0.f6cI2V5j4462Y_aT1J79092229b31196215c2551b2c";
+const SALES_RESET_KEY = "ozmo_sales_reset_offset";
+
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const loginScreen = document.getElementById("loginScreen");
 const adminApp = document.getElementById("adminApp");
@@ -8,411 +11,368 @@ const loginMsg = document.getElementById("loginMsg");
 const logoutBtn = document.getElementById("logoutBtn");
 const globalNotice = document.getElementById("globalNotice");
 
+let cachedProducts = [];
+let cachedOrders = [];
+let cachedCustomers = [];
+let rawSalesTotal = 0;
+
 function showNotice(text, isError = false) {
   if (!globalNotice) return;
   globalNotice.textContent = text;
   globalNotice.className = isError ? "msg err" : "msg ok";
   globalNotice.classList.remove("hidden");
+  clearTimeout(showNotice._timer);
+  showNotice._timer = setTimeout(() => {
+    globalNotice.classList.add("hidden");
+  }, 3500);
 }
 
-function showLoginError(text) {
-  if (!loginMsg) {
-    alert(text);
-    return;
+function getSalesResetOffset() {
+  const saved = localStorage.getItem(SALES_RESET_KEY);
+  const num = Number(saved);
+  return Number.isFinite(num) && num >= 0 ? num : 0;
+}
+
+function renderSalesStat() {
+  const statSalesEl = document.getElementById("statSales");
+  if (!statSalesEl) return;
+
+  const offset = getSalesResetOffset();
+  const displayTotal = Math.max(0, rawSalesTotal - offset);
+  statSalesEl.textContent = `${displayTotal.toLocaleString("en-US")} EGP`;
+}
+
+function bindSalesControls() {
+  const resetBtn = document.getElementById("resetSalesBtn");
+  const restoreBtn = document.getElementById("restoreSalesBtn");
+
+  if (resetBtn && resetBtn.dataset.bound !== "1") {
+    resetBtn.dataset.bound = "1";
+    resetBtn.addEventListener("click", () => {
+      localStorage.setItem(SALES_RESET_KEY, String(rawSalesTotal));
+      renderSalesStat();
+      showNotice("تم تصفير عرض إجمالي المبيعات.");
+    });
   }
-  loginMsg.textContent = text;
-  loginMsg.classList.remove("hidden");
+
+  if (restoreBtn && restoreBtn.dataset.bound !== "1") {
+    restoreBtn.dataset.bound = "1";
+    restoreBtn.addEventListener("click", () => {
+      localStorage.removeItem(SALES_RESET_KEY);
+      renderSalesStat();
+      showNotice("تمت استعادة إجمالي المبيعات الفعلي.");
+    });
+  }
 }
 
-const supabaseClient = (window.supabase && typeof window.supabase.createClient === "function")
-  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: false
-      }
-    })
-  : null;
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-panel").forEach((panel) => {
+    panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`);
+  });
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    const active = btn.dataset.tab === tabName;
+    btn.classList.toggle("secondary", !active);
+  });
+}
 
-let isLoadingAdmin = false;
-
-async function isCurrentUserAdmin(userId) {
-  if (!supabaseClient || !userId) return false;
-  const { data, error } = await supabaseClient
+async function ensureAdmin(user) {
+  if (!user) return false;
+  const { data, error } = await sb
     .from("profiles")
     .select("role")
-    .eq("id", userId)
-    .maybeSingle();
+    .eq("id", user.id)
+    .single();
   if (error || !data) return false;
   return data.role === "admin";
 }
 
-async function openAdminPanel() {
-  loginMsg.classList.add("hidden");
-  loginScreen.classList.add("hidden");
-  adminApp.classList.remove("hidden");
-  await loadSettings();
-  await refreshAllData();
-}
+function renderDashboard() {
+  rawSalesTotal = cachedOrders.reduce((sum, o) => sum + (Number(o.total_amount) || 0), 0);
+  renderSalesStat();
 
-async function checkSessionOnce() {
-  if (!supabaseClient || isLoadingAdmin) return;
-  isLoadingAdmin = true;
-  try {
-    const { data } = await supabaseClient.auth.getSession();
-    const session = data && data.session;
-    if (!session || !session.user) {
-      adminApp.classList.add("hidden");
-      loginScreen.classList.remove("hidden");
-      return;
-    }
+  document.getElementById("statOrders").textContent = String(cachedOrders.length);
+  document.getElementById("statCustomers").textContent = String(cachedCustomers.length);
 
-    const allowed = await isCurrentUserAdmin(session.user.id);
-    if (!allowed) {
-      await supabaseClient.auth.signOut();
-      adminApp.classList.add("hidden");
-      loginScreen.classList.remove("hidden");
-      showLoginError("هذا الحساب لا يملك صلاحية Admin.");
-      return;
-    }
+  const lowStockCount = cachedProducts.filter((p) => (Number(p.stock) || 0) <= 3).length;
+  document.getElementById("statLowStock").textContent = String(lowStockCount);
 
-    await openAdminPanel();
-  } finally {
-    isLoadingAdmin = false;
-  }
-}
-
-loginForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  if (!supabaseClient) {
-    showLoginError("تعذر تحميل Supabase. جرّب تحديث الصفحة.");
-    return;
-  }
-  loginMsg.classList.add("hidden");
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-
-  if (!email || password.length < 6) {
-    showLoginError("أدخل بريدًا إلكترونيًا صحيحًا وكلمة مرور صالحة.");
-    return;
-  }
-
-  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-  if (error || !data || !data.session || !data.session.user) {
-    showLoginError(error?.message || "بيانات الدخول غير صحيحة.");
-    return;
-  }
-
-  const allowed = await isCurrentUserAdmin(data.session.user.id);
-  if (!allowed) {
-    await supabaseClient.auth.signOut();
-    showLoginError("هذا الحساب لا يملك صلاحية Admin.");
-    return;
-  }
-
-  await openAdminPanel();
-});
-
-logoutBtn.addEventListener("click", async () => {
-  if (supabaseClient) await supabaseClient.auth.signOut();
-  adminApp.classList.add("hidden");
-  loginScreen.classList.remove("hidden");
-});
-
-document.querySelectorAll(".tab-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const target = btn.dataset.tab;
-    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.add("secondary"));
-    btn.classList.remove("secondary");
-    document.querySelectorAll(".tab-panel").forEach((panel) => {
-      panel.classList.toggle("hidden", panel.id !== `tab-${target}`);
-    });
-  });
-});
-
-async function refreshAllData() {
-  if (!supabaseClient) return;
-  try {
-    const [productsRes, ordersRes, profilesRes] = await Promise.all([
-      supabaseClient.from("products").select("*").order("created_at", { ascending: false }),
-      supabaseClient.from("orders").select("*").order("created_at", { ascending: false }),
-      supabaseClient.from("profiles").select("*")
-    ]);
-
-    const products = productsRes.data || [];
-    const orders = ordersRes.data || [];
-    const profiles = profilesRes.data || [];
-
-    renderDashboard(products, orders, profiles);
-    renderProducts(products);
-    renderOrders(orders);
-    renderCustomers(profiles);
-  } catch (_) {
-    showNotice("حدث خطأ أثناء تحميل البيانات.", true);
-  }
-}
-
-function renderDashboard(products, orders, profiles) {
-  const totalSales = orders.reduce((sum, o) => sum + Number(o.total_amount || 0), 0);
-  const lowStock = products.filter((p) => Number(p.stock ?? 0) <= 3).length;
-  const activeCount = products.filter((p) => p.is_active !== false).length;
-
-  document.getElementById("statSales").textContent = `${totalSales.toLocaleString("ar-EG")} EGP`;
-  document.getElementById("statOrders").textContent = String(orders.length);
-  document.getElementById("statCustomers").textContent = String(profiles.length);
-  document.getElementById("statLowStock").textContent = String(lowStock);
+  const activeCount = cachedProducts.filter((p) => Boolean(p.is_active)).length;
   document.getElementById("statActiveProducts").textContent =
-    `المنتجات النشطة: ${activeCount} من إجمالي ${products.length} منتج.`;
+    `إجمالي المنتجات: ${cachedProducts.length} | المنتجات النشطة: ${activeCount}`;
 }
 
-function renderProducts(products) {
+function renderProducts() {
   const tbody = document.getElementById("productsTableBody");
   tbody.innerHTML = "";
 
-  products.forEach((p) => {
+  cachedProducts.forEach((prod) => {
     const tr = document.createElement("tr");
     tr.innerHTML = `
-      <td>${escapeHtml(p.name || "")}</td>
-      <td>${Number(p.price || 0).toLocaleString("ar-EG")} EGP</td>
-      <td>${Number(p.stock ?? 0)}</td>
-      <td>${p.is_active !== false ? "نشط" : "مخفي"}</td>
-      <td class="row-actions">
-        <button type="button" class="small secondary" data-edit="${escapeHtml(p.id)}">تعديل</button>
-        <button type="button" class="small danger" data-del="${escapeHtml(p.id)}">حذف</button>
+      <td><strong>${prod.name || "-"}</strong><div class="muted">${prod.category || ""}</div></td>
+      <td>${Number(prod.price || 0).toLocaleString("en-US")} EGP</td>
+      <td>${Number(prod.stock || 0)}</td>
+      <td>${prod.is_active ? "نشط" : "متوقف"}</td>
+      <td>
+        <div class="row-actions">
+          <button type="button" class="small secondary edit-prod-btn" data-id="${prod.id}">تعديل</button>
+          <button type="button" class="small danger del-prod-btn" data-id="${prod.id}">حذف</button>
+        </div>
       </td>
     `;
     tbody.appendChild(tr);
   });
 
-  tbody.querySelectorAll("[data-edit]").forEach((btn) => {
+  tbody.querySelectorAll(".edit-prod-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const prod = products.find((item) => String(item.id) === String(btn.dataset.edit));
+      const prod = cachedProducts.find((p) => String(p.id) === String(btn.dataset.id));
       if (!prod) return;
       document.getElementById("productFormTitle").textContent = "تعديل منتج";
       document.getElementById("prodId").value = prod.id;
       document.getElementById("prodName").value = prod.name || "";
       document.getElementById("prodCategory").value = prod.category || "";
-      document.getElementById("prodPrice").value = prod.price ?? 0;
+      document.getElementById("prodPrice").value = prod.price ?? "";
       document.getElementById("prodComparePrice").value = prod.compare_at_price ?? "";
       document.getElementById("prodStock").value = prod.stock ?? 0;
       document.getElementById("prodImage").value = prod.image_url || "";
       document.getElementById("prodDesc").value = prod.description || "";
-      document.getElementById("prodActive").checked = prod.is_active !== false;
+      document.getElementById("prodActive").checked = Boolean(prod.is_active);
+      switchTab("products");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   });
 
-  tbody.querySelectorAll("[data-del]").forEach((btn) => {
+  tbody.querySelectorAll(".del-prod-btn").forEach((btn) => {
     btn.addEventListener("click", async () => {
       if (!confirm("هل أنت متأكد من حذف هذا المنتج؟")) return;
-      const { error } = await supabaseClient.from("products").delete().eq("id", btn.dataset.del);
+      const { error } = await sb.from("products").delete().eq("id", btn.dataset.id);
       if (error) {
-        showNotice("تعذر حذف المنتج.", true);
+        showNotice("تعذر حذف المنتج: " + error.message, true);
         return;
       }
       showNotice("تم حذف المنتج.");
-      await refreshAllData();
+      await loadAllData();
     });
   });
 }
 
-document.getElementById("resetProductForm").addEventListener("click", resetProductForm);
+function renderOrders() {
+  const tbody = document.getElementById("ordersTableBody");
+  tbody.innerHTML = "";
+
+  cachedOrders.forEach((order) => {
+    const tr = document.createElement("tr");
+    const shipVal = order.shipping_status || "pending";
+    tr.innerHTML = `
+      <td>#${String(order.id).slice(0, 8)}</td>
+      <td>${order.customer_name || "-"}<div class="muted">${order.customer_phone || ""}</div></td>
+      <td>${order.governorate || "-"} / ${order.city || "-"}</td>
+      <td>${Number(order.total_amount || 0).toLocaleString("en-US")} EGP</td>
+      <td>${order.payment_method || "cod"} (${order.payment_status || "pending"})</td>
+      <td>
+        <select class="ship-select" data-id="${order.id}">
+          <option value="pending" ${shipVal === "pending" ? "selected" : ""}>pending</option>
+          <option value="processing" ${shipVal === "processing" ? "selected" : ""}>processing</option>
+          <option value="shipped" ${shipVal === "shipped" ? "selected" : ""}>shipped</option>
+          <option value="delivered" ${shipVal === "delivered" ? "selected" : ""}>delivered</option>
+          <option value="cancelled" ${shipVal === "cancelled" ? "selected" : ""}>cancelled</option>
+        </select>
+      </td>
+      <td>
+        <div class="row-actions">
+          <button type="button" class="small save-ship-btn" data-id="${order.id}">حفظ</button>
+          <button type="button" class="small danger del-order-btn" data-id="${order.id}">حذف</button>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  tbody.querySelectorAll(".save-ship-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const id = btn.dataset.id;
+      const select = tbody.querySelector(`.ship-select[data-id="${id}"]`);
+      const nextStatus = select ? select.value : "pending";
+      const { error } = await sb
+        .from("orders")
+        .update({ shipping_status: nextStatus })
+        .eq("id", id);
+
+      if (error) {
+        showNotice("تعذر تحديث حالة الطلب: " + error.message, true);
+        return;
+      }
+      showNotice("تم تحديث حالة الشحن.");
+      await loadAllData();
+    });
+  });
+
+  tbody.querySelectorAll(".del-order-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      if (!confirm("حذف هذا الطلب نهائيًا؟")) return;
+      const { error } = await sb.from("orders").delete().eq("id", btn.dataset.id);
+      if (error) {
+        showNotice("تعذر حذف الطلب: " + error.message, true);
+        return;
+      }
+      showNotice("تم حذف الطلب.");
+      await loadAllData();
+    });
+  });
+}
+
+function renderCustomers() {
+  const tbody = document.getElementById("customersTableBody");
+  tbody.innerHTML = "";
+
+  cachedCustomers.forEach((cust) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${cust.full_name || "-"}</td>
+      <td>${cust.phone || "-"}</td>
+      <td>${cust.role || "customer"}</td>
+      <td>${cust.created_at ? new Date(cust.created_at).toLocaleDateString("ar-EG") : "-"}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+async function loadSettings() {
+  const { data } = await sb
+    .from("store_settings")
+    .select("*")
+    .eq("id", 1)
+    .single();
+
+  if (!data) return;
+  if (data.store_name) document.getElementById("setStoreName").value = data.store_name;
+  if (data.shipping_fee !== undefined && data.shipping_fee !== null) {
+    document.getElementById("setShippingDefault").value = data.shipping_fee;
+  }
+  if (data.support_phone) document.getElementById("setSupportPhone").value = data.support_phone;
+  if (data.transfer_number) document.getElementById("setTransferNumber").value = data.transfer_number;
+}
+
+async function loadAllData() {
+  const [prodsRes, ordersRes, custsRes] = await Promise.all([
+    sb.from("products").select("*").order("created_at", { ascending: false }),
+    sb.from("orders").select("*").order("created_at", { ascending: false }),
+    sb.from("profiles").select("*").order("created_at", { ascending: false })
+  ]);
+
+  cachedProducts = prodsRes.data || [];
+  cachedOrders = ordersRes.data || [];
+  cachedCustomers = custsRes.data || [];
+
+  renderDashboard();
+  renderProducts();
+  renderOrders();
+  renderCustomers();
+  await loadSettings();
+}
+
 function resetProductForm() {
   document.getElementById("productFormTitle").textContent = "إضافة منتج جديد";
-  document.getElementById("productForm").reset();
   document.getElementById("prodId").value = "";
+  document.getElementById("productForm").reset();
+  document.getElementById("prodStock").value = 10;
   document.getElementById("prodActive").checked = true;
 }
 
 document.getElementById("productForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  if (!supabaseClient) return;
   const id = document.getElementById("prodId").value.trim();
-  const priceVal = Number(document.getElementById("prodPrice").value || 0);
-  const stockVal = Math.max(0, Math.floor(Number(document.getElementById("prodStock").value || 0)));
-  const compareVal = document.getElementById("prodComparePrice").value
-    ? Number(document.getElementById("prodComparePrice").value)
-    : null;
-
-  if (priceVal < 0 || (compareVal !== null && compareVal < 0)) {
-    showNotice("السعر لا يمكن أن يكون سالبًا.", true);
-    return;
-  }
-
   const payload = {
-    name: document.getElementById("prodName").value.trim().slice(0, 120),
-    category: document.getElementById("prodCategory").value.trim().slice(0, 60) || null,
-    price: priceVal,
-    compare_at_price: compareVal,
-    stock: stockVal,
-    image_url: document.getElementById("prodImage").value.trim().slice(0, 300) || null,
-    description: document.getElementById("prodDesc").value.trim().slice(0, 500) || null,
+    name: document.getElementById("prodName").value.trim(),
+    category: document.getElementById("prodCategory").value.trim() || null,
+    price: Number(document.getElementById("prodPrice").value),
+    compare_at_price: document.getElementById("prodComparePrice").value
+      ? Number(document.getElementById("prodComparePrice").value)
+      : null,
+    stock: Number(document.getElementById("prodStock").value),
+    image_url: document.getElementById("prodImage").value.trim() || null,
+    description: document.getElementById("prodDesc").value.trim() || null,
     is_active: document.getElementById("prodActive").checked
   };
 
-  const query = id
-    ? supabaseClient.from("products").update(payload).eq("id", id)
-    : supabaseClient.from("products").insert([payload]);
+  const res = id
+    ? await sb.from("products").update(payload).eq("id", id)
+    : await sb.from("products").insert(payload);
 
-  const { error } = await query;
-  if (error) {
-    showNotice("تعذر حفظ بيانات المنتج.", true);
+  if (res.error) {
+    showNotice("تعذر حفظ المنتج: " + res.error.message, true);
     return;
   }
+
   showNotice("تم حفظ المنتج بنجاح.");
   resetProductForm();
-  await refreshAllData();
+  await loadAllData();
 });
 
-const ALLOWED_SHIP_STATUSES = new Set(["pending", "confirmed", "shipped", "delivered", "cancelled"]);
-
-function renderOrders(orders) {
-  const tbody = document.getElementById("ordersTableBody");
-  tbody.innerHTML = "";
-
-  orders.forEach((o) => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td>${escapeHtml(String(o.id || "").slice(0, 8))}</td>
-      <td>${escapeHtml(o.customer_name || "")}<br><span class="muted">${escapeHtml(o.customer_phone || "")}</span></td>
-      <td>${escapeHtml(o.governorate || "")} - ${escapeHtml(o.city || "")}</td>
-      <td>${Number(o.total_amount || 0).toLocaleString("ar-EG")} EGP</td>
-      <td>${escapeHtml(o.payment_method || "")} (${escapeHtml(o.payment_status || "pending")})</td>
-      <td>
-        <select data-ship="${escapeHtml(o.id)}">
-          <option value="pending" ${o.shipping_status === "pending" ? "selected" : ""}>قيد الانتظار</option>
-          <option value="confirmed" ${o.shipping_status === "confirmed" ? "selected" : ""}>مؤكد</option>
-          <option value="shipped" ${o.shipping_status === "shipped" ? "selected" : ""}>تم الشحن</option>
-          <option value="delivered" ${o.shipping_status === "delivered" ? "selected" : ""}>تم التسليم</option>
-          <option value="cancelled" ${o.shipping_status === "cancelled" ? "selected" : ""}>ملغي</option>
-        </select>
-      </td>
-      <td><button type="button" class="small" data-save-order="${escapeHtml(o.id)}">حفظ</button></td>
-    `;
-    tbody.appendChild(tr);
-  });
-
-  tbody.querySelectorAll("[data-save-order]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const orderId = btn.dataset.saveOrder;
-      const selectEl = tbody.querySelector(`[data-ship="${orderId}"]`);
-      const nextStatus = selectEl ? selectEl.value : "pending";
-      if (!ALLOWED_SHIP_STATUSES.has(nextStatus)) {
-        showNotice("حالة شحن غير صالحة.", true);
-        return;
-      }
-      const { error } = await supabaseClient
-        .from("orders")
-        .update({ shipping_status: nextStatus })
-        .eq("id", orderId);
-      if (error) {
-        showNotice("تعذر تحديث حالة الطلب.", true);
-        return;
-      }
-      showNotice("تم تحديث حالة الطلب.");
-      await refreshAllData();
-    });
-  });
-}
-
-function renderCustomers(profiles) {
-  const tbody = document.getElementById("customersTableBody");
-  tbody.innerHTML = "";
-  profiles.forEach((p) => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td>${escapeHtml(p.full_name || "—")}</td>
-      <td>${escapeHtml(p.phone || "—")}</td>
-      <td>${escapeHtml(p.role || "customer")}</td>
-      <td>${p.created_at ? new Date(p.created_at).toLocaleDateString("ar-EG") : "—"}</td>
-    `;
-    tbody.appendChild(tr);
-  });
-}
-
-const SETTINGS_KEY = "ozmo_admin_settings_v1";
-
-function normalizeWaDigits(rawPhone) {
-  let digits = String(rawPhone || "").replace(/\D+/g, "");
-  if (!digits) return "201005823798";
-  if (digits.startsWith("0")) digits = "2" + digits;
-  return digits.slice(0, 15);
-}
-
-function sanitizePhoneDisplay(rawPhone) {
-  const cleaned = String(rawPhone || "").replace(/[^\d+\s-]/g, "").trim().slice(0, 25);
-  return cleaned || "0100 582 3798";
-}
-
-function sanitizeTransferNumber(rawNum) {
-  const cleaned = String(rawNum || "").replace(/[^\d+\s-]/g, "").trim().slice(0, 25);
-  return cleaned || "01010143989";
-}
-
-async function loadSettings() {
-  try {
-    if (supabaseClient) {
-      const { data, error } = await supabaseClient
-        .from("store_settings")
-        .select("*")
-        .eq("id", 1)
-        .maybeSingle();
-
-      if (!error && data) {
-        document.getElementById("setStoreName").value = data.store_name || "OZMO";
-        document.getElementById("setShippingDefault").value = data.shipping_fee ?? 150;
-        document.getElementById("setSupportPhone").value = data.whatsapp_display || "0100 582 3798";
-        const trEl = document.getElementById("setTransferNumber");
-        if (trEl) trEl.value = data.transfer_number || "01010143989";
-        return;
-      }
-    }
-  } catch (_) {}
-}
+document.getElementById("resetProductForm").addEventListener("click", resetProductForm);
 
 document.getElementById("settingsForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const storeName = document.getElementById("setStoreName").value.trim().slice(0, 60) || "OZMO";
-  const shippingFee = Math.max(0, Number(document.getElementById("setShippingDefault").value || 0));
-  const supportPhoneDisplay = sanitizePhoneDisplay(document.getElementById("setSupportPhone").value);
-  const supportWaNumber = normalizeWaDigits(supportPhoneDisplay);
-  const trEl = document.getElementById("setTransferNumber");
-  const transferNumber = sanitizeTransferNumber(trEl ? trEl.value : "01010143989");
+  const payload = {
+    id: 1,
+    store_name: document.getElementById("setStoreName").value.trim() || "OZMO",
+    shipping_fee: Number(document.getElementById("setShippingDefault").value) || 150,
+    support_phone: document.getElementById("setSupportPhone").value.trim(),
+    transfer_number: document.getElementById("setTransferNumber").value.trim()
+  };
 
-  localStorage.setItem(SETTINGS_KEY, JSON.stringify({
-    storeName,
-    shippingDefault: shippingFee,
-    supportPhone: supportPhoneDisplay,
-    transferNumber
-  }));
-
-  if (supabaseClient) {
-    const { error } = await supabaseClient
-      .from("store_settings")
-      .upsert([{
-        id: 1,
-        store_name: storeName,
-        whatsapp_number: supportWaNumber,
-        whatsapp_display: supportPhoneDisplay,
-        transfer_number: transferNumber,
-        shipping_fee: shippingFee,
-        updated_at: new Date().toISOString()
-      }], { onConflict: "id" });
-
-    if (error) {
-      showNotice("تعذر حفظ الإعدادات في قاعدة البيانات.", true);
-      return;
-    }
+  const { error } = await sb.from("store_settings").upsert(payload);
+  if (error) {
+    showNotice("تعذر حفظ الإعدادات: " + error.message, true);
+    return;
   }
-
-  showNotice("تم حفظ إعدادات المتجر وتحديثها بأمان.");
+  showNotice("تم حفظ إعدادات المتجر.");
 });
 
-function escapeHtml(str) {
-  return String(str)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
 
-checkSessionOnce();
+loginForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  loginMsg.classList.add("hidden");
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) {
+    loginMsg.textContent = "بيانات الدخول غير صحيحة.";
+    loginMsg.classList.remove("hidden");
+    return;
+  }
+
+  const isAdmin = await ensureAdmin(data.user);
+  if (!isAdmin) {
+    await sb.auth.signOut();
+    loginMsg.textContent = "هذا الحساب لا يملك صلاحية Admin.";
+    loginMsg.classList.remove("hidden");
+    return;
+  }
+
+  loginScreen.classList.add("hidden");
+  adminApp.classList.remove("hidden");
+  bindSalesControls();
+  await loadAllData();
+});
+
+logoutBtn.addEventListener("click", async () => {
+  await sb.auth.signOut();
+  adminApp.classList.add("hidden");
+  loginScreen.classList.remove("hidden");
+});
+
+(async function init() {
+  bindSalesControls();
+  const { data } = await sb.auth.getSession();
+  const user = data?.session?.user;
+  if (user && (await ensureAdmin(user))) {
+    loginScreen.classList.add("hidden");
+    adminApp.classList.remove("hidden");
+    await loadAllData();
+  }
+})();
