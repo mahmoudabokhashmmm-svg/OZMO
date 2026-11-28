@@ -43,16 +43,16 @@ function renderSalesStat() {
 }
 
 document.addEventListener("click", (e) => {
-  const target = e.target;
-  if (!(target instanceof HTMLElement)) return;
+  const target = e.target instanceof Element ? e.target : null;
+  if (!target) return;
 
-  if (target.id === "resetSalesBtn") {
+  if (target.closest("#resetSalesBtn")) {
     localStorage.setItem(SALES_RESET_KEY, String(rawSalesTotal));
     renderSalesStat();
     showNotice("تم تصفير عرض إجمالي المبيعات.");
   }
 
-  if (target.id === "restoreSalesBtn") {
+  if (target.closest("#restoreSalesBtn")) {
     localStorage.removeItem(SALES_RESET_KEY);
     renderSalesStat();
     showNotice("تمت استعادة إجمالي المبيعات الفعلي.");
