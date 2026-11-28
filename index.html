@@ -6,6 +6,8 @@
   <title>OZMO — Luxury Rolex Timepieces</title>
   <meta name="description" content="OZMO — مجموعة مختارة من ساعات Rolex بتقفيل استثنائي مع معاينة كاملة قبل الاستلام وطلب مباشر عبر واتساب." />
   <meta name="theme-color" content="#060807" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="m127334-0001_v01-portrait.jpeg" />
 
   <!-- Open Graph / Social Share Preview -->
   <meta property="og:type" content="website" />
@@ -96,7 +98,6 @@
       padding-inline: clamp(1.25rem, 4vw, 3.5rem);
     }
 
-    /* 1. Top Announcement Strip */
     .announcement-bar {
       background-color: #030404;
       color: var(--text-light-muted);
@@ -113,7 +114,6 @@
       font-weight: 600;
     }
 
-    /* 2. Minimalist Luxury Header */
     .site-header {
       position: sticky;
       inset-block-start: 0;
@@ -240,7 +240,6 @@
       outline: none;
     }
 
-    /* 3. Navigation Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -401,7 +400,6 @@
       color: var(--text-dark);
     }
 
-    /* 4. Hero */
     .hero-rolex {
       position: relative;
       min-block-size: clamp(600px, 86vh, 860px);
@@ -492,7 +490,6 @@
 
     .pill-btn-glass:hover { border-color: #ffffff; background-color: rgba(255, 255, 255, 0.12); }
 
-    /* 5. Editorial Spotlight */
     .editorial-band {
       background-color: var(--bg-ivory);
       color: var(--text-dark);
@@ -554,7 +551,6 @@
       object-position: center 32%;
     }
 
-    /* 6. Watch Catalogue */
     .catalogue-section {
       background-color: var(--bg-obsidian);
       padding-block: clamp(4.5rem, 8vw, 7rem);
@@ -735,7 +731,6 @@
 
     .btn-wa-pill:hover { border-color: var(--champagne-light); color: var(--champagne-light); }
 
-    /* 7. Concierge & Payment Numbers */
     .concierge-section {
       background-color: var(--bg-ivory);
       color: var(--text-dark);
@@ -786,7 +781,6 @@
 
     .copy-pill-dark:hover { background-color: var(--rolex-green); }
 
-    /* 7.5 Guarantee & FAQ Section */
     .faq-section {
       background-color: var(--bg-deep);
       color: var(--text-light);
@@ -856,7 +850,6 @@
       padding-block-start: 0.75rem;
     }
 
-    /* 8. Modals */
     .modal-wrap {
       position: fixed;
       inset: 0;
@@ -995,7 +988,6 @@
     .spec-row span:first-child { color: var(--text-light-muted); }
     .spec-row span:last-child { color: #ffffff; font-weight: 500; }
 
-    /* 9. Shopping Bag */
     .bag-drawer {
       position: fixed;
       inset-block: 0;
@@ -1354,7 +1346,6 @@
       </div>
     </section>
 
-    <!-- Guarantee & FAQ Section -->
     <section class="faq-section" id="guaranteeFaq">
       <div class="container" id="faqContainer"></div>
     </section>
@@ -2527,6 +2518,12 @@
       const el = document.getElementById(id);
       new MutationObserver(() => linkLabels(el)).observe(el, { childList: true, subtree: true });
     });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
 
     loadBag();
     applyTranslations();
