@@ -1,0 +1,2723 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OZMO — Luxury Rolex Timepieces</title>
+  <meta name="description" content="OZMO — مجموعة مختارة من ساعات Rolex مع معاينة قبل الاستلام وطلب مباشر عبر واتساب." />
+  <meta name="theme-color" content="#060807" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060807'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23C9A75C' stroke-width='4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #060807;
+      --bg-deep: #0b0f0d;
+      --bg-ivory: #f6f5f0;
+      --bg-sand: #ece9e0;
+      --rolex-green: #006039;
+      --rolex-green-dark: #00472a;
+      --champagne: #a37e2c;
+      --champagne-light: #c9a75c;
+      --text-light: #f5f4ef;
+      --text-light-muted: rgba(245, 244, 239, 0.72);
+      --text-dark: #111613;
+      --text-dark-muted: #5a635e;
+      --border-light: rgba(245, 244, 239, 0.14);
+      --border-light-strong: rgba(245, 244, 239, 0.32);
+      --border-dark: rgba(17, 22, 19, 0.12);
+      --border-dark-strong: rgba(17, 22, 19, 0.25);
+
+      --font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-light);
+      font-family: var(--font-ar);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[lang="en"] {
+      font-family: var(--font-sans);
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-light);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-inline-size: 100%;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--champagne-light);
+      outline-offset: 2px;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: var(--font-sans);
+    }
+
+    .container {
+      inline-size: 100%;
+      max-inline-size: 1320px;
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+    }
+
+    /* 1. Top Announcement Strip */
+    .announcement-bar {
+      background-color: #030404;
+      color: var(--text-light-muted);
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      border-block-end: 1px solid var(--border-light);
+      text-align: center;
+      padding-block: 0.55rem;
+      padding-inline: 1rem;
+    }
+
+    .announcement-bar span {
+      color: var(--champagne-light);
+      font-weight: 600;
+    }
+
+    /* 2. Minimalist Luxury Header */
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 90;
+      background-color: rgba(6, 8, 7, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-block-end: 1px solid var(--border-light);
+      transition: background-color 0.3s ease;
+    }
+
+    .header-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      block-size: 84px;
+    }
+
+    .header-start {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .header-end {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.45rem;
+    }
+
+    .hdr-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-inline-size: 42px;
+      block-size: 42px;
+      padding-inline: 0.5rem;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hdr-btn:hover {
+      color: var(--champagne-light);
+    }
+
+    .menu-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .lang-pill {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding-inline: 0.75rem;
+      block-size: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light-strong);
+      background: transparent;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .lang-pill:hover {
+      border-color: var(--champagne-light);
+      color: var(--champagne-light);
+    }
+
+    .bag-count {
+      position: absolute;
+      inset-block-start: 5px;
+      inset-inline-end: 3px;
+      min-inline-size: 17px;
+      block-size: 17px;
+      padding-inline: 4px;
+      border-radius: 999px;
+      background-color: var(--rolex-green);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Centered Brand Wordmark & Clear OZM Monogram */
+    .brand-mark {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      justify-self: center;
+      gap: 0.24rem;
+    }
+
+    .brand-emblem {
+      display: block;
+      inline-size: 76px;
+      block-size: 38px;
+    }
+
+    .brand-word {
+      display: block;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0.36em;
+      padding-left: 0.36em;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    /* Search Bar Drop-down */
+    .search-bar-wrap {
+      display: none;
+      background-color: #0b0e0d;
+      border-block-end: 1px solid var(--border-light);
+      padding-block: 1rem;
+    }
+
+    .search-bar-wrap.open {
+      display: block;
+    }
+
+    .search-field-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-block-end: 1px solid var(--border-light-strong);
+      padding-block-end: 0.5rem;
+    }
+
+    .search-field-row input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      font-size: 0.98rem;
+      color: #ffffff;
+      outline: none;
+    }
+
+    /* 3. Two-Column Slide-out Navigation Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(4px);
+      display: none;
+      z-index: 120;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .nav-drawer {
+      position: fixed;
+      inset-block: 0;
+      inset-inline-start: 0;
+      inline-size: min(100vw, 440px);
+      background-color: var(--bg-ivory);
+      color: var(--text-dark);
+      z-index: 130;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.38s var(--ease);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    html[dir="rtl"] .nav-drawer {
+      transform: translateX(100%);
+    }
+
+    html[dir="ltr"] .nav-drawer {
+      transform: translateX(-100%);
+    }
+
+    .nav-drawer.open {
+      transform: translateX(0) !important;
+    }
+
+    .nav-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      block-size: 70px;
+      padding-inline: 1.5rem;
+      border-block-end: 1px solid var(--border-dark);
+    }
+
+    .nav-drawer-brand {
+      direction: ltr;
+      font-family: var(--font-sans);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      padding-left: 0.34em;
+      color: var(--text-dark);
+    }
+
+    .nav-drawer-close {
+      inline-size: 38px;
+      block-size: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    .nav-drawer-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .mega-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .mega-col-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      margin-block-end: 1.1rem;
+    }
+
+    .mega-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .mega-list button,
+    .mega-list a {
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: start;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text-dark-muted);
+      cursor: pointer;
+      transition: color 0.2s ease, transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .mega-list button:hover,
+    .mega-list a:hover {
+      color: var(--rolex-green);
+    }
+
+    .tag-new {
+      font-family: var(--font-sans);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--rolex-green);
+      text-transform: uppercase;
+    }
+
+    /* Bottom Utility Grid */
+    .drawer-utility-grid {
+      padding-block-start: 1.5rem;
+      border-block-start: 1px solid var(--border-dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem 1.5rem;
+    }
+
+    .drawer-utility-grid a,
+    .drawer-utility-grid button {
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: start;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .drawer-utility-grid a:hover,
+    .drawer-utility-grid button:hover {
+      color: var(--rolex-green);
+    }
+
+    .nav-drawer-footer {
+      padding: 1rem 1.5rem;
+      border-block-start: 1px solid var(--border-dark);
+      background-color: var(--bg-sand);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--text-dark);
+    }
+
+    .drawer-lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: transparent;
+      border: 1px solid var(--border-dark-strong);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-dark);
+    }
+
+    /* 4. Rolex.com/ar Inspired Full-Bleed Hero */
+    .hero-rolex {
+      position: relative;
+      min-block-size: clamp(600px, 86vh, 860px);
+      background-color: #04131a;
+      background-image:
+        linear-gradient(180deg, rgba(4, 15, 20, 0.35) 0%, rgba(4, 15, 20, 0.15) 45%, rgba(6, 8, 7, 0.94) 100%),
+        url('m136660-0005_1170x2532.jpg');
+      background-size: cover;
+      background-position: center 22%;
+      background-repeat: no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-block: clamp(3rem, 6vw, 5rem);
+      border-block-end: 1px solid var(--border-light);
+    }
+
+    .hero-rolex-content {
+      max-inline-size: 680px;
+      margin-inline: auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #a9d0e0;
+      margin-block-end: 0.85rem;
+    }
+
+    .hero-headline {
+      font-size: clamp(2.4rem, 5vw, 4.25rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-block-end: 1rem;
+    }
+
+    html[lang="en"] .hero-headline {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.98rem, 1.2vw, 1.1rem);
+      font-weight: 300;
+      color: rgba(245, 244, 239, 0.86);
+      max-inline-size: 52ch;
+      margin-block-end: 2rem;
+    }
+
+    /* Rolex Signature Pill Buttons */
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+    }
+
+    .pill-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding-block: 0.85rem;
+      padding-inline: 2rem;
+      border-radius: 999px;
+      background-color: var(--rolex-green);
+      border: 1px solid var(--rolex-green);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .pill-btn-primary:hover {
+      background-color: var(--rolex-green-dark);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding-block: 0.85rem;
+      padding-inline: 1.85rem;
+      border-radius: 999px;
+      background-color: rgba(6, 8, 7, 0.45);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .pill-btn-glass:hover {
+      border-color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* 5. Editorial Heritage & Spotlight Section */
+    .editorial-band {
+      background-color: var(--bg-ivory);
+      color: var(--text-dark);
+      padding-block: clamp(4rem, 7vw, 6rem);
+      border-block-end: 1px solid var(--border-dark);
+    }
+
+    .editorial-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: center;
+    }
+
+    .editorial-kicker {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rolex-green);
+      margin-block-end: 0.75rem;
+    }
+
+    .editorial-title {
+      font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--text-dark);
+      margin-block-end: 1.1rem;
+    }
+
+    html[lang="en"] .editorial-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+    }
+
+    .editorial-text {
+      font-size: 0.98rem;
+      color: var(--text-dark-muted);
+      line-height: 1.8;
+      margin-block-end: 1.75rem;
+    }
+
+    .editorial-visual {
+      background-color: #0b1926;
+      aspect-ratio: 3 / 4;
+      max-block-size: 560px;
+      inline-size: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .editorial-visual img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      object-position: center 32%;
+    }
+
+    /* 6. Watch Catalogue Gallery */
+    .catalogue-section {
+      background-color: var(--bg-obsidian);
+      padding-block: clamp(4.5rem, 8vw, 7rem);
+      border-block-end: 1px solid var(--border-light);
+    }
+
+    .catalogue-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-block-end: 2.5rem;
+    }
+
+    .catalogue-title {
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    html[lang="en"] .catalogue-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-block-end: 3rem;
+    }
+
+    .f-pill {
+      padding-block: 0.55rem;
+      padding-inline: 1.15rem;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid var(--border-light-strong);
+      color: var(--text-light-muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .f-pill:hover {
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    .f-pill.active {
+      background-color: var(--rolex-green);
+      border-color: var(--rolex-green);
+      color: #ffffff;
+    }
+
+    .watches-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.5rem 1.75rem;
+    }
+
+    .watch-piece {
+      display: flex;
+      flex-direction: column;
+      border-block-end: 1px solid var(--border-light);
+      padding-block-end: 1.5rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .watch-piece:hover {
+      border-color: var(--champagne-light);
+    }
+
+    .piece-stage {
+      position: relative;
+      background-color: #000000;
+      aspect-ratio: 4 / 4.5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      margin-block-end: 1.25rem;
+    }
+
+    .piece-stage img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      transition: transform 0.7s var(--ease);
+    }
+
+    .watch-piece:hover .piece-stage img {
+      transform: scale(1.05);
+    }
+
+    .piece-tag {
+      position: absolute;
+      inset-block-start: 0.9rem;
+      inset-inline-start: 0.9rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--champagne-light);
+      background-color: rgba(6, 8, 7, 0.78);
+      border: 1px solid var(--border-light);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .piece-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .piece-ref {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--champagne-light);
+      direction: ltr;
+      text-align: start;
+    }
+
+    .piece-name {
+      font-family: var(--font-sans);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: #ffffff;
+      direction: ltr;
+      text-align: start;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .piece-name:hover {
+      color: var(--champagne-light);
+    }
+
+    .piece-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-light-muted);
+      line-height: 1.55;
+      margin-block-end: 0.65rem;
+    }
+
+    .piece-bottom {
+      margin-block-start: auto;
+      padding-block-start: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .piece-price {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .piece-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-add-pill {
+      padding-block: 0.52rem;
+      padding-inline: 1.1rem;
+      border-radius: 999px;
+      background-color: var(--rolex-green);
+      border: 1px solid var(--rolex-green);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-add-pill:hover {
+      background-color: var(--rolex-green-dark);
+    }
+
+    .btn-wa-pill {
+      padding-block: 0.52rem;
+      padding-inline: 0.9rem;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid var(--border-light-strong);
+      color: var(--text-light);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-wa-pill:hover {
+      border-color: var(--champagne-light);
+      color: var(--champagne-light);
+    }
+
+    /* 7. Concierge & Payment Numbers Section */
+    .concierge-section {
+      background-color: var(--bg-ivory);
+      color: var(--text-dark);
+      padding-block: clamp(4rem, 7vw, 6rem);
+      border-block-end: 1px solid var(--border-dark);
+    }
+
+    .concierge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .number-list {
+      display: flex;
+      flex-direction: column;
+      border-block-start: 1px solid var(--border-dark);
+    }
+
+    .number-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 1.35rem;
+      border-block-end: 1px solid var(--border-dark);
+    }
+
+    .number-info span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-dark-muted);
+      margin-block-end: 0.2rem;
+    }
+
+    .number-info strong {
+      font-family: var(--font-sans);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--rolex-green);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .copy-pill-dark {
+      padding-block: 0.5rem;
+      padding-inline: 1.15rem;
+      border-radius: 999px;
+      background-color: var(--text-dark);
+      color: #ffffff;
+      border: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .copy-pill-dark:hover {
+      background-color: var(--rolex-green);
+    }
+
+    /* 8. Modals (Watch Quick-View + Exchange Modal) */
+    .modal-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background-color: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-wrap.open {
+      display: flex;
+    }
+
+    .spec-modal {
+      background-color: #0b0e0d;
+      border: 1px solid var(--border-light-strong);
+      inline-size: min(100%, 880px);
+      max-block-size: 90vh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      position: relative;
+    }
+
+    .exchange-modal {
+      background-color: var(--bg-ivory);
+      color: var(--text-dark);
+      border: 1px solid var(--border-dark-strong);
+      inline-size: min(100%, 540px);
+      max-block-size: 92vh;
+      overflow-y: auto;
+      padding: clamp(1.5rem, 4vw, 2.25rem);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .spec-close {
+      position: absolute;
+      inset-block-start: 1rem;
+      inset-inline-end: 1rem;
+      z-index: 5;
+      inline-size: 38px;
+      block-size: 38px;
+      border-radius: 999px;
+      background-color: rgba(6, 8, 7, 0.85);
+      border: 1px solid var(--border-light-strong);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .exchange-close {
+      position: absolute;
+      inset-block-start: 1.1rem;
+      inset-inline-end: 1.1rem;
+      inline-size: 36px;
+      block-size: 36px;
+      border-radius: 999px;
+      background-color: transparent;
+      border: 1px solid var(--border-dark-strong);
+      color: var(--text-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .exchange-close:hover {
+      border-color: var(--rolex-green);
+      color: var(--rolex-green);
+    }
+
+    .policy-rule-card {
+      background-color: #ffffff;
+      border-inline-start: 3px solid var(--rolex-green);
+      border-block: 1px solid var(--border-dark);
+      border-inline-end: 1px solid var(--border-dark);
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .policy-rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text-dark);
+    }
+
+    .policy-rule-item svg {
+      flex-shrink: 0;
+      margin-block-start: 0.2rem;
+      color: var(--rolex-green);
+    }
+
+    .policy-duration-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: rgba(0, 96, 57, 0.08);
+      border: 1px solid rgba(0, 96, 57, 0.25);
+      color: var(--rolex-green);
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 0.55rem 0.85rem;
+    }
+
+    .spec-media {
+      background-color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      min-block-size: 360px;
+    }
+
+    .spec-media img {
+      max-block-size: 380px;
+      object-fit: contain;
+    }
+
+    .spec-details {
+      padding: 2.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .spec-table {
+      border-block-start: 1px solid var(--border-light);
+      display: grid;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      padding-block: 0.65rem;
+      border-block-end: 1px solid var(--border-light);
+      font-size: 0.84rem;
+    }
+
+    .spec-row span:first-child {
+      color: var(--text-light-muted);
+    }
+
+    .spec-row span:last-child {
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    /* 9. Shopping Bag & Checkout Drawer */
+    .bag-drawer {
+      position: fixed;
+      inset-block: 0;
+      inset-inline-end: 0;
+      inline-size: min(100vw, 480px);
+      background-color: var(--bg-ivory);
+      color: var(--text-dark);
+      z-index: 135;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.38s var(--ease);
+    }
+
+    html[dir="rtl"] .bag-drawer {
+      transform: translateX(-100%);
+    }
+
+    html[dir="ltr"] .bag-drawer {
+      transform: translateX(100%);
+    }
+
+    .bag-drawer.open {
+      transform: translateX(0) !important;
+    }
+
+    .bag-head {
+      padding: 1.25rem 1.5rem;
+      background-color: var(--bg-obsidian);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bag-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .bag-item {
+      display: grid;
+      grid-template-columns: 72px 1fr auto;
+      gap: 0.9rem;
+      align-items: center;
+      padding-block-end: 1rem;
+      border-block-end: 1px solid var(--border-dark);
+    }
+
+    .bag-item img {
+      inline-size: 72px;
+      block-size: 72px;
+      object-fit: contain;
+      background-color: #000000;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-block-start: 0.4rem;
+      border: 1px solid var(--border-dark-strong);
+      border-radius: 999px;
+      padding-inline: 0.35rem;
+    }
+
+    .qty-box button {
+      inline-size: 24px;
+      block-size: 24px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .checkout-group-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      padding-block-end: 0.45rem;
+      border-block-end: 1px solid var(--border-dark);
+      margin-block-end: 0.85rem;
+    }
+
+    .field-grid {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .field-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-dark-muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      background-color: #ffffff;
+      border: 1px solid var(--border-dark-strong);
+      padding: 0.65rem 0.8rem;
+      font-size: 0.88rem;
+      color: var(--text-dark);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-block-size: 92px;
+      line-height: 1.6;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--rolex-green);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.82rem;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      margin-block-start: 0.22rem;
+      accent-color: var(--rolex-green);
+      inline-size: 16px;
+      block-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .pay-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .pay-radio {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .pay-radio input {
+      position: absolute;
+      opacity: 0;
+    }
+
+    .pay-box {
+      padding: 0.75rem;
+      background-color: #ffffff;
+      border: 1px solid var(--border-dark-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      transition: all 0.2s ease;
+    }
+
+    .pay-radio input:checked + .pay-box {
+      border-color: var(--rolex-green);
+      background-color: rgba(0, 96, 57, 0.06);
+      box-shadow: inset 0 0 0 1px var(--rolex-green);
+    }
+
+    .pay-box strong {
+      font-size: 0.84rem;
+      color: var(--text-dark);
+    }
+
+    .pay-box span {
+      font-size: 0.72rem;
+      color: var(--text-dark-muted);
+    }
+
+    .transfer-notice {
+      background-color: var(--bg-sand);
+      border: 1px solid var(--border-dark-strong);
+      padding: 0.95rem;
+      display: grid;
+      gap: 0.7rem;
+      font-size: 0.83rem;
+    }
+
+    .copy-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #ffffff;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border-dark);
+    }
+
+    .summary-box {
+      background-color: #ffffff;
+      border: 1px solid var(--border-dark);
+      padding: 0.95rem;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-dark-muted);
+    }
+
+    .summary-line.total {
+      padding-block-start: 0.5rem;
+      border-block-start: 1px solid var(--border-dark);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--rolex-green);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: #030404;
+      color: var(--text-light-muted);
+      padding-block: 3rem;
+      font-size: 0.82rem;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    @media (max-width: 1024px) {
+      .watches-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .editorial-split,
+      .concierge-grid,
+      .spec-modal {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .watches-gallery,
+      .pay-grid,
+      .field-2col {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-label {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* --- Polish layer --- */
+    .skip-link{position:absolute;inset-block-start:-100px;inset-inline-start:1rem;z-index:300;background:var(--champagne-light);color:#111;padding:.6rem 1rem;border-radius:999px;font-weight:600}
+    .skip-link:focus{inset-block-start:.75rem}
+    h1,h2,h3{text-wrap:balance}
+    .piece-price,.summary-line,.spec-row{font-variant-numeric:tabular-nums}
+    .hero-eyebrow,.editorial-kicker,.mega-col-title{text-transform:none;letter-spacing:.04em}
+    .piece-stage:focus-visible{outline:2px solid var(--champagne-light);outline-offset:-2px}
+    .bag-count{transition:transform .25s var(--ease)}
+    .hero-headline{text-shadow:0 2px 24px rgba(0,0,0,.35)}
+    @media (hover:none){.watch-piece:hover .piece-stage img{transform:none}}
+    @media (max-width:600px){
+      .piece-bottom{flex-direction:column;align-items:stretch}
+      .piece-btns{inline-size:100%}
+      .piece-btns .btn-add-pill{flex:1;padding-block:.75rem}
+      .btn-wa-pill{padding-block:.75rem}
+      .header-inner{block-size:72px}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+  <!-- 1. Top Announcement Bar -->
+  <div class="announcement-bar" id="topAnnouncement"></div>
+
+  <!-- 2. Minimalist Luxury Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-start">
+        <button type="button" class="hdr-btn" id="openMenuBtn" aria-label="Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span class="menu-label" id="headerMenuText">القائمة</span>
+        </button>
+
+        <button type="button" class="hdr-btn" id="toggleSearchBtn" aria-label="Search">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Centered OZMO Brand with Clear OZM Monogram -->
+      <a href="#" class="brand-mark" aria-label="OZMO">
+        <svg class="brand-emblem" viewBox="0 0 88 44" fill="none" aria-hidden="true">
+          <!-- Outer Pill / Frame -->
+          <rect x="2" y="2" width="84" height="40" rx="20" stroke="#C9A75C" stroke-width="1.8" />
+          <!-- O -->
+          <circle cx="22" cy="22" r="8.5" stroke="#C9A75C" stroke-width="2.1" />
+          <!-- Z -->
+          <path d="M36 14H50L36 30H50" stroke="#C9A75C" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" />
+          <!-- M -->
+          <path d="M57 30V14L65 23.5L73 14V30" stroke="#C9A75C" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" />
+        </svg>
+        <span class="brand-word">OZMO</span>
+      </a>
+
+      <div class="header-end">
+        <button type="button" class="lang-pill" id="headerLangBtn" onclick="toggleLanguage()">EN</button>
+
+        <button type="button" class="hdr-btn" id="openBagBtn" aria-label="Shopping Bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="bag-count" id="bagCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Live Search Bar -->
+    <div class="search-bar-wrap" id="searchBarWrap">
+      <div class="container">
+        <div class="search-field-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A75C" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <input type="search" id="liveSearchInput" aria-label="بحث / Search" oninput="handleSearch(this.value)" />
+          <button type="button" class="hdr-btn" onclick="clearSearch()" aria-label="Close Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Slide-out 3-Line Navigation Drawer -->
+  <div class="drawer-backdrop" id="globalBackdrop"></div>
+  <aside class="nav-drawer" id="navDrawer" role="dialog" aria-modal="true" aria-label="Navigation Menu">
+    <div class="nav-drawer-top">
+      <button type="button" class="nav-drawer-close" id="closeMenuBtn" aria-label="Close Menu">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <span class="nav-drawer-brand">OZMO</span>
+      <span style="inline-size:38px;"></span>
+    </div>
+
+    <div class="nav-drawer-scroll" id="navDrawerBody"></div>
+
+    <div class="nav-drawer-footer">
+      <button type="button" class="drawer-lang-switch" onclick="toggleLanguage()" id="drawerLangBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+        <span id="drawerLangLabel">English</span>
+      </button>
+      <span id="drawerRegionLabel">مصر • EGP</span>
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- 4. Rolex.com/ar Full-Bleed Hero -->
+    <section class="hero-rolex">
+      <div class="container">
+        <div class="hero-rolex-content">
+          <h1 class="hero-headline" id="heroHeadline"></h1>
+          <p class="hero-sub" id="heroSub"></p>
+          <div class="hero-pills">
+            <a href="#catalogue" class="pill-btn-primary" id="heroCtaExplore"></a>
+            <a href="#" id="heroCtaWa" target="_blank" rel="noopener" class="pill-btn-glass"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Editorial Heritage & Spotlight Section -->
+    <section class="editorial-band">
+      <div class="container editorial-split">
+        <div>
+          <span class="editorial-kicker" id="editKicker"></span>
+          <h2 class="editorial-title" id="editTitle"></h2>
+          <p class="editorial-text" id="editText"></p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+            <button type="button" class="pill-btn-primary" onclick="openSpecModal('w-spotlight')" id="editBtnDetails"></button>
+            <button type="button" class="copy-pill-dark" onclick="addToBag('w-spotlight')" id="editBtnBag"></button>
+          </div>
+        </div>
+        <div class="editorial-visual">
+          <img id="spotlightImg" src="m127334-0001_v01-portrait.jpeg" decoding="async" alt="Rolex Oyster Perpetual Land-Dweller 40" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Full 19-Watch Catalogue -->
+    <section class="catalogue-section" id="catalogue">
+      <div class="container">
+        <div class="catalogue-top">
+          <div>
+            <span class="editorial-kicker" style="color:var(--champagne-light);" id="catKicker"></span>
+            <h2 class="catalogue-title" id="catTitle"></h2>
+          </div>
+          <p style="font-size:0.9rem; color:var(--text-light-muted); max-inline-size:46ch;" id="catDesc"></p>
+        </div>
+
+        <div class="filter-pills" id="filterPills"></div>
+        <div class="watches-gallery" id="watchesGallery"></div>
+      </div>
+    </section>
+
+    <!-- 7. Concierge & Payment Numbers Section -->
+    <section class="concierge-section" id="concierge">
+      <div class="container concierge-grid">
+        <div>
+          <span class="editorial-kicker" id="concKicker"></span>
+          <h2 class="editorial-title" id="concTitle"></h2>
+          <p class="editorial-text" id="concText"></p>
+        </div>
+
+        <div class="number-list">
+          <div class="number-row">
+            <div class="number-info">
+              <span id="lblOrderNum"></span>
+              <strong>0100 582 3798</strong>
+            </div>
+            <a href="#" id="concWaBtn" target="_blank" rel="noopener" class="pill-btn-primary" style="padding-block:0.55rem; padding-inline:1.25rem; font-size:0.8rem;"></a>
+          </div>
+
+          <div class="number-row">
+            <div class="number-info">
+              <span id="lblPayNum"></span>
+              <strong>0101 014 3989</strong>
+            </div>
+            <button type="button" class="copy-pill-dark" onclick="copyNumber('01010143989', this)" id="copyPayBtn"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div><strong class="ltr" style="color:#ffffff; letter-spacing:0.25em;">OZMO</strong> — <span id="footerTag"></span></div>
+      <div>© 2026 OZMO</div>
+    </div>
+  </footer>
+
+  <!-- Watch Specification Modal -->
+  <div class="modal-wrap" id="specModalWrap" onclick="if(event.target===this) closeSpecModal()">
+    <div class="spec-modal" id="specModalCard" role="dialog" aria-modal="true" aria-label="Watch details"></div>
+  </div>
+
+  <!-- Exchange Request Modal (الاستبدال) -->
+  <div class="modal-wrap" id="exchangeModalWrap" onclick="if(event.target===this) closeExchangeModal()">
+    <div class="exchange-modal" id="exchangeModalCard" role="dialog" aria-modal="true" aria-label="Exchange request"></div>
+  </div>
+
+  <!-- Shopping Bag & Checkout Drawer -->
+  <aside class="bag-drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+    <div class="bag-head">
+      <h2 style="font-size:1.05rem; font-weight:600;" id="bagDrawerTitle"></h2>
+      <button type="button" class="hdr-btn" id="closeBagBtn" aria-label="Close Bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="bag-body" id="bagDrawerBody"></div>
+  </aside>
+
+  <script>
+    const CONFIG = {
+      orderPhoneDisplay: '0100 582 3798',
+      orderWaNumber: '201005823798',
+      transferNumber: '01010143989',
+      shippingFee: 150
+    };
+
+    const SPOTLIGHT_WATCH = {
+      id: 'w-spotlight',
+      cat: 'op',
+      featured: 'new',
+      ref: 'REF. 127334',
+      title: 'Rolex Land-Dweller 40',
+      price: 8000,
+      image: 'm127334-0001_v01-portrait.jpeg',
+      badge: { ar: 'إصدار حصري', en: 'Spotlight Edition' },
+      desc: {
+        ar: 'ميناء أبيض ناصع بنقشة خلية النحل (Honeycomb) وأرقام 6 و 9 مع إطار مخدّد وسوار Flat Jubilee المدمج.',
+        en: 'Intense white honeycomb-motif dial with open 6 & 9 numerals, fluted bezel, and integrated Flat Jubilee bracelet.'
+      },
+      specs: { diameter: '40 mm', bezel: 'Fluted Bezel', bracelet: 'Flat Jubilee' }
+    };
+
+    const WATCHES = [
+      {
+        id: 'w-1', cat: 'diver', featured: 'bestseller',
+        ref: 'REF. 136660', title: 'Rolex Deepsea D-Blue',
+        price: 7900, image: 'm136660-0005.png',
+        badge: { ar: 'الأكثر طلبًا', en: 'Best Seller' },
+        desc: {
+          ar: 'ميناء أزرق متدرج وإطار سيراكروم أسود أحادي الاتجاه مع صمام هيليوم وسوار أويستر.',
+          en: 'D-blue gradient dial with unidirectional black Cerachrom bezel, helium escape valve, and Oyster bracelet.'
+        },
+        specs: { diameter: '44 mm', bezel: 'Black Cerachrom', bracelet: 'Oyster Steel' }
+      },
+      {
+        id: 'w-2', cat: 'datejust', featured: 'gold',
+        ref: 'REF. 279173', title: 'Rolex Datejust Two-Tone',
+        price: 7200, image: 'm279173-0007.avif',
+        badge: { ar: 'فولاذ وذهب', en: 'Rolesor Gold' },
+        desc: {
+          ar: 'تناغم الفولاذ والذهب الأصفر مع إطار مخدّد ومؤشرات مرصّعة وسوار جوبيلي.',
+          en: 'Yellow Rolesor steel and gold case with fluted bezel, diamond-set hour markers, and Jubilee bracelet.'
+        },
+        specs: { diameter: '36 mm', bezel: 'Fluted Gold-Tone', bracelet: 'Jubilee Two-Tone' }
+      },
+      {
+        id: 'w-3', cat: 'datejust', featured: 'new',
+        ref: 'REF. 126334', title: 'Rolex Datejust 41 Mint Green',
+        price: 7000, image: 'm126334-0033.avif',
+        badge: { ar: 'وصل حديثًا', en: 'New Arrival' },
+        desc: {
+          ar: 'ميناء أخضر زمردي لامع وإطار مخدّد وعدسة سايكلوبس للتاريخ وسوار أويستر.',
+          en: 'Sunburst mint green dial with fluted bezel, Cyclops date lens, and brushed Oyster bracelet.'
+        },
+        specs: { diameter: '41 mm', bezel: 'Fluted Bezel', bracelet: 'Oyster Steel' }
+      },
+      {
+        id: 'w-4', cat: 'diver', featured: 'gold',
+        ref: 'REF. 126613LB', title: 'Rolex Submariner Date "Bluesy"',
+        price: 7600, image: 'm126613lb-0002.avif',
+        badge: { ar: 'إصدار أيقوني', en: 'Iconic Edition' },
+        desc: {
+          ar: 'إطار وميناء أزرق ملكي مع تفاصيل ذهبية وسوار أويستر ثنائي اللون.',
+          en: 'Royal blue dial and Cerachrom bezel paired with gold-tone center links and crown.'
+        },
+        specs: { diameter: '41 mm', bezel: 'Blue Cerachrom', bracelet: 'Oyster Two-Tone' }
+      },
+      {
+        id: 'w-5', cat: 'gmt', featured: 'bestseller',
+        ref: 'REF. 126710BLNR', title: 'Rolex GMT-Master II "Batman"',
+        price: 7500, image: 'm126710blnr-0003.avif',
+        badge: { ar: 'الأكثر مبيعًا', en: 'Best Seller' },
+        desc: {
+          ar: 'إطار سيراكروم ثنائي اللون أسود وأزرق بـ 24 ساعة وعقرب GMT أزرق.',
+          en: 'Two-tone black and blue 24-hour Cerachrom bezel with matching blue GMT hand.'
+        },
+        specs: { diameter: '40 mm', bezel: 'Black / Blue 24h', bracelet: 'Oyster Steel' }
+      },
+      {
+        id: 'w-6', cat: 'gmt', featured: 'under7',
+        ref: 'REF. 126900', title: 'Rolex Air-King',
+        price: 6400, image: 'm126900-0001.avif',
+        badge: { ar: 'متاح الآن', en: 'Available' },
+        desc: {
+          ar: 'ميناء أسود رياضي بأرقام واضحة وعقرب ثواني أخضر مع تاج ذهبي.',
+          en: 'Aviation-inspired black dial with prominent 3-6-9 numerals and green seconds hand.'
+        },
+        specs: { diameter: '40 mm', bezel: 'Smooth Steel', bracelet: 'Oyster Steel' }
+      },
+      {
+        id: 'w-7', cat: 'gmt', featured: 'new',
+        ref: 'REF. 126720VTNR', title: 'Rolex GMT-Master II "Sprite"',
+        price: 7600, image: 'm126720vtnr-0001.avif',
+        badge: { ar: 'إصدار خاص', en: 'Left-Hand Crown' },
+        desc: {
+          ar: 'إطار أسود وأخضر مع تاج ضبط يساري وعدسة تاريخ عند الساعة 9.',
+          en: 'Black and green Cerachrom bezel with left-side winding crown and 9 o’clock date window.'
+        },
+        specs: { diameter: '40 mm', bezel: 'Black / Green 24h', bracelet: 'Oyster Steel' }
+      },
+      {
+        id: 'w-8', cat: 'datejust', featured: 'under7',
+        ref: 'REF. 126200', title: 'Rolex Datejust White Roman',
+        price: 6800, image: 'm126200-0002.avif',
+        badge: { ar: 'كلاسيك', en: 'Classic' },
+        desc: {
+          ar: 'ميناء أبيض ناصع بأرقام رومانية كلاسيكية وإطار مصقول وسوار أويستر.',
+          en: 'Crisp white dial with Roman numerals, smooth bezel, and classic Oyster bracelet.'
+        },
+        specs: { diameter: '36 mm', bezel: 'Smooth Steel', bracelet: 'Oyster Steel' }
+      },
+      {
+        id: 'w-9', cat: 'op', featured: 'gold',
+        ref: 'REF. 276208', title: 'Rolex Oyster Perpetual Gold',
+        price: 6700, image: 'm276208-0002.avif',
+        badge: { ar: 'لون ذهبي', en: 'Gold Tone' },
+        desc: {
+          ar: 'هيكل وسوار باللون الذهبي الكامل مع ميناء أخضر داكن أنيق.',
+          en: 'Full gold-tone Oyster case and bracelet paired with a deep heritage green dial.'
+        },
+        specs: { diameter: '36 mm', bezel: 'Domed Gold-Tone', bracelet: 'Oyster Gold-Tone' }
+      },
+      {
+        id: 'w-10', cat: 'daydate', featured: 'gold',
+        ref: 'REF. 228238', title: 'Rolex Day-Date 40 Yellow Gold',
+        price: 8000, image: 'm228238-0069.avif',
+        badge: { ar: 'إصدار فاخر', en: 'Signature Piece' },
+        desc: {
+          ar: 'سوار بريزيدنت باللون الذهبي وميناء أخضر متدرج بأرقام رومانية وعرض اليوم والتاريخ.',
+          en: 'Yellow gold-tone President bracelet with ombré green Roman dial and day-date aperture.'
+        },
+        specs: { diameter: '40 mm', bezel: 'Fluted Gold-Tone', bracelet: 'President Link' }
+      },
+      {
+        id: 'w-11', cat: 'datejust', featured: 'under7',
+        ref: 'REF. 126334', title: 'Rolex Datejust 41 Slate Jubilee',
+        price: 6900, image: 'm126334-0014.avif',
+        badge: { ar: 'متاح الآن', en: 'Available' },
+        desc: {
+          ar: 'ميناء رمادي معدني وإطار مخدّد مع سوار جوبيلي خماسي الحلقات.',
+          en: 'Rhodium slate sunburst dial with fluted bezel and five-piece Jubilee bracelet.'
+        },
+        specs: { diameter: '41 mm', bezel: 'Fluted Bezel', bracelet: 'Jubilee Steel' }
+      },
+      {
+        id: 'w-12', cat: 'op', featured: 'under7',
+        ref: 'REF. 134300', title: 'Rolex Oyster Perpetual Silver',
+        price: 6200, image: 'm134300-0004.avif',
+        badge: { ar: 'سعر مميز', en: 'Essential' },
+        desc: {
+          ar: 'ميناء فضي مشرق مع مؤشرات بحواف ذهبية وهيكل أويستر انسيابي.',
+          en: 'Sunray silver dial accented with gold-rimmed hour markers and clean Oyster case.'
+        },
+        specs: { diameter: '41 mm', bezel: 'Domed Steel', bracelet: 'Oyster Steel' }
+      },
+      {
+        id: 'w-13', cat: 'datejust', featured: 'diamond',
+        ref: 'REF. 126284RBR', title: 'Rolex Datejust Mother-of-Pearl',
+        price: 7400, image: 'm126284rbr-0011.avif',
+        badge: { ar: 'إطار مرصّع', en: 'Diamond Bezel' },
+        desc: {
+          ar: 'ميناء عرق اللؤلؤ الطبيعي وإطار مرصّع بالكامل مع سوار جوبيلي.',
+          en: 'Natural mother-of-pearl dial framed by a brilliant-set bezel and Jubilee bracelet.'
+        },
+        specs: { diameter: '36 mm', bezel: 'Gem-Set Bezel', bracelet: 'Jubilee Steel' }
+      },
+      {
+        id: 'w-14', cat: 'datejust', featured: 'under7',
+        ref: 'REF. 279174', title: 'Rolex Datejust Silver Jubilee',
+        price: 6600, image: 'm279174-0020.avif',
+        badge: { ar: 'كلاسيك', en: 'Classic' },
+        desc: {
+          ar: 'إطار مخدّد وميناء فضي مصقول مع عدسة تاريخ وسوار جوبيلي.',
+          en: 'Fluted bezel and monochromatic silver dial paired with a classic Jubilee bracelet.'
+        },
+        specs: { diameter: '36 mm', bezel: 'Fluted Bezel', bracelet: 'Jubilee Steel' }
+      },
+      {
+        id: 'w-15', cat: 'op', featured: 'under7',
+        ref: 'REF. 126000', title: 'Rolex Oyster Perpetual Green',
+        price: 6300, image: 'm126000-0001.avif',
+        badge: { ar: 'متاح الآن', en: 'Available' },
+        desc: {
+          ar: 'ميناء أخضر زاهي وعقارب مضيئة بتصميم عملي أنيق لكل الأوقات.',
+          en: 'Vibrant green lacquer dial with Chromalight indices and brushed Oyster bracelet.'
+        },
+        specs: { diameter: '36 mm', bezel: 'Domed Steel', bracelet: 'Oyster Steel' }
+      },
+      {
+        id: 'w-16', cat: 'daydate', featured: 'new',
+        ref: 'REF. 228239', title: 'Rolex Day-Date 40 Olive Green',
+        price: 7900, image: 'm228239-0033.avif',
+        badge: { ar: 'إصدار مميز', en: 'Special Edition' },
+        desc: {
+          ar: 'ميناء أخضر زيتوني بأرقام رومانية وإطار مخدّد وسوار بريزيدنت فضي.',
+          en: 'Signature olive green dial with faceted Roman numerals and President bracelet.'
+        },
+        specs: { diameter: '40 mm', bezel: 'Fluted Bezel', bracelet: 'President Link' }
+      },
+      {
+        id: 'w-17', cat: 'daydate', featured: 'bestseller',
+        ref: 'REF. 336934', title: 'Rolex Sky-Dweller Mint Green',
+        price: 7800, image: 'm336934-0001.avif',
+        badge: { ar: 'الأعلى طلبًا', en: 'Most Requested' },
+        desc: {
+          ar: 'ميناء أخضر نعناعي مع قرص 24 ساعة لا مركزي وإطار مخدّد.',
+          en: 'Mint green dial featuring off-center 24-hour disc and fluted Ring Command bezel.'
+        },
+        specs: { diameter: '42 mm', bezel: 'Fluted Bezel', bracelet: 'Oyster Steel' }
+      },
+      {
+        id: 'w-18', cat: 'diver', featured: 'bestseller',
+        ref: 'REF. 126610LV', title: 'Rolex Submariner Date "Starbucks"',
+        price: 7500, image: 'm126610lv-0002.avif',
+        badge: { ar: 'أيقونة الغوص', en: 'Diver Icon' },
+        desc: {
+          ar: 'إطار سيراكروم أخضر وميناء أسود عالي التباين وسوار أويستر متين.',
+          en: 'Green Cerachrom insert paired with a deep black dial and Glidelock Oyster clasp.'
+        },
+        specs: { diameter: '41 mm', bezel: 'Green Cerachrom', bracelet: 'Oyster Steel' }
+      },
+      {
+        id: 'w-19', cat: 'daydate', featured: 'new',
+        ref: 'REF. 228236', title: 'Rolex Day-Date 40 Ice Blue',
+        price: 8000, image: 'm228236-0018.png',
+        badge: { ar: 'إصدار نادر', en: 'Rare Dial' },
+        desc: {
+          ar: 'ميناء أزرق ثلجي نادر وعقرب ثواني أزرق مع سوار بريزيدنت وإطار مخدّد.',
+          en: 'Ice-blue sunray dial with blued seconds hand, fluted bezel, and President bracelet.'
+        },
+        specs: { diameter: '40 mm', bezel: 'Fluted Bezel', bracelet: 'President Link' }
+      }
+    ];
+
+    const I18N = {
+      ar: {
+        announcement: 'شحن مؤمّن لجميع المحافظات • <span>معاينة كاملة قبل الاستلام</span> • واتساب الطلبات: 01005823798',
+        menuBtn: 'القائمة',
+        searchPlaceholder: 'ابحث باسم الموديل أو الرقم المرجعي (مثال: Batman, Day-Date, 126610)...',
+        colCollections: 'المجموعات',
+        colFeatured: 'مختارات مميزة',
+        catAll: 'الكل (19)',
+        catDiver: 'ديب سي وسبمارينر',
+        catDatejust: 'ديت جست',
+        catDaydate: 'داي ديت وسكاي دويلر',
+        catGmt: 'جي إم تي وإير كينج',
+        catOp: 'أويستر بربتشوال',
+        featBest: 'الأكثر طلبًا',
+        featNew: 'وصل حديثًا',
+        featGold: 'إصدارات الذهب',
+        featDiamond: 'إطارات مرصّعة',
+        featUnder7: 'أقل من 7,000 ج.م',
+        utilTrack: 'تتبع طلبك (واتساب)',
+        utilPay: 'أرقام التحويل والدفع',
+        utilPhotos: 'اطلب صور وفيديو مباشر',
+        utilExchange: 'الاستبدال',
+        regionText: 'مصر • جنيه مصري',
+        heroEyebrow: '',
+        heroHeadline: 'فخامة تُقاس بالتفاصيل.',
+        heroSub: 'مجموعة مختارة من ساعات Rolex بتقفيل استثنائي وأسعار من 6,200 إلى 8,000 ج.م. اطلب مباشرة أو استلم صور القطعة الحية على واتساب.',
+        heroExplore: 'اكتشف المجموعة',
+        heroWa: 'اطلب الصور على واتساب',
+        editKicker: 'الإصدار الحصري • LAND-DWELLER 40',
+        editTitle: 'توازن المستقبل والأناقة.',
+        editText: 'ساعة Oyster Perpetual Land-Dweller 40 بميناء أبيض ناصع بنقشة خلية النحل وأرقام 6 و 9 مع إطار مخدّد وسوار Flat Jubilee المدمج بانسيابية استثنائية.',
+        editDetails: 'مواصفات القطعة',
+        editBag: 'أضف للسلة — 8,000 ج.م',
+        catKicker: 'CATALOGUE • 19 TIMEPIECES',
+        catTitle: 'مجموعة ساعات Rolex',
+        catDesc: 'اضغط على أي ساعة لمعاينة تفاصيلها الكاملة، أو أضفها للسلة لإتمام الدفع عبر إنستا باي، المحافظ الإلكترونية، الفيزا، أو عند الاستلام.',
+        addToBag: 'أضف للسلة',
+        waShort: 'واتساب',
+        concKicker: 'DIRECT CONCIERGE & PAYMENTS',
+        concTitle: 'قنوات الطلب والتحويل المعتمدة',
+        concText: 'لضمان وضوح وسرعة إتمام طلبك، نعتمد رقمًا مخصصًا لاستقبال الطلبات وإرسال الصور الحية عبر واتساب، ورقمًا مستقلًا لتحويلات إنستا باي والمحافظ الإلكترونية.',
+        lblOrderNum: 'رقم الطلبات وإرسال الصور والموديلات (واتساب واتصال)',
+        lblPayNum: 'رقم تحويل الأموال (InstaPay + محفظة إلكترونية كاش)',
+        waConciergeBtn: 'تواصل واتساب',
+        copyBtn: 'نسخ رقم التحويل',
+        copiedBtn: 'تم النسخ',
+        footerTag: 'مجموعة ساعات Rolex المختارة',
+        bagTitle: 'سلة المشتريات وإتمام الدفع',
+        bagEmptyTitle: 'سلة المشتريات فارغة',
+        bagEmptySub: 'تصفح الموديلات واختر الساعة المناسبة لإضافتها إلى حقيبتك.',
+        browseBtn: 'تصفح الساعات',
+        step1: '1. بيانات الاستلام والشحن',
+        lblName: 'الاسم الكامل',
+        phName: 'أدخل اسمك الكامل',
+        lblPhone: 'رقم الموبايل (واتساب)',
+        lblCity: 'المحافظة',
+        lblAddress: 'العنوان بالتفصيل',
+        phAddress: 'الشارع، رقم العقار، أقرب علامة مميزة',
+        step2: '2. اختر وسيلة الدفع',
+        payInsta: 'إنستا باي',
+        payInstaSub: 'تحويل على 01010143989',
+        payWallet: 'محفظة إلكترونية',
+        payWalletSub: 'تحويل على 01010143989',
+        payVisa: 'فيزا / ماستركارد',
+        payVisaSub: 'رابط دفع آمن على واتساب',
+        payCod: 'عند الاستلام',
+        payCodSub: 'معاينة قبل الدفع',
+        subtotal: 'المجموع الفرعي',
+        shipping: 'الشحن المؤمّن',
+        grandTotal: 'الإجمالي المستحق',
+        confirmOrder: 'تأكيد الطلب وإرسال الفاتورة',
+        specDia: 'قطر الهيكل',
+        specBezel: 'الإطار (Bezel)',
+        specBracelet: 'السوار',
+        specPrice: 'السعر',
+        exKicker: 'EXCHANGE POLICY • سياسة الاستبدال',
+        exTitle: 'طلب استبدال ساعة',
+        exPolicyReturn: 'لا يوجد استرجاع نهائيًا إلا في حالة وجود مشكلة تصنيع في الساعة فقط.',
+        exPolicyPeriod: 'أقصى مدة للاستبدال: أسبوع واحد (7 أيام) من تاريخ الاستلام.',
+        exNameLbl: 'الاسم الكامل',
+        exNamePh: 'أدخل اسمك',
+        exModelLbl: 'موديل الساعة أو رقم الطلب',
+        exModelPh: 'مثال: Rolex Datejust 41 أو #OZMO-1234',
+        exReasonLbl: 'سبب الاستبدال',
+        exReasonPh: 'اكتب سبب الاستبدال أو تفاصيل مشكلة التصنيع في الساعة...',
+        exAckText: 'أقر بأن طلب الاستبدال يتم خلال أقصى مدة (أسبوع واحد من الاستلام) وبناءً على الشروط الموضحة أعلاه.',
+        exSubmitBtn: 'متابعة وإرسال السبب على واتساب'
+      },
+      en: {
+        announcement: 'Insured Nationwide Delivery • <span>Inspect Before Payment</span> • Orders WhatsApp: 01005823798',
+        menuBtn: 'Menu',
+        searchPlaceholder: 'Search by model name or reference (e.g., Batman, Day-Date, 126610)...',
+        colCollections: 'COLLECTIONS',
+        colFeatured: 'FEATURED',
+        catAll: 'All Models (19)',
+        catDiver: 'Deepsea & Submariner',
+        catDatejust: 'Datejust',
+        catDaydate: 'Day-Date & Sky-Dweller',
+        catGmt: 'GMT-Master II & Air-King',
+        catOp: 'Oyster Perpetual',
+        featBest: 'Best Sellers',
+        featNew: 'New Arrivals',
+        featGold: 'Gold-Tone Editions',
+        featDiamond: 'Diamond Bezel',
+        featUnder7: 'Under 7,000 EGP',
+        utilTrack: 'Track Your Order',
+        utilPay: 'Payment & Transfer Numbers',
+        utilPhotos: 'Request Live Photos',
+        utilExchange: 'Exchange',
+        regionText: 'Egypt • EGP',
+        heroEyebrow: '',
+        heroHeadline: 'Presence in Every Detail.',
+        heroSub: 'A curated selection of Rolex timepieces priced from 6,200 to 8,000 EGP. Order online or request live photos directly via WhatsApp.',
+        heroExplore: 'Discover Collection',
+        heroWa: 'Request Live Photos',
+        editKicker: 'SPOTLIGHT EDITION • LAND-DWELLER 40',
+        editTitle: 'Bridging Architectural Precision.',
+        editText: 'The Oyster Perpetual Land-Dweller 40 features an intense white honeycomb-motif dial with open 6 & 9 numerals, a fluted bezel, and an integrated Flat Jubilee bracelet.',
+        editDetails: 'View Specifications',
+        editBag: 'Add to Bag — 8,000 EGP',
+        catKicker: 'CATALOGUE • 19 TIMEPIECES',
+        catTitle: 'The Rolex Collection',
+        catDesc: 'Select any timepiece for full technical specifications, or add to bag to checkout via InstaPay, Mobile Wallet, Visa, or Cash on Delivery.',
+        addToBag: 'Add to Bag',
+        waShort: 'WhatsApp',
+        concKicker: 'DIRECT CONCIERGE & PAYMENTS',
+        concTitle: 'Official Order & Transfer Lines',
+        concText: 'For seamless service, orders and live watch photos are handled exclusively via our dedicated WhatsApp line, while transfers use our official InstaPay and Wallet number.',
+        lblOrderNum: 'Orders & Live Watch Photos (WhatsApp & Call)',
+        lblPayNum: 'Money Transfers (InstaPay + Mobile Cash Wallets)',
+        waConciergeBtn: 'WhatsApp Orders',
+        copyBtn: 'Copy Number',
+        copiedBtn: 'Copied',
+        footerTag: 'Curated Rolex Timepieces',
+        bagTitle: 'Shopping Bag & Checkout',
+        bagEmptyTitle: 'Your Bag is Empty',
+        bagEmptySub: 'Explore our Rolex models and select a timepiece to add to your bag.',
+        browseBtn: 'Explore Watches',
+        step1: '1. Delivery & Shipping Details',
+        lblName: 'Full Name',
+        phName: 'Enter your full name',
+        lblPhone: 'Mobile Number (WhatsApp)',
+        lblCity: 'Governorate',
+        lblAddress: 'Detailed Street Address',
+        phAddress: 'Street, building number, landmark',
+        step2: '2. Select Payment Method',
+        payInsta: 'InstaPay',
+        payInstaSub: 'Transfer to 01010143989',
+        payWallet: 'Mobile Wallet',
+        payWalletSub: 'Transfer to 01010143989',
+        payVisa: 'Visa / Mastercard',
+        payVisaSub: 'Secure link via WhatsApp',
+        payCod: 'Cash on Delivery',
+        payCodSub: 'Inspect before paying',
+        subtotal: 'Subtotal',
+        shipping: 'Insured Shipping',
+        grandTotal: 'Total Payable',
+        confirmOrder: 'Confirm Order & Send Invoice',
+        specDia: 'Case Diameter',
+        specBezel: 'Bezel',
+        specBracelet: 'Bracelet',
+        specPrice: 'Price',
+        exKicker: 'EXCHANGE POLICY',
+        exTitle: 'Watch Exchange Request',
+        exPolicyReturn: 'No returns are accepted unless there is a manufacturing defect in the watch only.',
+        exPolicyPeriod: 'Maximum exchange period: One week (7 days) from the date of delivery.',
+        exNameLbl: 'Full Name',
+        exNamePh: 'Enter your full name',
+        exModelLbl: 'Watch Model or Order ID',
+        exModelPh: 'e.g. Rolex Datejust 41 or #OZMO-1234',
+        exReasonLbl: 'Reason for Exchange',
+        exReasonPh: 'Write the reason for exchange or details of the manufacturing defect...',
+        exAckText: 'I confirm this exchange request is within the maximum 7-day period from delivery and meets the policy above.',
+        exSubmitBtn: 'Submit Reason & Open WhatsApp'
+      }
+    };
+
+    let lang = 'ar';
+    let activeFilter = { type: 'cat', value: 'all' };
+    let searchQuery = '';
+    let bag = [];
+    let selectedPayment = 'instapay';
+
+    function t(key) {
+      return I18N[lang][key] || key;
+    }
+
+    function formatPrice(val) {
+      return lang === 'ar'
+        ? val.toLocaleString('ar-EG') + ' ج.م'
+        : val.toLocaleString('en-US') + ' EGP';
+    }
+
+    function buildWaLink(msg) {
+      return `https://wa.me/${CONFIG.orderWaNumber}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function findWatchById(id) {
+      return [SPOTLIGHT_WATCH, ...WATCHES].find((item) => item.id === id);
+    }
+
+    function applyTranslations() {
+      const isAr = lang === 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+      document.getElementById('topAnnouncement').innerHTML = t('announcement');
+      document.getElementById('headerMenuText').textContent = t('menuBtn');
+      document.getElementById('headerLangBtn').textContent = isAr ? 'EN' : 'عربي';
+      document.getElementById('drawerLangLabel').textContent = isAr ? 'English' : 'العربية';
+      document.getElementById('drawerRegionLabel').textContent = t('regionText');
+      document.getElementById('liveSearchInput').placeholder = t('searchPlaceholder');
+
+      document.getElementById('heroHeadline').textContent = t('heroHeadline');
+      document.getElementById('heroSub').textContent = t('heroSub');
+      document.getElementById('heroCtaExplore').textContent = t('heroExplore');
+      document.getElementById('heroCtaWa').textContent = t('heroWa');
+
+      const defaultWaMsg = isAr
+        ? 'مرحبًا OZMO، أرغب في استلام صور وموديلات ساعات Rolex المتاحة للطلب.'
+        : 'Hello OZMO, I would like to receive live photos and available Rolex models.';
+      document.getElementById('heroCtaWa').href = buildWaLink(defaultWaMsg);
+      document.getElementById('concWaBtn').href = buildWaLink(defaultWaMsg);
+
+      document.getElementById('editKicker').textContent = t('editKicker');
+      document.getElementById('editTitle').textContent = t('editTitle');
+      document.getElementById('editText').textContent = t('editText');
+      document.getElementById('editBtnDetails').textContent = t('editDetails');
+      document.getElementById('editBtnBag').textContent = t('editBag');
+
+      document.getElementById('catKicker').textContent = t('catKicker');
+      document.getElementById('catTitle').textContent = t('catTitle');
+      document.getElementById('catDesc').textContent = t('catDesc');
+
+      document.getElementById('concKicker').textContent = t('concKicker');
+      document.getElementById('concTitle').textContent = t('concTitle');
+      document.getElementById('concText').textContent = t('concText');
+      document.getElementById('lblOrderNum').textContent = t('lblOrderNum');
+      document.getElementById('lblPayNum').textContent = t('lblPayNum');
+      document.getElementById('concWaBtn').textContent = t('waConciergeBtn');
+      document.getElementById('copyPayBtn').textContent = t('copyBtn');
+      document.getElementById('footerTag').textContent = t('footerTag');
+      document.getElementById('bagDrawerTitle').textContent = t('bagTitle');
+
+      renderNavDrawer();
+      renderFilters();
+      renderGallery();
+      renderBag();
+      if (document.getElementById('exchangeModalWrap').classList.contains('open')) {
+        renderExchangeModal();
+      }
+    }
+
+    window.toggleLanguage = function () {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      applyTranslations();
+    };
+
+    /* 3-Line Navigation Drawer */
+    function renderNavDrawer() {
+      const waGeneral = buildWaLink(
+        lang === 'ar'
+          ? 'مرحبًا OZMO، أرغب في طلب صور حية للساعات المتاحة.'
+          : 'Hello OZMO, I would like to request live watch photos.'
+      );
+      const waTrack = buildWaLink(
+        lang === 'ar'
+          ? 'مرحبًا OZMO، أرغب في متابعة حالة طلبي.'
+          : 'Hello OZMO, I would like to track my order status.'
+      );
+
+      document.getElementById('navDrawerBody').innerHTML = `
+        <div class="mega-columns">
+          <div>
+            <div class="mega-col-title">${t('colCollections')}</div>
+            <ul class="mega-list">
+              <li><button type="button" onclick="selectMenuFilter('cat', 'all')">${t('catAll')}</button></li>
+              <li><button type="button" onclick="selectMenuFilter('cat', 'diver')">${t('catDiver')}</button></li>
+              <li><button type="button" onclick="selectMenuFilter('cat', 'datejust')">${t('catDatejust')}</button></li>
+              <li><button type="button" onclick="selectMenuFilter('cat', 'daydate')">${t('catDaydate')}</button></li>
+              <li><button type="button" onclick="selectMenuFilter('cat', 'gmt')">${t('catGmt')}</button></li>
+              <li><button type="button" onclick="selectMenuFilter('cat', 'op')">${t('catOp')}</button></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="mega-col-title">${t('colFeatured')}</div>
+            <ul class="mega-list">
+              <li><button type="button" onclick="selectMenuFilter('featured', 'bestseller')">${t('featBest')}</button></li>
+              <li><button type="button" onclick="selectMenuFilter('featured', 'new')">${t('featNew')} <span class="tag-new">NEW</span></button></li>
+              <li><button type="button" onclick="selectMenuFilter('featured', 'gold')">${t('featGold')}</button></li>
+              <li><button type="button" onclick="selectMenuFilter('featured', 'diamond')">${t('featDiamond')}</button></li>
+              <li><button type="button" onclick="selectMenuFilter('featured', 'under7')">${t('featUnder7')}</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="drawer-utility-grid">
+          <a href="${waTrack}" target="_blank" rel="noopener">${t('utilTrack')}</a>
+          <a href="#concierge" onclick="closeAllDrawers()">${t('utilPay')}</a>
+          <a href="${waGeneral}" target="_blank" rel="noopener">${t('utilPhotos')}</a>
+          <button type="button" onclick="openExchangeModal()">${t('utilExchange')}</button>
+        </div>
+      `;
+    }
+
+    /* Exchange Modal */
+    function renderExchangeModal() {
+      document.getElementById('exchangeModalCard').innerHTML = `
+        <button type="button" class="exchange-close" onclick="closeExchangeModal()" aria-label="Close">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <div>
+          <span class="editorial-kicker" style="margin-block-end:0.35rem;">${t('exKicker')}</span>
+          <h3 style="font-size:1.45rem; font-weight:700; color:var(--text-dark);">${t('exTitle')}</h3>
+        </div>
+
+        <div class="policy-rule-card">
+          <div class="policy-rule-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <strong>${t('exPolicyReturn')}</strong>
+          </div>
+          <div class="policy-duration-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>${t('exPolicyPeriod')}</span>
+          </div>
+        </div>
+
+        <form class="field-grid" onsubmit="submitExchangeRequest(event)">
+          <div class="field-2col">
+            <div class="field">
+              <label>${t('exNameLbl')}</label>
+              <input type="text" id="exCustomerName" required placeholder="${t('exNamePh')}" />
+            </div>
+            <div class="field">
+              <label>${t('exModelLbl')}</label>
+              <input type="text" id="exWatchModel" required placeholder="${t('exModelPh')}" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>${t('exReasonLbl')}</label>
+            <textarea id="exReasonText" required placeholder="${t('exReasonPh')}"></textarea>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="exAckBox" required />
+            <span>${t('exAckText')}</span>
+          </label>
+
+          <button type="submit" class="pill-btn-primary" style="inline-size:100%; padding-block:0.9rem;">
+            ${t('exSubmitBtn')}
+          </button>
+        </form>
+      `;
+    }
+
+    window.openExchangeModal = function () {
+      closeAllDrawers();
+      renderExchangeModal();
+      document.getElementById('exchangeModalWrap').classList.add('open');
+    };
+
+    window.closeExchangeModal = function () {
+      document.getElementById('exchangeModalWrap').classList.remove('open');
+    };
+
+    window.submitExchangeRequest = function (e) {
+      e.preventDefault();
+      const name = document.getElementById('exCustomerName').value.trim();
+      const model = document.getElementById('exWatchModel').value.trim();
+      const reason = document.getElementById('exReasonText').value.trim();
+
+      const msg = lang === 'ar'
+        ? [
+            `طلب استبدال ساعة — OZMO`,
+            `الاسم: ${name}`,
+            `الساعة / رقم الطلب: ${model}`,
+            `سبب الاستبدال: ${reason}`,
+            `---`,
+            `السياسة المثبتة: لا يوجد استرجاع إلا في حالة وجود مشكلة تصنيع في الساعة فقط، وأقصى مدة للاستبدال أسبوع (7 أيام) من الاستلام.`
+          ].join('\n')
+        : [
+            `Watch Exchange Request — OZMO`,
+            `Name: ${name}`,
+            `Watch / Order ID: ${model}`,
+            `Reason for Exchange: ${reason}`,
+            `---`,
+            `Policy: No returns except for manufacturing defects in the watch only. Maximum exchange period is 7 days from delivery.`
+          ].join('\n');
+
+      const waUrl = buildWaLink(msg);
+      closeExchangeModal();
+      window.location.href = waUrl;
+    };
+
+    window.selectMenuFilter = function (type, value) {
+      activeFilter = { type, value };
+      searchQuery = '';
+      document.getElementById('liveSearchInput').value = '';
+      closeAllDrawers();
+      renderFilters();
+      renderGallery();
+      document.getElementById('catalogue').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    function renderFilters() {
+      const pills = [
+        { type: 'cat', value: 'all', label: t('catAll') },
+        { type: 'cat', value: 'diver', label: t('catDiver') },
+        { type: 'cat', value: 'datejust', label: t('catDatejust') },
+        { type: 'cat', value: 'daydate', label: t('catDaydate') },
+        { type: 'cat', value: 'gmt', label: t('catGmt') },
+        { type: 'cat', value: 'op', label: t('catOp') }
+      ];
+
+      document.getElementById('filterPills').innerHTML = pills.map((p) => {
+        const isActive = activeFilter.type === p.type && activeFilter.value === p.value;
+        return `<button type="button" class="f-pill ${isActive ? 'active' : ''}" aria-pressed="${isActive}" onclick="selectMenuFilter('${p.type}', '${p.value}')">${p.label}</button>`;
+      }).join('');
+    }
+
+    function getFilteredWatches() {
+      return WATCHES.filter((w) => {
+        if (searchQuery.trim()) {
+          const q = searchQuery.toLowerCase();
+          const match =
+            w.title.toLowerCase().includes(q) ||
+            w.ref.toLowerCase().includes(q) ||
+            w.desc.ar.includes(q) ||
+            w.desc.en.toLowerCase().includes(q);
+          if (!match) return false;
+        }
+        if (activeFilter.type === 'cat' && activeFilter.value !== 'all') {
+          return w.cat === activeFilter.value;
+        }
+        if (activeFilter.type === 'featured') {
+          if (activeFilter.value === 'under7') return w.price < 7000;
+          return w.featured === activeFilter.value;
+        }
+        return true;
+      });
+    }
+
+    function renderGallery() {
+      const list = getFilteredWatches();
+      const gallery = document.getElementById('watchesGallery');
+
+      if (list.length === 0) {
+        gallery.innerHTML = `<p style="color:var(--text-light-muted); grid-column:1/-1; text-align:center; padding-block:3rem;">${lang === 'ar' ? 'لا توجد ساعات مطابقة لبحثك الحالي.' : 'No timepieces match your current filter.'}</p>`;
+        return;
+      }
+
+      gallery.innerHTML = list.map((w) => {
+        const waMsg = lang === 'ar'
+          ? `مرحبًا OZMO، أرغب في طلب صور وتفاصيل هذه الساعة:\nالموديل: ${w.title}\nالمرجع: ${w.ref}\nالسعر: ${formatPrice(w.price)}`
+          : `Hello OZMO, I would like live photos and details for:\nModel: ${w.title}\nReference: ${w.ref}\nPrice: ${formatPrice(w.price)}`;
+
+        return `
+          <article class="watch-piece">
+            <div class="piece-stage" role="button" tabindex="0" aria-label="${w.title}" onclick="openSpecModal('${w.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSpecModal('${w.id}')}">
+              <span class="piece-tag">${w.badge[lang]}</span>
+              <img src="${w.image}" alt="${w.title}" loading="lazy" />
+            </div>
+            <div class="piece-meta">
+              <span class="piece-ref">${w.ref}</span>
+              <h3 class="piece-name" onclick="openSpecModal('${w.id}')">${w.title}</h3>
+              <p class="piece-subtitle">${w.desc[lang]}</p>
+              <div class="piece-bottom">
+                <span class="piece-price">${formatPrice(w.price)}</span>
+                <div class="piece-btns">
+                  <button type="button" class="btn-add-pill" onclick="addToBag('${w.id}')">${t('addToBag')}</button>
+                  <a href="${buildWaLink(waMsg)}" target="_blank" rel="noopener" class="btn-wa-pill">${t('waShort')}</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* Quick-View Spec Modal */
+    window.openSpecModal = function (watchId) {
+      const w = findWatchById(watchId);
+      if (!w) return;
+
+      const waMsg = lang === 'ar'
+        ? `مرحبًا OZMO، أرغب في صور حية لهذه الساعة:\n${w.title} (${w.ref}) - ${formatPrice(w.price)}`
+        : `Hello OZMO, I would like live photos for:\n${w.title} (${w.ref}) - ${formatPrice(w.price)}`;
+
+      document.getElementById('specModalCard').innerHTML = `
+        <button type="button" class="spec-close" onclick="closeSpecModal()" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <div class="spec-media" style="${w.id === 'w-spotlight' ? 'padding:0;' : ''}">
+          <img src="${w.image}" alt="${w.title}" style="${w.id === 'w-spotlight' ? 'inline-size:100%; block-size:100%; max-block-size:440px; object-fit:cover; object-position:center 32%;' : ''}" />
+        </div>
+        <div class="spec-details">
+          <div>
+            <span class="piece-ref" style="display:block; margin-block-end:0.35rem;">${w.ref}</span>
+            <h3 class="piece-name" style="font-size:1.5rem; margin-block-end:0.75rem; cursor:default;">${w.title}</h3>
+            <p style="font-size:0.9rem; color:var(--text-light-muted); line-height:1.7; margin-block-end:1.25rem;">${w.desc[lang]}</p>
+
+            <div class="spec-table">
+              <div class="spec-row"><span>${t('specDia')}</span><span class="ltr">${w.specs.diameter}</span></div>
+              <div class="spec-row"><span>${t('specBezel')}</span><span class="ltr">${w.specs.bezel}</span></div>
+              <div class="spec-row"><span>${t('specBracelet')}</span><span class="ltr">${w.specs.bracelet}</span></div>
+              <div class="spec-row"><span>${t('specPrice')}</span><span style="color:var(--champagne-light); font-weight:700;">${formatPrice(w.price)}</span></div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+            <button type="button" class="pill-btn-primary" style="flex:1;" onclick="closeSpecModal(); addToBag('${w.id}')">${t('addToBag')}</button>
+            <a href="${buildWaLink(waMsg)}" target="_blank" rel="noopener" class="pill-btn-glass">${t('heroWa')}</a>
+          </div>
+        </div>
+      `;
+      document.getElementById('specModalWrap').classList.add('open');
+    };
+
+    window.closeSpecModal = function () {
+      document.getElementById('specModalWrap').classList.remove('open');
+    };
+
+    /* Search Controls */
+    document.getElementById('toggleSearchBtn').addEventListener('click', () => {
+      const wrap = document.getElementById('searchBarWrap');
+      wrap.classList.toggle('open');
+      if (wrap.classList.contains('open')) {
+        document.getElementById('liveSearchInput').focus();
+      }
+    });
+
+    window.handleSearch = function (val) {
+      searchQuery = val;
+      renderGallery();
+    };
+
+    window.clearSearch = function () {
+      searchQuery = '';
+      document.getElementById('liveSearchInput').value = '';
+      document.getElementById('searchBarWrap').classList.remove('open');
+      renderGallery();
+    };
+
+    /* Drawers Controls */
+    const backdrop = document.getElementById('globalBackdrop');
+    const navDrawer = document.getElementById('navDrawer');
+    const bagDrawer = document.getElementById('bagDrawer');
+
+    window.closeAllDrawers = function () {
+      backdrop.classList.remove('open');
+      navDrawer.classList.remove('open');
+      bagDrawer.classList.remove('open');
+    };
+
+    document.getElementById('openMenuBtn').addEventListener('click', () => {
+      closeAllDrawers();
+      backdrop.classList.add('open');
+      navDrawer.classList.add('open');
+    });
+
+    document.getElementById('closeMenuBtn').addEventListener('click', closeAllDrawers);
+
+    document.getElementById('openBagBtn').addEventListener('click', () => {
+      closeAllDrawers();
+      backdrop.classList.add('open');
+      bagDrawer.classList.add('open');
+      renderBag();
+    });
+
+    document.getElementById('closeBagBtn').addEventListener('click', closeAllDrawers);
+    backdrop.addEventListener('click', closeAllDrawers);
+
+    /* Copy Utility */
+    window.copyNumber = function (text, btn) {
+      const done = () => {
+        const prev = btn.textContent;
+        btn.textContent = t('copiedBtn');
+        setTimeout(() => { btn.textContent = prev; }, 1500);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    };
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    /* Shopping Bag & Checkout */
+    function updateBagBadge() {
+      const count = bag.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById('bagCountBadge').textContent = count;
+      saveBag();
+    }
+
+    window.addToBag = function (watchId) {
+      const w = findWatchById(watchId);
+      if (!w) return;
+      const found = bag.find((item) => item.id === watchId);
+      if (found) found.qty += 1;
+      else bag.push({ ...w, qty: 1 });
+
+      updateBagBadge();
+      closeAllDrawers();
+      backdrop.classList.add('open');
+      bagDrawer.classList.add('open');
+      renderBag();
+    };
+
+    window.updateBagQty = function (watchId, delta) {
+      const idx = bag.findIndex((i) => i.id === watchId);
+      if (idx === -1) return;
+      bag[idx].qty += delta;
+      if (bag[idx].qty <= 0) bag.splice(idx, 1);
+      updateBagBadge();
+      renderBag();
+    };
+
+    function getPaymentPanelHTML(method) {
+      const isAr = lang === 'ar';
+      if (method === 'instapay') {
+        return `
+          <div class="transfer-notice">
+            <strong>${isAr ? 'التحويل عبر إنستا باي (InstaPay)' : 'InstaPay Transfer'}</strong>
+            <p style="color:var(--text-dark-muted);">${isAr ? 'حوّل إجمالي المبلغ إلى الرقم المعتمد التالي:' : 'Transfer total amount to our verified InstaPay number:'}</p>
+            <div class="copy-strip">
+              <span class="ltr" style="font-weight:700; color:var(--rolex-green);">${CONFIG.transferNumber}</span>
+              <button type="button" class="copy-pill-dark" style="padding-block:0.35rem; font-size:0.74rem;" onclick="copyNumber('${CONFIG.transferNumber}', this)">${t('copyBtn')}</button>
+            </div>
+            <div class="field">
+              <label>${isAr ? 'عنوان IPA المحوِّل أو رقم العملية' : 'Sender IPA or Reference Number'}</label>
+              <input type="text" id="payRefInput" required placeholder="${isAr ? 'مثال: name@instapay' : 'e.g. name@instapay'}" />
+            </div>
+          </div>
+        `;
+      }
+      if (method === 'wallet') {
+        return `
+          <div class="transfer-notice">
+            <strong>${isAr ? 'محفظة إلكترونية (فودافون / أورنج / اتصالات كاش)' : 'Mobile Cash Wallet Transfer'}</strong>
+            <p style="color:var(--text-dark-muted);">${isAr ? 'حوّل المبلغ إلى الرقم التالي ثم أدخل رقم محفظتك:' : 'Transfer to the number below and enter your sender wallet:'}</p>
+            <div class="copy-strip">
+              <span class="ltr" style="font-weight:700; color:var(--rolex-green);">${CONFIG.transferNumber}</span>
+              <button type="button" class="copy-pill-dark" style="padding-block:0.35rem; font-size:0.74rem;" onclick="copyNumber('${CONFIG.transferNumber}', this)">${t('copyBtn')}</button>
+            </div>
+            <div class="field">
+              <label>${isAr ? 'رقم المحفظة المحوِّلة' : 'Sender Wallet Number'}</label>
+              <input type="tel" id="payRefInput" required placeholder="010XXXXXXXX" />
+            </div>
+          </div>
+        `;
+      }
+      if (method === 'visa') {
+        return `
+          <div class="transfer-notice">
+            <strong>${isAr ? 'الدفع بالبطاقة (Visa / Mastercard)' : 'Visa / Mastercard'}</strong>
+            <p style="color:var(--text-dark-muted);">${isAr ? 'بعد تأكيد الطلب سنرسل لك رابط دفع آمن على واتساب. لا تُدخل بيانات البطاقة هنا.' : 'After you confirm, we send a secure payment link on WhatsApp. Never enter card details here.'}</p>
+          </div>
+        `;
+      }
+      return `
+        <div class="transfer-notice">
+          <strong>${isAr ? 'الدفع عند الاستلام (معاينة كاملة)' : 'Cash on Delivery (Full Inspection)'}</strong>
+          <p style="color:var(--text-dark-muted);">${isAr ? 'يحق لك معاينة الساعة ومطابقة المواصفات أمام المندوب قبل سداد المبلغ نقدًا.' : 'Inspect the timepiece in person upon delivery before paying in cash.'}</p>
+        </div>
+      `;
+    }
+
+    window.setPaymentMethod = function (m) {
+      selectedPayment = m;
+      const box = document.getElementById('paymentPanelBox');
+      if (box) box.innerHTML = getPaymentPanelHTML(m);
+    };
+
+    function renderBag() {
+      const body = document.getElementById('bagDrawerBody');
+      if (bag.length === 0) {
+        body.innerHTML = `
+          <div style="text-align:center; padding-block:3.5rem;">
+            <p style="font-size:1.05rem; font-weight:700; margin-block-end:0.4rem;">${t('bagEmptyTitle')}</p>
+            <p style="font-size:0.86rem; color:var(--text-dark-muted); margin-block-end:1.5rem;">${t('bagEmptySub')}</p>
+            <button type="button" class="pill-btn-primary" onclick="closeAllDrawers()">${t('browseBtn')}</button>
+          </div>
+        `;
+        return;
+      }
+
+      const subtotal = bag.reduce((s, i) => s + i.price * i.qty, 0);
+      const grandTotal = subtotal + CONFIG.shippingFee;
+
+      const itemsMarkup = bag.map((item) => `
+        <div class="bag-item">
+          <img src="${item.image}" alt="${item.title}" style="${item.id === 'w-spotlight' ? 'object-fit:cover; object-position:center 32%;' : ''}" />
+          <div>
+            <div class="ltr" style="font-weight:600; font-size:0.9rem;">${item.title}</div>
+            <div style="font-size:0.84rem; font-weight:700; color:var(--rolex-green);">${formatPrice(item.price)}</div>
+            <div class="qty-box">
+              <button type="button" onclick="updateBagQty('${item.id}', -1)">−</button>
+              <span class="ltr" style="font-size:0.8rem;">${item.qty}</span>
+              <button type="button" onclick="updateBagQty('${item.id}', 1)">+</button>
+            </div>
+          </div>
+          <button type="button" style="background:transparent; border:none; color:var(--text-dark-muted); cursor:pointer;" onclick="updateBagQty('${item.id}', -${item.qty})" aria-label="Remove">✕</button>
+        </div>
+      `).join('');
+
+      body.innerHTML = `
+        <div>${itemsMarkup}</div>
+        <form class="field-grid" onsubmit="completeOrder(event)">
+          <div>
+            <div class="checkout-group-title">${t('step1')}</div>
+            <div class="field-grid">
+              <div class="field">
+                <label>${t('lblName')}</label>
+                <input type="text" id="ordName" required placeholder="${t('phName')}" />
+              </div>
+              <div class="field-2col">
+                <div class="field">
+                  <label>${t('lblPhone')}</label>
+                  <input type="tel" id="ordPhone" required placeholder="010XXXXXXXX" />
+                </div>
+                <div class="field">
+                  <label>${t('lblCity')}</label>
+                  <select id="ordCity">
+                    <option value="القاهرة / Cairo">القاهرة • Cairo</option>
+                    <option value="الجيزة / Giza">الجيزة • Giza</option>
+                    <option value="الإسكندرية / Alexandria">الإسكندرية • Alexandria</option>
+                    <option value="البحيرة / Beheira">البحيرة • Beheira</option>
+                    <option value="الدقهلية / Dakahlia">الدقهلية • Dakahlia</option>
+                    <option value="محافظة أخرى / Other">محافظة أخرى • Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label>${t('lblAddress')}</label>
+                <input type="text" id="ordAddress" required placeholder="${t('phAddress')}" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="checkout-group-title">${t('step2')}</div>
+            <div class="pay-grid">
+              <label class="pay-radio">
+                <input type="radio" name="pm" value="instapay" ${selectedPayment === 'instapay' ? 'checked' : ''} onchange="setPaymentMethod('instapay')" />
+                <div class="pay-box"><strong>${t('payInsta')}</strong><span>${t('payInstaSub')}</span></div>
+              </label>
+              <label class="pay-radio">
+                <input type="radio" name="pm" value="wallet" ${selectedPayment === 'wallet' ? 'checked' : ''} onchange="setPaymentMethod('wallet')" />
+                <div class="pay-box"><strong>${t('payWallet')}</strong><span>${t('payWalletSub')}</span></div>
+              </label>
+              <label class="pay-radio">
+                <input type="radio" name="pm" value="visa" ${selectedPayment === 'visa' ? 'checked' : ''} onchange="setPaymentMethod('visa')" />
+                <div class="pay-box"><strong>${t('payVisa')}</strong><span>${t('payVisaSub')}</span></div>
+              </label>
+              <label class="pay-radio">
+                <input type="radio" name="pm" value="cod" ${selectedPayment === 'cod' ? 'checked' : ''} onchange="setPaymentMethod('cod')" />
+                <div class="pay-box"><strong>${t('payCod')}</strong><span>${t('payCodSub')}</span></div>
+              </label>
+            </div>
+          </div>
+
+          <div id="paymentPanelBox">${getPaymentPanelHTML(selectedPayment)}</div>
+
+          <div class="summary-box">
+            <div class="summary-line"><span>${t('subtotal')}</span><span>${formatPrice(subtotal)}</span></div>
+            <div class="summary-line"><span>${t('shipping')}</span><span>${formatPrice(CONFIG.shippingFee)}</span></div>
+            <div class="summary-line total"><span>${t('grandTotal')}</span><span>${formatPrice(grandTotal)}</span></div>
+          </div>
+
+          <button type="submit" class="pill-btn-primary" style="inline-size:100%; padding-block:0.95rem;">${t('confirmOrder')}</button>
+        </form>
+      `;
+    }
+
+    window.completeOrder = function (e) {
+      e.preventDefault();
+      const isAr = lang === 'ar';
+      const name = document.getElementById('ordName').value.trim();
+      const phone = document.getElementById('ordPhone').value.trim();
+      const city = document.getElementById('ordCity').value;
+      const address = document.getElementById('ordAddress').value.trim();
+
+      const refInput = document.getElementById('payRefInput');
+      let payNote = '';
+      if (selectedPayment === 'instapay') payNote = `InstaPay -> ${CONFIG.transferNumber} (${refInput ? refInput.value.trim() : ''})`;
+      else if (selectedPayment === 'wallet') payNote = `Wallet -> ${CONFIG.transferNumber} (${refInput ? refInput.value.trim() : ''})`;
+      else if (selectedPayment === 'visa') payNote = 'Card - payment link requested';
+      else payNote = 'Cash on Delivery';
+
+      const orderId = 'OZMO-' + Date.now().toString(36).slice(-5).toUpperCase();
+      const subtotal = bag.reduce((s, i) => s + i.price * i.qty, 0);
+      const grandTotal = subtotal + CONFIG.shippingFee;
+      const itemsText = bag.map((i) => `- ${i.title} (${i.ref}) x${i.qty} = ${i.price * i.qty} EGP`).join('\n');
+
+      const waReceipt = [
+        `New Order — OZMO`,
+        `Order ID: #${orderId}`,
+        `Customer: ${name}`,
+        `Phone: ${phone}`,
+        `Address: ${city} - ${address}`,
+        `Payment: ${payNote}`,
+        `--- Watches ---`,
+        itemsText,
+        `Shipping: ${CONFIG.shippingFee} EGP`,
+        `Total: ${grandTotal} EGP`
+      ].join('\n');
+
+      bag = [];
+      updateBagBadge();
+
+      document.getElementById('bagDrawerBody').innerHTML = `
+        <div style="background:#ffffff; border:1px solid var(--rolex-green); padding:1.5rem; display:grid; gap:1rem;">
+          <span style="display:inline-block; background:var(--rolex-green); color:#fff; font-size:0.75rem; font-weight:600; padding:0.25rem 0.75rem; border-radius:999px; inline-size:fit-content;">
+            ${isAr ? 'تم تسجيل الطلب بنجاح' : 'Order Registered'}
+          </span>
+          <h3 style="font-size:1.25rem;">#${orderId}</h3>
+          <p style="font-size:0.86rem; color:var(--text-dark-muted);">
+            ${isAr
+              ? `شكرًا لك يا <strong>${esc(name)}</strong>. اضغط بالأسفل لإرسال الفاتورة وإيصال التحويل إلى واتساب الطلبات (01005823798).`
+              : `Thank you, <strong>${esc(name)}</strong>. Click below to send your order invoice directly to our WhatsApp line (01005823798).`}
+          </p>
+          <a href="${buildWaLink(waReceipt)}" target="_blank" rel="noopener" class="pill-btn-primary" style="inline-size:100%;">
+            ${isAr ? 'إرسال الفاتورة على واتساب (01005823798)' : 'Send Invoice via WhatsApp (01005823798)'}
+          </a>
+          <button type="button" class="copy-pill-dark" onclick="closeAllDrawers()" style="inline-size:100%; padding-block:0.75rem;">
+            ${isAr ? 'العودة للمتجر' : 'Back to Boutique'}
+          </button>
+        </div>
+      `;
+    };
+
+    const esc = (v) => String(v).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+    function saveBag() {
+      try { localStorage.setItem('ozmo_bag', JSON.stringify(bag.map((i) => ({ id: i.id, qty: i.qty })))); } catch (e) {}
+    }
+    function loadBag() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('ozmo_bag') || '[]');
+        bag = saved.map((r) => { const w = findWatchById(r.id); return w && r.qty > 0 ? { ...w, qty: r.qty } : null; }).filter(Boolean);
+      } catch (e) { bag = []; }
+    }
+
+    /* Layers: inert when closed, focus in on open, focus back on close, Esc closes */
+    const layers = [navDrawer, bagDrawer, document.getElementById('specModalWrap'), document.getElementById('exchangeModalWrap')];
+    let lastFocus = null, hadOpen = false;
+    new MutationObserver(() => {
+      layers.forEach((el) => { el.inert = !el.classList.contains('open'); });
+      const open = layers.find((el) => el.classList.contains('open'));
+      if (open && !hadOpen) {
+        lastFocus = document.activeElement;
+        const first = open.querySelector('button, a[href], input, select, textarea');
+        if (first) first.focus({ preventScroll: true });
+      } else if (!open && hadOpen && lastFocus && lastFocus.focus) {
+        lastFocus.focus({ preventScroll: true });
+      }
+      hadOpen = !!open;
+    }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    layers.forEach((el) => { el.inert = true; });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeAllDrawers(); closeSpecModal(); closeExchangeModal(); }
+    });
+
+    /* Associate every .field label with its control */
+    let fieldUid = 0;
+    const linkLabels = (root) => root.querySelectorAll('.field').forEach((f) => {
+      const l = f.querySelector('label'), c = f.querySelector('input, select, textarea');
+      if (l && c) { if (!c.id) c.id = 'fld' + (++fieldUid); l.htmlFor = c.id; }
+    });
+    ['bagDrawerBody', 'exchangeModalCard'].forEach((id) => {
+      const el = document.getElementById(id);
+      new MutationObserver(() => linkLabels(el)).observe(el, { childList: true, subtree: true });
+    });
+
+    loadBag();
+    applyTranslations();
+    updateBagBadge();
+  </script>
+</body>
+</html>
