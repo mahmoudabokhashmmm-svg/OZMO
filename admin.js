@@ -42,28 +42,22 @@ function renderSalesStat() {
   statSalesEl.textContent = `${displayTotal.toLocaleString("en-US")} EGP`;
 }
 
-function bindSalesControls() {
-  const resetBtn = document.getElementById("resetSalesBtn");
-  const restoreBtn = document.getElementById("restoreSalesBtn");
+document.addEventListener("click", (e) => {
+  const target = e.target;
+  if (!(target instanceof HTMLElement)) return;
 
-  if (resetBtn && resetBtn.dataset.bound !== "1") {
-    resetBtn.dataset.bound = "1";
-    resetBtn.addEventListener("click", () => {
-      localStorage.setItem(SALES_RESET_KEY, String(rawSalesTotal));
-      renderSalesStat();
-      showNotice("تم تصفير عرض إجمالي المبيعات.");
-    });
+  if (target.id === "resetSalesBtn") {
+    localStorage.setItem(SALES_RESET_KEY, String(rawSalesTotal));
+    renderSalesStat();
+    showNotice("تم تصفير عرض إجمالي المبيعات.");
   }
 
-  if (restoreBtn && restoreBtn.dataset.bound !== "1") {
-    restoreBtn.dataset.bound = "1";
-    restoreBtn.addEventListener("click", () => {
-      localStorage.removeItem(SALES_RESET_KEY);
-      renderSalesStat();
-      showNotice("تمت استعادة إجمالي المبيعات الفعلي.");
-    });
+  if (target.id === "restoreSalesBtn") {
+    localStorage.removeItem(SALES_RESET_KEY);
+    renderSalesStat();
+    showNotice("تمت استعادة إجمالي المبيعات الفعلي.");
   }
-}
+});
 
 function switchTab(tabName) {
   document.querySelectorAll(".tab-panel").forEach((panel) => {
@@ -356,7 +350,6 @@ loginForm.addEventListener("submit", async (e) => {
 
   loginScreen.classList.add("hidden");
   adminApp.classList.remove("hidden");
-  bindSalesControls();
   await loadAllData();
 });
 
@@ -367,7 +360,6 @@ logoutBtn.addEventListener("click", async () => {
 });
 
 (async function init() {
-  bindSalesControls();
   const { data } = await sb.auth.getSession();
   const user = data?.session?.user;
   if (user && (await ensureAdmin(user))) {
