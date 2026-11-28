@@ -1,5 +1,5 @@
 const SUPABASE_URL = "https://phgkvxzehqcntdkbmica.supabase.co";
-const SUPABASE_ANON_KEY = "Sb_publishable_p_ju9vYQ1vO9InPeOxCDSQ_KpNIXsJc";
+const SUPABASE_ANON_KEY = "sb_publishable_7q80qTDVSbDWr4cBUSR1pw_oLT82QFv";
 
 const loginScreen = document.getElementById("loginScreen");
 const adminApp = document.getElementById("adminApp");
