@@ -616,7 +616,7 @@
 
     .piece-stage {
       position: relative;
-      background-color: #000000;
+      background-color: var(--bg-obsidian);
       aspect-ratio: 4 / 4.5;
       display: flex;
       align-items: center;
@@ -629,8 +629,8 @@
     .piece-stage img {
       inline-size: 100%;
       block-size: 100%;
-      object-fit: contain;
-      object-position: center bottom;
+      object-fit: cover;
+      object-position: center;
       transition: transform 0.7s var(--ease);
     }
 
@@ -648,6 +648,7 @@
       border: 1px solid var(--border-light);
       padding: 0.25rem 0.65rem;
       border-radius: 999px;
+      z-index: 2;
     }
 
     .piece-tag.soldout {
@@ -962,15 +963,16 @@
     }
 
     .spec-media {
-      background-color: #000000;
+      background-color: var(--bg-obsidian);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 2rem;
+      padding: 0;
       min-block-size: 360px;
+      overflow: hidden;
     }
 
-    .spec-media img { max-block-size: 380px; object-fit: contain; }
+    .spec-media img { inline-size: 100%; block-size: 100%; max-block-size: 440px; object-fit: cover; object-position: center; }
 
     .spec-details {
       padding: 2.25rem 2rem;
@@ -1047,7 +1049,7 @@
       border-block-end: 1px solid var(--border-dark);
     }
 
-    .bag-item img { inline-size: 72px; block-size: 72px; object-fit: contain; background-color: #000000; }
+    .bag-item img { inline-size: 72px; block-size: 72px; object-fit: cover; object-position: center; background-color: var(--bg-obsidian); }
 
     .qty-box {
       display: inline-flex;
@@ -1497,7 +1499,7 @@
       { id: 'w-12', cat: 'op', featured: 'under7', ref: 'REF. 134300', title: 'Rolex Oyster Perpetual Silver', price: 6200, stock: 5, image: 'm134300-0004.avif', badge: { ar: 'سعر مميز', en: 'Essential' }, desc: { ar: 'ميناء فضي مشرق مع مؤشرات بحواف ذهبية وهيكل أويستر انسيابي.', en: 'Sunray silver dial accented with gold-rimmed hour markers and clean Oyster case.' }, specs: { diameter: '41 mm', bezel: 'Domed Steel', bracelet: 'Oyster Steel' } },
       { id: 'w-13', cat: 'datejust', featured: 'diamond', ref: 'REF. 126284RBR', title: 'Rolex Datejust Mother-of-Pearl', price: 7400, stock: 5, image: 'm126284rbr-0011.avif', badge: { ar: 'إطار مرصّع', en: 'Diamond Bezel' }, desc: { ar: 'ميناء عرق اللؤلؤ الطبيعي وإطار مرصّع بالكامل مع سوار جوبيلي.', en: 'Natural mother-of-pearl dial framed by a brilliant-set bezel and Jubilee bracelet.' }, specs: { diameter: '36 mm', bezel: 'Gem-Set Bezel', bracelet: 'Jubilee Steel' } },
       { id: 'w-14', cat: 'datejust', featured: 'under7', ref: 'REF. 279174', title: 'Rolex Datejust Silver Jubilee', price: 6600, stock: 5, image: 'm279174-0020.avif', badge: { ar: 'كلاسيك', en: 'Classic' }, desc: { ar: 'إطار مخدّد وميناء فضي مصقول مع عدسة تاريخ وسوار جوبيلي.', en: 'Fluted bezel and monochromatic silver dial paired with a classic Jubilee bracelet.' }, specs: { diameter: '36 mm', bezel: 'Fluted Bezel', bracelet: 'Jubilee Steel' } },
-      { id: 'w-15', cat: 'op', featured: 'under7', ref: 'REF. 126000', title: 'Rolex Oyster Perpetual Green', price: 6300, stock: 5, image: 'm126000-0001.avif', badge: { ar: 'متاح الآن', en: 'Available' }, desc: { ar: 'ميناء أخضر زاهي وعقارب مضيئة بتصميم عملي أنيق لكل الأوقات.', en: 'Vibrant green lacquer dial with Chromalight indices and brushed Oyster bracelet.' }, specs: { diameter: '36 mm', bezel: 'Domed Steel', bracelet: 'Oyster Steel' } },
+      { id: 'w-15', cat: 'op', featured: 'under7', ref: 'REF. 126000', title: 'Rolex Oyster Perpetual Green', price: 6300, stock: 5, image: 'm126000-0005.avif', badge: { ar: 'متاح الآن', en: 'Available' }, desc: { ar: 'ميناء أخضر زاهي وعقارب مضيئة بتصميم عملي أنيق لكل الأوقات.', en: 'Vibrant green lacquer dial with Chromalight indices and brushed Oyster bracelet.' }, specs: { diameter: '36 mm', bezel: 'Domed Steel', bracelet: 'Oyster Steel' } },
       { id: 'w-16', cat: 'daydate', featured: 'new', ref: 'REF. 228239', title: 'Rolex Day-Date 40 Olive Green', price: 7900, stock: 5, image: 'm228239-0033.avif', badge: { ar: 'إصدار مميز', en: 'Special Edition' }, desc: { ar: 'ميناء أخضر زيتوني بأرقام رومانية وإطار مخدّد وسوار بريزيدنت فضي.', en: 'Signature olive green dial with faceted Roman numerals and President bracelet.' }, specs: { diameter: '40 mm', bezel: 'Fluted Bezel', bracelet: 'President Link' } },
       { id: 'w-17', cat: 'daydate', featured: 'bestseller', ref: 'REF. 336934', title: 'Rolex Sky-Dweller Mint Green', price: 7800, stock: 5, image: 'm336934-0001.avif', badge: { ar: 'الأعلى طلبًا', en: 'Most Requested' }, desc: { ar: 'ميناء أخضر نعناعي مع قرص 24 ساعة لا مركزي وإطار مخدّد.', en: 'Mint green dial featuring off-center 24-hour disc and fluted Ring Command bezel.' }, specs: { diameter: '42 mm', bezel: 'Fluted Bezel', bracelet: 'Oyster Steel' } },
       { id: 'w-18', cat: 'diver', featured: 'bestseller', ref: 'REF. 126610LV', title: 'Rolex Submariner Date "Starbucks"', price: 7500, stock: 5, image: 'm126610lv-0002.avif', badge: { ar: 'أيقونة الغوص', en: 'Diver Icon' }, desc: { ar: 'إطار سيراكروم أخضر وميناء أسود عالي التباين وسوار أويستر متين.', en: 'Green Cerachrom insert paired with a deep black dial and Glidelock Oyster clasp.' }, specs: { diameter: '41 mm', bezel: 'Green Cerachrom', bracelet: 'Oyster Steel' } },
@@ -1557,7 +1559,7 @@
       const priceNum = Number(row.price || 0);
       const stockNum = Number(row.stock ?? 10);
       const descText = row.description || 'إصدار مختار من مجموعة ساعات OZMO.';
-      const cleanImg = String(row.image_url || '').trim() || 'm126000-0001.avif';
+      const cleanImg = String(row.image_url || '').trim() || 'm126000-0005.avif';
       const titleText = row.name || 'Rolex Timepiece';
       const rawCategory = String(row.category || '').trim();
       const catKey = mapCategoryFromDb(rawCategory);
@@ -2269,7 +2271,7 @@
           <article class="watch-piece">
             <div class="piece-stage" role="button" tabindex="0" aria-label="${esc(w.title)}" onclick="openSpecModal('${esc(w.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSpecModal('${esc(w.id)}')}">
               <span class="piece-tag ${isSoldOut ? 'soldout' : ''}">${isSoldOut ? t('soldOutBtn') : esc(w.badge[lang])}</span>
-              <img src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy" onerror="this.onerror=null;this.src='m126000-0001.avif';" />
+              <img src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy" onerror="this.onerror=null;this.src='m126000-0005.avif';" />
             </div>
             <div class="piece-meta">
               <span class="piece-ref">${esc(w.ref)}</span>
@@ -2305,8 +2307,8 @@
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
-        <div class="spec-media" style="${w.id === 'w-spotlight' ? 'padding:0;' : ''}">
-          <img src="${esc(w.image)}" alt="${esc(w.title)}" onerror="this.onerror=null;this.src='m126000-0001.avif';" style="${w.id === 'w-spotlight' ? 'inline-size:100%; block-size:100%; max-block-size:440px; object-fit:cover; object-position:center 32%;' : ''}" />
+        <div class="spec-media">
+          <img src="${esc(w.image)}" alt="${esc(w.title)}" onerror="this.onerror=null;this.src='m126000-0005.avif';" style="${w.id === 'w-spotlight' ? 'object-position:center 32%;' : ''}" />
         </div>
         <div class="spec-details">
           <div>
@@ -2516,7 +2518,7 @@
 
       const itemsMarkup = bag.map((item) => `
         <div class="bag-item">
-          <img src="${esc(item.image)}" alt="${esc(item.title)}" onerror="this.onerror=null;this.src='m126000-0001.avif';" style="${item.id === 'w-spotlight' ? 'object-fit:cover; object-position:center 32%;' : ''}" />
+          <img src="${esc(item.image)}" alt="${esc(item.title)}" onerror="this.onerror=null;this.src='m126000-0005.avif';" style="${item.id === 'w-spotlight' ? 'object-position:center 32%;' : ''}" />
           <div>
             <div class="ltr" style="font-weight:600; font-size:0.9rem;">${esc(item.title)}</div>
             <div style="font-size:0.84rem; font-weight:700; color:var(--rolex-green);">${formatPrice(item.price)}</div>
