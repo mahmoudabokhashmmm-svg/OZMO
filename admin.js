@@ -182,6 +182,41 @@
     btn.addEventListener('click', resetAllOrdersAndData);
   });
 
+  async function deleteSingleOrder(orderId, labelText, btnEl) {
+    if (!orderId) return;
+    const ok = confirm(`هل أنت متأكد من حذف الطلب (${labelText}) نهائياً؟`);
+    if (!ok) return;
+
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = 'جاري الحذف...';
+    }
+
+    try {
+      const { error: itemsErr } = await db.from('order_items').delete().eq('order_id', orderId);
+      if (itemsErr) {
+        showNotice('تعذر حذف أصناف الطلب: ' + itemsErr.message, true);
+        return;
+      }
+
+      const { error: orderErr } = await db.from('orders').delete().eq('id', orderId);
+      if (orderErr) {
+        showNotice('تعذر حذف الطلب: ' + orderErr.message, true);
+        return;
+      }
+
+      await loadOrdersAndCustomers();
+      showNotice('تم حذف الطلب بنجاح.', false);
+    } catch (err) {
+      showNotice('حدث خطأ أثناء حذف الطلب: ' + (err.message || err), true);
+    } finally {
+      if (btnEl && btnEl.isConnected) {
+        btnEl.disabled = false;
+        btnEl.textContent = 'حذف';
+      }
+    }
+  }
+
   async function loadSettings() {
     const { data, error } = await db
       .from('store_settings')
@@ -454,6 +489,12 @@
                   <option value="delivered" ${o.shipping_status === 'delivered' ? 'selected' : ''}>delivered</option>
                   <option value="cancelled" ${o.shipping_status === 'cancelled' ? 'selected' : ''}>cancelled</option>
                 </select>
+                <button
+                  type="button"
+                  class="small danger del-order-btn"
+                  data-order-id="${escapeHtml(o.id)}"
+                  data-order-label="${escapeHtml(o.order_number || o.customer_name || o.id)}"
+                >حذف</button>
               </div>
             </td>
           </tr>
@@ -481,6 +522,12 @@
             .eq('id', sel.dataset.orderId);
           if (error) showNotice('فشل تحديث الحالة: ' + error.message, true);
           else showNotice('تم تحديث حالة الطلب.', false);
+        });
+      });
+
+      ordersBody.querySelectorAll('.del-order-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          deleteSingleOrder(btn.dataset.orderId, btn.dataset.orderLabel, btn);
         });
       });
     }
