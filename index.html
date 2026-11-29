@@ -1522,14 +1522,35 @@
       return String(raw || '').trim();
     }
 
+    function normalizeCatKey(catText) {
+      return String(catText || '')
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, '-');
+    }
+
     function mapCategoryFromDb(catText) {
-      const c = String(catText || '').toLowerCase();
-      if (c.includes('diver') || c.includes('sub') || c.includes('deepsea') || c.includes('yacht') || c.includes('غوص') || c.includes('سبمارينر')) return 'diver';
-      if (c.includes('datejust') || c.includes('ديت جست')) return 'datejust';
-      if (c.includes('day-date') || c.includes('daydate') || c.includes('sky') || c.includes('داي ديت')) return 'daydate';
-      if (c.includes('gmt') || c.includes('air-king') || c.includes('جي إم تي')) return 'gmt';
-      if (c.includes('perpetual') || c.includes('op') || c.includes('أويستر')) return 'op';
-      return 'op';
+      const raw = String(catText || '').trim();
+      const c = raw.toLowerCase();
+      if (c.includes('yacht-master') || c.includes('yacht master') || c.includes('ياخت ماستر')) {
+        return 'yacht-master';
+      }
+      if (c.includes('diver') || c.includes('sub') || c.includes('deepsea') || c.includes('غوص') || c.includes('سبمارينر')) {
+        return 'diver';
+      }
+      if (c.includes('datejust') || c.includes('ديت جست')) {
+        return 'datejust';
+      }
+      if (c.includes('day-date') || c.includes('daydate') || c.includes('sky') || c.includes('داي ديت')) {
+        return 'daydate';
+      }
+      if (c.includes('gmt') || c.includes('air-king') || c.includes('جي إم تي')) {
+        return 'gmt';
+      }
+      if (c.includes('perpetual') || c.includes('op') || c.includes('أويستر')) {
+        return 'op';
+      }
+      return normalizeCatKey(raw) || 'op';
     }
 
     function mapDbProductToWatch(row) {
@@ -1538,12 +1559,15 @@
       const descText = row.description || 'إصدار مختار من مجموعة ساعات OZMO.';
       const cleanImg = String(row.image_url || '').trim() || 'm126000-0001.avif';
       const titleText = row.name || 'Rolex Timepiece';
+      const rawCategory = String(row.category || '').trim();
+      const catKey = mapCategoryFromDb(rawCategory);
       return {
         id: 'db-' + row.id,
         dbId: row.id,
-        cat: mapCategoryFromDb(row.category),
+        cat: catKey,
+        catLabel: rawCategory || catKey,
         featured: priceNum < 7000 ? 'under7' : 'new',
-        ref: row.category ? String(row.category).toUpperCase().slice(0, 22) : 'OZMO EDITION',
+        ref: rawCategory ? rawCategory.toUpperCase().slice(0, 22) : 'OZMO EDITION',
         title: titleText,
         price: priceNum,
         stock: stockNum,
@@ -1605,6 +1629,7 @@
         WATCHES = [...dbWatches, ...BASE_WATCHES];
         loadBag();
         updateBagBadge();
+        renderFilters();
         renderGallery();
       } catch (err) {
         console.warn('OZMO products sync:', err?.message || err);
@@ -2011,6 +2036,33 @@
       applyTranslations();
     };
 
+    function getDynamicCategoryPills() {
+      const basePills = [
+        { type: 'cat', value: 'all', label: t('catAll') },
+        { type: 'cat', value: 'diver', label: t('catDiver') },
+        { type: 'cat', value: 'datejust', label: t('catDatejust') },
+        { type: 'cat', value: 'daydate', label: t('catDaydate') },
+        { type: 'cat', value: 'gmt', label: t('catGmt') },
+        { type: 'cat', value: 'op', label: t('catOp') }
+      ];
+
+      const existingKeys = new Set(basePills.map((p) => p.value));
+      const extraPills = [];
+
+      for (const w of WATCHES) {
+        const key = normalizeCatKey(w.cat);
+        if (!key || key === 'all' || existingKeys.has(key)) continue;
+        existingKeys.add(key);
+        extraPills.push({
+          type: 'cat',
+          value: key,
+          label: w.catLabel || w.ref || key
+        });
+      }
+
+      return [...basePills, ...extraPills];
+    }
+
     function renderNavDrawer() {
       const waGeneral = buildWaLink(
         lang === 'ar'
@@ -2022,18 +2074,16 @@
           ? 'مرحبًا OZMO، أرغب في متابعة حالة طلبي.'
           : 'Hello OZMO, I would like to track my order status.'
       );
+      const catItemsHtml = getDynamicCategoryPills()
+        .map((p) => `<li><button type="button" onclick="selectMenuFilter('${p.type}', '${esc(p.value)}')">${esc(p.label)}</button></li>`)
+        .join('');
 
       document.getElementById('navDrawerBody').innerHTML = `
         <div class="mega-columns">
           <div>
             <div class="mega-col-title">${t('colCollections')}</div>
             <ul class="mega-list">
-              <li><button type="button" onclick="selectMenuFilter('cat', 'all')">${t('catAll')}</button></li>
-              <li><button type="button" onclick="selectMenuFilter('cat', 'diver')">${t('catDiver')}</button></li>
-              <li><button type="button" onclick="selectMenuFilter('cat', 'datejust')">${t('catDatejust')}</button></li>
-              <li><button type="button" onclick="selectMenuFilter('cat', 'daydate')">${t('catDaydate')}</button></li>
-              <li><button type="button" onclick="selectMenuFilter('cat', 'gmt')">${t('catGmt')}</button></li>
-              <li><button type="button" onclick="selectMenuFilter('cat', 'op')">${t('catOp')}</button></li>
+              ${catItemsHtml}
             </ul>
           </div>
 
@@ -2170,18 +2220,11 @@
     };
 
     function renderFilters() {
-      const pills = [
-        { type: 'cat', value: 'all', label: t('catAll') },
-        { type: 'cat', value: 'diver', label: t('catDiver') },
-        { type: 'cat', value: 'datejust', label: t('catDatejust') },
-        { type: 'cat', value: 'daydate', label: t('catDaydate') },
-        { type: 'cat', value: 'gmt', label: t('catGmt') },
-        { type: 'cat', value: 'op', label: t('catOp') }
-      ];
+      const pills = getDynamicCategoryPills();
 
       document.getElementById('filterPills').innerHTML = pills.map((p) => {
-        const isActive = activeFilter.type === p.type && activeFilter.value === p.value;
-        return `<button type="button" class="f-pill ${isActive ? 'active' : ''}" aria-pressed="${isActive}" onclick="selectMenuFilter('${p.type}', '${p.value}')">${p.label}</button>`;
+        const isActive = activeFilter.type === p.type && normalizeCatKey(activeFilter.value) === normalizeCatKey(p.value);
+        return `<button type="button" class="f-pill ${isActive ? 'active' : ''}" aria-pressed="${isActive}" onclick="selectMenuFilter('${p.type}', '${esc(p.value)}')">${esc(p.label)}</button>`;
       }).join('');
     }
 
@@ -2197,7 +2240,7 @@
           if (!match) return false;
         }
         if (activeFilter.type === 'cat' && activeFilter.value !== 'all') {
-          return w.cat === activeFilter.value;
+          return normalizeCatKey(w.cat) === normalizeCatKey(activeFilter.value);
         }
         if (activeFilter.type === 'featured') {
           if (activeFilter.value === 'under7') return w.price < 7000;
