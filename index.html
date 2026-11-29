@@ -1484,29 +1484,9 @@
       specs: { diameter: '40 mm', bezel: 'Fluted Bezel', bracelet: 'Flat Jubilee' }
     };
 
-    const BASE_WATCHES = [
-      { id: 'w-1', cat: 'diver', featured: 'bestseller', ref: 'REF. 136660', title: 'Rolex Deepsea D-Blue', price: 7900, stock: 5, image: 'm136660-0005.png', badge: { ar: 'الأكثر طلبًا', en: 'Best Seller' }, desc: { ar: 'ميناء أزرق متدرج وإطار سيراكروم أسود أحادي الاتجاه مع صمام هيليوم وسوار أويستر.', en: 'D-blue gradient dial with unidirectional black Cerachrom bezel, helium escape valve, and Oyster bracelet.' }, specs: { diameter: '44 mm', bezel: 'Black Cerachrom', bracelet: 'Oyster Steel' } },
-      { id: 'w-2', cat: 'datejust', featured: 'gold', ref: 'REF. 279173', title: 'Rolex Datejust Two-Tone', price: 7200, stock: 5, image: 'm279173-0007.avif', badge: { ar: 'فولاذ وذهب', en: 'Rolesor Gold' }, desc: { ar: 'تناغم الفولاذ والذهب الأصفر مع إطار مخدّد ومؤشرات مرصّعة وسوار جوبيلي.', en: 'Yellow Rolesor steel and gold case with fluted bezel, diamond-set hour markers, and Jubilee bracelet.' }, specs: { diameter: '36 mm', bezel: 'Fluted Gold-Tone', bracelet: 'Jubilee Two-Tone' } },
-      { id: 'w-3', cat: 'datejust', featured: 'new', ref: 'REF. 126334', title: 'Rolex Datejust 41 Mint Green', price: 7000, stock: 5, image: 'm126334-0033.avif', badge: { ar: 'وصل حديثًا', en: 'New Arrival' }, desc: { ar: 'ميناء أخضر زمردي لامع وإطار مخدّد وعدسة سايكلوبس للتاريخ وسوار أويستر.', en: 'Sunburst mint green dial with fluted bezel, Cyclops date lens, and brushed Oyster bracelet.' }, specs: { diameter: '41 mm', bezel: 'Fluted Bezel', bracelet: 'Oyster Steel' } },
-      { id: 'w-4', cat: 'diver', featured: 'gold', ref: 'REF. 126613LB', title: 'Rolex Submariner Date "Bluesy"', price: 7600, stock: 5, image: 'm126613lb-0002.avif', badge: { ar: 'إصدار أيقوني', en: 'Iconic Edition' }, desc: { ar: 'إطار وميناء أزرق ملكي مع تفاصيل ذهبية وسوار أويستر ثنائي اللون.', en: 'Royal blue dial and Cerachrom bezel paired with gold-tone center links and crown.' }, specs: { diameter: '41 mm', bezel: 'Blue Cerachrom', bracelet: 'Oyster Two-Tone' } },
-      { id: 'w-5', cat: 'gmt', featured: 'bestseller', ref: 'REF. 126710BLNR', title: 'Rolex GMT-Master II "Batman"', price: 7500, stock: 5, image: 'm126710blnr-0003.avif', badge: { ar: 'الأكثر مبيعًا', en: 'Best Seller' }, desc: { ar: 'إطار سيراكروم ثنائي اللون أسود وأزرق بـ 24 ساعة وعقرب GMT أزرق.', en: 'Two-tone black and blue 24-hour Cerachrom bezel with matching blue GMT hand.' }, specs: { diameter: '40 mm', bezel: 'Black / Blue 24h', bracelet: 'Oyster Steel' } },
-      { id: 'w-6', cat: 'gmt', featured: 'under7', ref: 'REF. 126900', title: 'Rolex Air-King', price: 6400, stock: 5, image: 'm126900-0001.avif', badge: { ar: 'متاح الآن', en: 'Available' }, desc: { ar: 'ميناء أسود رياضي بأرقام واضحة وعقرب ثواني أخضر مع تاج ذهبي.', en: 'Aviation-inspired black dial with prominent 3-6-9 numerals and green seconds hand.' }, specs: { diameter: '40 mm', bezel: 'Smooth Steel', bracelet: 'Oyster Steel' } },
-      { id: 'w-7', cat: 'gmt', featured: 'new', ref: 'REF. 126720VTNR', title: 'Rolex GMT-Master II "Sprite"', price: 7600, stock: 5, image: 'm126720vtnr-0001.avif', badge: { ar: 'إصدار خاص', en: 'Left-Hand Crown' }, desc: { ar: 'إطار أسود وأخضر مع تاج ضبط يساري وعدسة تاريخ عند الساعة 9.', en: 'Black and green Cerachrom bezel with left-side winding crown and 9 o’clock date window.' }, specs: { diameter: '40 mm', bezel: 'Black / Green 24h', bracelet: 'Oyster Steel' } },
-      { id: 'w-8', cat: 'datejust', featured: 'under7', ref: 'REF. 126200', title: 'Rolex Datejust White Roman', price: 6800, stock: 5, image: 'm126200-0002.avif', badge: { ar: 'كلاسيك', en: 'Classic' }, desc: { ar: 'ميناء أبيض ناصع بأرقام رومانية كلاسيكية وإطار مصقول وسوار أويستر.', en: 'Crisp white dial with Roman numerals, smooth bezel, and classic Oyster bracelet.' }, specs: { diameter: '36 mm', bezel: 'Smooth Steel', bracelet: 'Oyster Steel' } },
-      { id: 'w-9', cat: 'op', featured: 'gold', ref: 'REF. 276208', title: 'Rolex Oyster Perpetual Gold', price: 6700, stock: 5, image: 'm276208-0002.avif', badge: { ar: 'لون ذهبي', en: 'Gold Tone' }, desc: { ar: 'هيكل وسوار باللون الذهبي الكامل مع ميناء أخضر داكن أنيق.', en: 'Full gold-tone Oyster case and bracelet paired with a deep heritage green dial.' }, specs: { diameter: '36 mm', bezel: 'Domed Gold-Tone', bracelet: 'Oyster Gold-Tone' } },
-      { id: 'w-10', cat: 'daydate', featured: 'gold', ref: 'REF. 228238', title: 'Rolex Day-Date 40 Yellow Gold', price: 8000, stock: 5, image: 'm228238-0069.avif', badge: { ar: 'إصدار فاخر', en: 'Signature Piece' }, desc: { ar: 'سوار بريزيدنت باللون الذهبي وميناء أخضر متدرج بأرقام رومانية وعرض اليوم والتاريخ.', en: 'Yellow gold-tone President bracelet with ombré green Roman dial and day-date aperture.' }, specs: { diameter: '40 mm', bezel: 'Fluted Gold-Tone', bracelet: 'President Link' } },
-      { id: 'w-11', cat: 'datejust', featured: 'under7', ref: 'REF. 126334', title: 'Rolex Datejust 41 Slate Jubilee', price: 6900, stock: 5, image: 'm126334-0014.avif', badge: { ar: 'متاح الآن', en: 'Available' }, desc: { ar: 'ميناء رمادي معدني وإطار مخدّد مع سوار جوبيلي خماسي الحلقات.', en: 'Rhodium slate sunburst dial with fluted bezel and five-piece Jubilee bracelet.' }, specs: { diameter: '41 mm', bezel: 'Fluted Bezel', bracelet: 'Jubilee Steel' } },
-      { id: 'w-12', cat: 'op', featured: 'under7', ref: 'REF. 134300', title: 'Rolex Oyster Perpetual Silver', price: 6200, stock: 5, image: 'm134300-0004.avif', badge: { ar: 'سعر مميز', en: 'Essential' }, desc: { ar: 'ميناء فضي مشرق مع مؤشرات بحواف ذهبية وهيكل أويستر انسيابي.', en: 'Sunray silver dial accented with gold-rimmed hour markers and clean Oyster case.' }, specs: { diameter: '41 mm', bezel: 'Domed Steel', bracelet: 'Oyster Steel' } },
-      { id: 'w-13', cat: 'datejust', featured: 'diamond', ref: 'REF. 126284RBR', title: 'Rolex Datejust Mother-of-Pearl', price: 7400, stock: 5, image: 'm126284rbr-0011.avif', badge: { ar: 'إطار مرصّع', en: 'Diamond Bezel' }, desc: { ar: 'ميناء عرق اللؤلؤ الطبيعي وإطار مرصّع بالكامل مع سوار جوبيلي.', en: 'Natural mother-of-pearl dial framed by a brilliant-set bezel and Jubilee bracelet.' }, specs: { diameter: '36 mm', bezel: 'Gem-Set Bezel', bracelet: 'Jubilee Steel' } },
-      { id: 'w-14', cat: 'datejust', featured: 'under7', ref: 'REF. 279174', title: 'Rolex Datejust Silver Jubilee', price: 6600, stock: 5, image: 'm279174-0020.avif', badge: { ar: 'كلاسيك', en: 'Classic' }, desc: { ar: 'إطار مخدّد وميناء فضي مصقول مع عدسة تاريخ وسوار جوبيلي.', en: 'Fluted bezel and monochromatic silver dial paired with a classic Jubilee bracelet.' }, specs: { diameter: '36 mm', bezel: 'Fluted Bezel', bracelet: 'Jubilee Steel' } },
-      { id: 'w-15', cat: 'op', featured: 'under7', ref: 'REF. 126000', title: 'Rolex Oyster Perpetual Green', price: 6300, stock: 5, image: 'm126000-0005.avif', badge: { ar: 'متاح الآن', en: 'Available' }, desc: { ar: 'ميناء أخضر زاهي وعقارب مضيئة بتصميم عملي أنيق لكل الأوقات.', en: 'Vibrant green lacquer dial with Chromalight indices and brushed Oyster bracelet.' }, specs: { diameter: '36 mm', bezel: 'Domed Steel', bracelet: 'Oyster Steel' } },
-      { id: 'w-16', cat: 'daydate', featured: 'new', ref: 'REF. 228239', title: 'Rolex Day-Date 40 Olive Green', price: 7900, stock: 5, image: 'm228239-0033.avif', badge: { ar: 'إصدار مميز', en: 'Special Edition' }, desc: { ar: 'ميناء أخضر زيتوني بأرقام رومانية وإطار مخدّد وسوار بريزيدنت فضي.', en: 'Signature olive green dial with faceted Roman numerals and President bracelet.' }, specs: { diameter: '40 mm', bezel: 'Fluted Bezel', bracelet: 'President Link' } },
-      { id: 'w-17', cat: 'daydate', featured: 'bestseller', ref: 'REF. 336934', title: 'Rolex Sky-Dweller Mint Green', price: 7800, stock: 5, image: 'm336934-0001.avif', badge: { ar: 'الأعلى طلبًا', en: 'Most Requested' }, desc: { ar: 'ميناء أخضر نعناعي مع قرص 24 ساعة لا مركزي وإطار مخدّد.', en: 'Mint green dial featuring off-center 24-hour disc and fluted Ring Command bezel.' }, specs: { diameter: '42 mm', bezel: 'Fluted Bezel', bracelet: 'Oyster Steel' } },
-      { id: 'w-18', cat: 'diver', featured: 'bestseller', ref: 'REF. 126610LV', title: 'Rolex Submariner Date "Starbucks"', price: 7500, stock: 5, image: 'm126610lv-0002.avif', badge: { ar: 'أيقونة الغوص', en: 'Diver Icon' }, desc: { ar: 'إطار سيراكروم أخضر وميناء أسود عالي التباين وسوار أويستر متين.', en: 'Green Cerachrom insert paired with a deep black dial and Glidelock Oyster clasp.' }, specs: { diameter: '41 mm', bezel: 'Green Cerachrom', bracelet: 'Oyster Steel' } },
-      { id: 'w-19', cat: 'daydate', featured: 'new', ref: 'REF. 228236', title: 'Rolex Day-Date 40 Ice Blue', price: 8000, stock: 5, image: 'm228236-0018.png', badge: { ar: 'إصدار نادر', en: 'Rare Dial' }, desc: { ar: 'ميناء أزرق ثلجي نادر وعقرب ثواني أزرق مع سوار بريزيدنت وإطار مخدّد.', en: 'Ice-blue sunray dial with blued seconds hand, fluted bezel, and President bracelet.' }, specs: { diameter: '40 mm', bezel: 'Fluted Bezel', bracelet: 'President Link' } }
-    ];
+    const BASE_WATCHES = [];
 
-    let WATCHES = [...BASE_WATCHES];
+    let WATCHES = [];
 
     function normalizePhone(raw) {
       const digits = String(raw || '').replace(/\D+/g, '');
@@ -1531,30 +1511,6 @@
         .replace(/\s+/g, '-');
     }
 
-    function mapCategoryFromDb(catText) {
-      const raw = String(catText || '').trim();
-      const c = raw.toLowerCase();
-      if (c.includes('yacht-master') || c.includes('yacht master') || c.includes('ياخت ماستر')) {
-        return 'yacht-master';
-      }
-      if (c.includes('diver') || c.includes('sub') || c.includes('deepsea') || c.includes('غوص') || c.includes('سبمارينر')) {
-        return 'diver';
-      }
-      if (c.includes('datejust') || c.includes('ديت جست')) {
-        return 'datejust';
-      }
-      if (c.includes('day-date') || c.includes('daydate') || c.includes('sky') || c.includes('داي ديت')) {
-        return 'daydate';
-      }
-      if (c.includes('gmt') || c.includes('air-king') || c.includes('جي إم تي')) {
-        return 'gmt';
-      }
-      if (c.includes('perpetual') || c.includes('op') || c.includes('أويستر')) {
-        return 'op';
-      }
-      return normalizeCatKey(raw) || 'op';
-    }
-
     function mapDbProductToWatch(row) {
       const priceNum = Number(row.price || 0);
       const stockNum = Number(row.stock ?? 10);
@@ -1562,12 +1518,12 @@
       const cleanImg = String(row.image_url || '').trim();
       const titleText = row.name || 'Rolex Timepiece';
       const rawCategory = String(row.category || '').trim();
-      const catKey = mapCategoryFromDb(rawCategory);
+      const catKey = normalizeCatKey(rawCategory);
       return {
         id: 'db-' + row.id,
         dbId: row.id,
         cat: catKey,
-        catLabel: rawCategory || catKey,
+        catLabel: rawCategory,
         featured: priceNum < 7000 ? 'under7' : 'new',
         ref: rawCategory ? rawCategory.toUpperCase().slice(0, 22) : 'OZMO EDITION',
         title: titleText,
@@ -1701,11 +1657,6 @@
         colCollections: 'المجموعات',
         colFeatured: 'مختارات مميزة',
         catAll: 'الكل',
-        catDiver: 'ديب سي وسبمارينر',
-        catDatejust: 'ديت جست',
-        catDaydate: 'داي ديت وسكاي دويلر',
-        catGmt: 'جي إم تي وإير كينج',
-        catOp: 'أويستر بربتشوال',
         featBest: 'الأكثر طلبًا',
         featNew: 'وصل حديثًا',
         featGold: 'إصدارات الذهب',
@@ -1789,11 +1740,6 @@
         colCollections: 'COLLECTIONS',
         colFeatured: 'FEATURED',
         catAll: 'All Models',
-        catDiver: 'Deepsea & Submariner',
-        catDatejust: 'Datejust',
-        catDaydate: 'Day-Date & Sky-Dweller',
-        catGmt: 'GMT-Master II & Air-King',
-        catOp: 'Oyster Perpetual',
         featBest: 'Best Sellers',
         featNew: 'New Arrivals',
         featGold: 'Gold-Tone Editions',
@@ -2039,30 +1985,22 @@
     };
 
     function getDynamicCategoryPills() {
-      const basePills = [
-        { type: 'cat', value: 'all', label: t('catAll') },
-        { type: 'cat', value: 'diver', label: t('catDiver') },
-        { type: 'cat', value: 'datejust', label: t('catDatejust') },
-        { type: 'cat', value: 'daydate', label: t('catDaydate') },
-        { type: 'cat', value: 'gmt', label: t('catGmt') },
-        { type: 'cat', value: 'op', label: t('catOp') }
-      ];
+      const pills = [{ type: 'cat', value: 'all', label: t('catAll') }];
+      if (WATCHES.length === 0) return pills;
 
-      const existingKeys = new Set(basePills.map((p) => p.value));
-      const extraPills = [];
-
+      const seenKeys = new Set(['all']);
       for (const w of WATCHES) {
         const key = normalizeCatKey(w.cat);
-        if (!key || key === 'all' || existingKeys.has(key)) continue;
-        existingKeys.add(key);
-        extraPills.push({
+        if (!key || seenKeys.has(key)) continue;
+        seenKeys.add(key);
+        pills.push({
           type: 'cat',
           value: key,
           label: w.catLabel || w.ref || key
         });
       }
 
-      return [...basePills, ...extraPills];
+      return pills;
     }
 
     function renderNavDrawer() {
@@ -2257,7 +2195,7 @@
       const gallery = document.getElementById('watchesGallery');
 
       if (list.length === 0) {
-        gallery.innerHTML = `<p style="color:var(--text-light-muted); grid-column:1/-1; text-align:center; padding-block:3rem;">${lang === 'ar' ? 'لا توجد ساعات مطابقة لبحثك الحالي.' : 'No timepieces match your current filter.'}</p>`;
+        gallery.innerHTML = `<p style="color:var(--text-light-muted); grid-column:1/-1; text-align:center; padding-block:3rem;">${lang === 'ar' ? 'سيتم عرض الساعات المضافة من لوحة التحكم هنا تلقائيًا.' : 'Timepieces added from the admin dashboard will appear here automatically.'}</p>`;
         return;
       }
 
@@ -2271,7 +2209,7 @@
           <article class="watch-piece">
             <div class="piece-stage" role="button" tabindex="0" aria-label="${esc(w.title)}" onclick="openSpecModal('${esc(w.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSpecModal('${esc(w.id)}')}">
               <span class="piece-tag ${isSoldOut ? 'soldout' : ''}">${isSoldOut ? t('soldOutBtn') : esc(w.badge[lang])}</span>
-              <img src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy" />
+              ${w.image ? `<img src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy" />` : ''}
             </div>
             <div class="piece-meta">
               <span class="piece-ref">${esc(w.ref)}</span>
@@ -2308,7 +2246,7 @@
           </svg>
         </button>
         <div class="spec-media">
-          <img src="${esc(w.image)}" alt="${esc(w.title)}" style="${w.id === 'w-spotlight' ? 'object-position:center 32%;' : ''}" />
+          ${w.image ? `<img src="${esc(w.image)}" alt="${esc(w.title)}" style="${w.id === 'w-spotlight' ? 'object-position:center 32%;' : ''}" />` : ''}
         </div>
         <div class="spec-details">
           <div>
@@ -2518,7 +2456,7 @@
 
       const itemsMarkup = bag.map((item) => `
         <div class="bag-item">
-          <img src="${esc(item.image)}" alt="${esc(item.title)}" style="${item.id === 'w-spotlight' ? 'object-position:center 32%;' : ''}" />
+          ${item.image ? `<img src="${esc(item.image)}" alt="${esc(item.title)}" style="${item.id === 'w-spotlight' ? 'object-position:center 32%;' : ''}" />` : '<div style="inline-size:72px;block-size:72px;background:#060807;"></div>'}
           <div>
             <div class="ltr" style="font-weight:600; font-size:0.9rem;">${esc(item.title)}</div>
             <div style="font-size:0.84rem; font-weight:700; color:var(--rolex-green);">${formatPrice(item.price)}</div>
