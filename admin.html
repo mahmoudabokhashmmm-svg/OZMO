@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; connect-src 'self' https://phgkvxzehqcntdkbmica.supabase.co wss://phgkvxzehqcntdkbmica.supabase.co;" />
+  <title>OZMO Admin Dashboard</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --line: #272c38;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #d4af37;
+      --danger: #ef4444;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .hidden { display: none !important; }
+
+    .login-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    h1, h2, h3, h4 { margin: 0 0 12px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    label { display: block; margin: 12px 0 6px; font-size: 14px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #10131a;
+      color: var(--text);
+    }
+    button {
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 0;
+      cursor: pointer;
+      font-weight: bold;
+      background: var(--accent);
+      color: #111;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    button.secondary { background: #262b36; color: var(--text); }
+    button.danger { background: var(--danger); color: #fff; }
+    button.small { padding: 6px 10px; margin-top: 0; font-size: 12px; }
+
+    .msg {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .msg.err { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); color: #fca5a5; }
+    .msg.ok { background: rgba(34, 197, 94, 0.15); border: 1px solid var(--ok); color: #86efac; }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .tabs button { margin-top: 0; }
+    .container { max-width: 1200px; margin: 20px auto; padding: 0 16px; }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .card-head button { margin-top: 0; }
+    .stat-val { font-size: 24px; font-weight: bold; margin-top: 6px; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .payment-toggles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .toggle-box {
+      background: #10131a;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .toggle-box label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .order-items-box {
+      background: #12151c;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 4px 0;
+    }
+    /* OZMO Admin — premium dashboard finish */
+    :root { --bg:#080e18; --card:#101a28; --line:rgba(221,193,138,.18); --text:#f4f2ec; --muted:#aab4c1; --accent:#c9aa70; }
+    body { background: radial-gradient(ellipse at 50% -20%, #18304a 0%, #080e18 55%); }
+    .topbar { background:rgba(7,13,23,.92); border-color:var(--line); backdrop-filter:blur(14px); }
+    .login-card, .card { background:linear-gradient(145deg,rgba(21,34,51,.98),rgba(13,22,35,.98)); border:1px solid var(--line); border-radius:16px; box-shadow:0 18px 50px rgba(0,0,0,.22); }
+    .login-card { padding:30px; }
+    input, select, textarea { background:#0a1320; border-color:#2a3b50; border-radius:10px; }
+    input:focus, select:focus, textarea:focus { outline:2px solid rgba(201,170,112,.5); outline-offset:1px; }
+    button { border-radius:999px; transition:transform .2s ease,filter .2s ease; }
+    button:hover:not(:disabled) { transform:translateY(-1px); filter:brightness(1.08); }
+    button.secondary { background:#26364a; }
+    .tabs button { padding:10px 17px; }
+    .msg { border-radius:10px; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <section id="loginScreen" class="login-wrap">
+    <div class="login-card">
+      <h1>OZMO ADMIN</h1>
+      <p class="muted">تسجيل الدخول المخصص لإدارة المتجر (يتطلب صلاحية Admin).</p>
+      <form id="loginForm">
+        <label for="loginEmail">البريد الإلكتروني</label>
+        <input id="loginEmail" type="email" required autocomplete="username" />
+
+        <label for="loginPassword">كلمة المرور</label>
+        <input id="loginPassword" type="password" required autocomplete="current-password" />
+
+        <button type="submit" style="width:100%;">تسجيل الدخول</button>
+      </form>
+      <div id="loginMsg" class="msg err hidden"></div>
+    </div>
+  </section>
+
+  <section id="adminApp" class="hidden">
+    <header class="topbar">
+      <div>
+        <strong>لوحة تحكم OZMO</strong>
+        <span class="muted">إدارة المنتجات والطلبات والعملاء</span>
+      </div>
+      <div class="tabs">
+        <button type="button" class="tab-btn" data-tab="dashboard">Dashboard</button>
+        <button type="button" class="tab-btn secondary" data-tab="products">Products</button>
+        <button type="button" class="tab-btn secondary" data-tab="orders">Orders</button>
+        <button type="button" class="tab-btn secondary" data-tab="customers">Customers</button>
+        <button type="button" class="tab-btn secondary" data-tab="settings">Settings</button>
+        <button type="button" id="logoutBtn" class="danger">تسجيل الخروج</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="globalNotice" class="msg ok hidden"></div>
+
+      <div id="tab-dashboard" class="tab-panel">
+        <div class="grid-4">
+          <div class="card">
+            <div class="muted">إجمالي المبيعات</div>
+            <div id="statSales" class="stat-val">0 EGP</div>
+          </div>
+          <div class="card">
+            <div class="muted">عدد الطلبات</div>
+            <div id="statOrders" class="stat-val">0</div>
+          </div>
+          <div class="card">
+            <div class="muted">عدد العملاء</div>
+            <div id="statCustomers" class="stat-val">0</div>
+          </div>
+          <div class="card">
+            <div class="muted">منتجات مخزونها منخفض (أقل من أو يساوي 3)</div>
+            <div id="statLowStock" class="stat-val">0</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3>ملخص سريع</h3>
+            <button type="button" class="danger small reset-orders-btn">تصفير الطلبات والبيانات</button>
+          </div>
+          <p id="statActiveProducts" class="muted">جاري تحميل البيانات...</p>
+        </div>
+      </div>
+
+      <div id="tab-products" class="tab-panel hidden">
+        <div class="card">
+          <h3 id="productFormTitle">إضافة منتج جديد</h3>
+          <form id="productForm">
+            <input type="hidden" id="prodId" />
+            <div class="two-col">
+              <div>
+                <label for="prodName">اسم المنتج</label>
+                <input id="prodName" type="text" required />
+              </div>
+              <div>
+                <label for="prodCategory">القسم / الفئة</label>
+                <input id="prodCategory" type="text" placeholder="مثال: ساعات رجالي" />
+              </div>
+              <div>
+                <label for="prodPrice">السعر (EGP)</label>
+                <input id="prodPrice" type="number" step="0.01" required />
+              </div>
+              <div>
+                <label for="prodComparePrice">السعر قبل الخصم (اختياري)</label>
+                <input id="prodComparePrice" type="number" step="0.01" />
+              </div>
+              <div>
+                <label for="prodStock">المخزون المتاح</label>
+                <input id="prodStock" type="number" min="0" value="10" required />
+              </div>
+              <div>
+                <label for="prodImage">رابط الصورة</label>
+                <input id="prodImage" type="text" placeholder="images/watch1.jpg أو https://..." />
+              </div>
+            </div>
+            <label for="prodDesc">الوصف</label>
+            <textarea id="prodDesc" rows="3"></textarea>
+            <label style="display:flex;align-items:center;gap:8px;margin-top:10px;">
+              <input id="prodActive" type="checkbox" checked style="width:auto;" />
+              <span>المنتج نشط ومعروض في المتجر</span>
+            </label>
+            <button type="submit">حفظ المنتج</button>
+            <button type="button" id="resetProductForm" class="secondary">تفريغ النموذج</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>قائمة المنتجات</h3>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>المنتج</th>
+                  <th>السعر</th>
+                  <th>المخزون</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-orders" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-head">
+            <h3>إدارة الطلبات</h3>
+            <button type="button" class="danger small reset-orders-btn">تصفير كل الطلبات</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>العميل</th>
+                  <th>المحافظة / المدينة</th>
+                  <th>الإجمالي</th>
+                  <th>وسيلة الدفع</th>
+                  <th>حالة الدفع</th>
+                  <th>حالة الشحن</th>
+                  <th>إجراءات وتحديث</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-customers" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-head">
+            <h3>قائمة العملاء</h3>
+            <button type="button" class="danger small reset-orders-btn">تصفير سجل العملاء</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>الهاتف</th>
+                  <th>الدور</th>
+                  <th>تاريخ التسجيل</th>
+                </tr>
+              </thead>
+              <tbody id="customersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-settings" class="tab-panel hidden">
+        <div class="card">
+          <h3>إعدادات المتجر والدفع والشحن</h3>
+          <form id="settingsForm">
+            <div class="two-col">
+              <div>
+                <label for="setStoreName">اسم المتجر</label>
+                <input id="setStoreName" type="text" value="OZMO" />
+              </div>
+              <div>
+                <label for="setShippingDefault">رسوم الشحن الافتراضية (EGP)</label>
+                <input id="setShippingDefault" type="number" step="0.01" value="150" />
+              </div>
+              <div>
+                <label for="setSupportPhone">رقم واتساب الطلبات والدعم</label>
+                <input id="setSupportPhone" type="text" value="0100 582 3798" />
+              </div>
+              <div>
+                <label for="setTransferNumber">رقم المحفظة الإلكترونية للتحويل</label>
+                <input id="setTransferNumber" type="text" value="01010143989" />
+              </div>
+              <div>
+                <label for="setInstapayHandle">حساب / رابط InstaPay</label>
+                <input id="setInstapayHandle" type="text" placeholder="مثال: ozmo.watches@instapay أو رقم التحويل" />
+              </div>
+            </div>
+
+            <h4 style="margin-top:18px;">تفعيل أو إيقاف وسائل الدفع</h4>
+            <div class="payment-toggles">
+              <div class="toggle-box">
+                <label for="payCodEnabled">
+                  <input id="payCodEnabled" type="checkbox" checked style="width:auto;" />
+                  <span>الدفع عند الاستلام (COD)</span>
+                </label>
+              </div>
+              <div class="toggle-box">
+                <label for="payInstapayEnabled">
+                  <input id="payInstapayEnabled" type="checkbox" checked style="width:auto;" />
+                  <span>InstaPay (تحويل + مراجعة يدوية)</span>
+                </label>
+              </div>
+              <div class="toggle-box">
+                <label for="payWalletEnabled">
+                  <input id="payWalletEnabled" type="checkbox" checked style="width:auto;" />
+                  <span>المحافظ الإلكترونية (تحويل + مراجعة يدوية)</span>
+                </label>
+              </div>
+              <div class="toggle-box">
+                <label for="payVisaEnabled">
+                  <input id="payVisaEnabled" type="checkbox" style="width:auto;" />
+                  <span>Visa / Mastercard (بوابة دفع معتمدة)</span>
+                </label>
+              </div>
+            </div>
+
+            <label for="setPaymentNotes">تعليمات أو ملاحظات الدفع للعميل</label>
+            <textarea id="setPaymentNotes" rows="2" placeholder="مثال: يُرجى إرفاق صورة التحويل وسيتم مراجعتها وتأكيد الطلب."></textarea>
+
+            <button type="submit">حفظ الإعدادات</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <script src="admin.js?v=12"></script>
+</body>
+</html>
