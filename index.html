@@ -1559,7 +1559,7 @@
       const priceNum = Number(row.price || 0);
       const stockNum = Number(row.stock ?? 10);
       const descText = row.description || 'إصدار مختار من مجموعة ساعات OZMO.';
-      const cleanImg = String(row.image_url || '').trim() || 'm126000-0005.avif';
+      const cleanImg = String(row.image_url || '').trim();
       const titleText = row.name || 'Rolex Timepiece';
       const rawCategory = String(row.category || '').trim();
       const catKey = mapCategoryFromDb(rawCategory);
@@ -2271,7 +2271,7 @@
           <article class="watch-piece">
             <div class="piece-stage" role="button" tabindex="0" aria-label="${esc(w.title)}" onclick="openSpecModal('${esc(w.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSpecModal('${esc(w.id)}')}">
               <span class="piece-tag ${isSoldOut ? 'soldout' : ''}">${isSoldOut ? t('soldOutBtn') : esc(w.badge[lang])}</span>
-              <img src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy" onerror="this.onerror=null;this.src='m126000-0005.avif';" />
+              <img src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy" />
             </div>
             <div class="piece-meta">
               <span class="piece-ref">${esc(w.ref)}</span>
@@ -2308,7 +2308,7 @@
           </svg>
         </button>
         <div class="spec-media">
-          <img src="${esc(w.image)}" alt="${esc(w.title)}" onerror="this.onerror=null;this.src='m126000-0005.avif';" style="${w.id === 'w-spotlight' ? 'object-position:center 32%;' : ''}" />
+          <img src="${esc(w.image)}" alt="${esc(w.title)}" style="${w.id === 'w-spotlight' ? 'object-position:center 32%;' : ''}" />
         </div>
         <div class="spec-details">
           <div>
@@ -2518,7 +2518,7 @@
 
       const itemsMarkup = bag.map((item) => `
         <div class="bag-item">
-          <img src="${esc(item.image)}" alt="${esc(item.title)}" onerror="this.onerror=null;this.src='m126000-0005.avif';" style="${item.id === 'w-spotlight' ? 'object-position:center 32%;' : ''}" />
+          <img src="${esc(item.image)}" alt="${esc(item.title)}" style="${item.id === 'w-spotlight' ? 'object-position:center 32%;' : ''}" />
           <div>
             <div class="ltr" style="font-weight:600; font-size:0.9rem;">${esc(item.title)}</div>
             <div style="font-size:0.84rem; font-weight:700; color:var(--rolex-green);">${formatPrice(item.price)}</div>
