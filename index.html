@@ -472,7 +472,8 @@
       transition: background-color 0.25s ease, transform 0.25s ease;
     }
 
-    .pill-btn-primary:hover { background-color: var(--rolex-green-dark); transform: translateY(-1px); }
+    .pill-btn-primary:hover:not(:disabled) { background-color: var(--rolex-green-dark); transform: translateY(-1px); }
+    .pill-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .pill-btn-glass {
       display: inline-flex;
@@ -1162,6 +1163,15 @@
       color: var(--rolex-green);
     }
 
+    .order-alert {
+      padding: 0.75rem 0.85rem;
+      font-size: 0.82rem;
+      border-radius: 6px;
+      background-color: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
     .site-footer {
       background-color: #030404;
       color: var(--text-light-muted);
@@ -1294,7 +1304,7 @@
           <p class="hero-sub" id="heroSub"></p>
           <div class="hero-pills">
             <a href="#catalogue" class="pill-btn-primary" id="heroCtaExplore"></a>
-            <a href="#" id="heroCtaWa" target="_blank" rel="noopener" class="pill-btn-glass"></a>
+            <a href="#" id="heroCtaWa" target="_blank" rel="noopener noreferrer" class="pill-btn-glass"></a>
           </div>
         </div>
       </div>
@@ -1346,7 +1356,7 @@
               <span id="lblOrderNum"></span>
               <strong id="orderPhoneDisplayEl">0100 582 3798</strong>
             </div>
-            <a href="#" id="concWaBtn" target="_blank" rel="noopener" class="pill-btn-primary" style="padding-block:0.55rem; padding-inline:1.25rem; font-size:0.8rem;"></a>
+            <a href="#" id="concWaBtn" target="_blank" rel="noopener noreferrer" class="pill-btn-primary" style="padding-block:0.55rem; padding-inline:1.25rem; font-size:0.8rem;"></a>
           </div>
 
           <div class="number-row">
@@ -1571,7 +1581,9 @@
           }
           applyTranslations();
         }
-      } catch (_) {}
+      } catch (err) {
+        console.warn('OZMO settings sync:', err?.message || err);
+      }
     }
 
     async function syncProductsFromSupabase() {
@@ -1594,29 +1606,65 @@
         loadBag();
         updateBagBadge();
         renderGallery();
-      } catch (_) {}
+      } catch (err) {
+        console.warn('OZMO products sync:', err?.message || err);
+      }
     }
 
-    async function saveOrderToSupabase(orderPayload, bagItems) {
-      if (!ozmoDb) return null;
-      try {
-        const { data, error } = await ozmoDb
-          .from('orders')
-          .insert([orderPayload])
-          .select('id')
-          .single();
+    async function persistOrderToSupabase({ customerName, customerPhone, governorate, city, addressDetails, notes, paymentMethod, couponCode, bagItems, fallbackSubtotal, fallbackShipping, fallbackTotal }) {
+      if (!ozmoDb) return { ok: false, error: 'Database client unavailable' };
 
-        for (const item of bagItems) {
-          if (item.dbId) {
-            await ozmoDb.rpc('decrement_product_stock', { p_id: item.dbId, p_qty: item.qty });
-          }
+      const dbItems = bagItems
+        .filter((i) => i.dbId)
+        .map((i) => ({ product_id: i.dbId, quantity: Math.max(1, Number(i.qty || 1)) }));
+
+      if (dbItems.length > 0) {
+        const { data, error } = await ozmoDb.rpc('create_ozmo_order', {
+          p_customer_name: customerName,
+          p_customer_phone: customerPhone,
+          p_governorate: governorate,
+          p_city: city,
+          p_address_details: addressDetails,
+          p_notes: notes,
+          p_payment_method: paymentMethod,
+          p_coupon_code: couponCode || null,
+          p_items: dbItems
+        });
+
+        if (!error) {
+          const row = Array.isArray(data) ? data[0] : data;
+          await syncProductsFromSupabase();
+          return {
+            ok: true,
+            orderNumber: row?.order_number || null,
+            totalAmount: row?.total_amount ?? fallbackTotal
+          };
         }
-        await syncProductsFromSupabase();
-        if (error) return null;
-        return data;
-      } catch (_) {
-        return null;
+        return { ok: false, error: error.message || 'Order RPC failed' };
       }
+
+      const fallbackOrderNumber = 'OZMO-' + Date.now().toString(36).slice(-5).toUpperCase();
+      const { error: insErr } = await ozmoDb.from('orders').insert([{
+        order_number: fallbackOrderNumber,
+        customer_name: customerName,
+        customer_phone: customerPhone,
+        governorate: governorate,
+        city: city,
+        address_details: addressDetails,
+        notes: notes,
+        payment_method: paymentMethod,
+        payment_status: paymentMethod === 'instapay' || paymentMethod === 'wallet' ? 'awaiting_verification' : 'pending',
+        shipping_status: 'pending',
+        subtotal_amount: fallbackSubtotal,
+        shipping_amount: fallbackShipping,
+        discount_amount: 0,
+        total_amount: fallbackTotal
+      }]);
+
+      if (insErr) {
+        return { ok: false, error: insErr.message || 'Order insert failed' };
+      }
+      return { ok: true, orderNumber: fallbackOrderNumber, totalAmount: fallbackTotal };
     }
 
     const I18N = {
@@ -1677,6 +1725,8 @@
         lblCity: 'المحافظة',
         lblAddress: 'العنوان بالتفصيل',
         phAddress: 'الشارع، رقم العقار، أقرب علامة مميزة',
+        lblNotes: 'ملاحظات إضافية (اختياري)',
+        phNotes: 'مثال: مقاس المعصم أو وقت مناسب للتواصل',
         step2: '2. اختر وسيلة الدفع',
         payInsta: 'إنستا باي',
         payWallet: 'محفظة إلكترونية',
@@ -1688,6 +1738,7 @@
         shipping: 'الشحن المؤمّن',
         grandTotal: 'الإجمالي المستحق',
         confirmOrder: 'تأكيد الطلب وإرسال الفاتورة',
+        submittingOrder: 'جاري تسجيل الطلب...',
         specDia: 'قطر الهيكل',
         specBezel: 'الإطار (Bezel)',
         specBracelet: 'السوار',
@@ -1762,6 +1813,8 @@
         lblCity: 'Governorate',
         lblAddress: 'Detailed Street Address',
         phAddress: 'Street, building number, landmark',
+        lblNotes: 'Additional Notes (Optional)',
+        phNotes: 'e.g. wrist size or preferred contact time',
         step2: '2. Select Payment Method',
         payInsta: 'InstaPay',
         payWallet: 'Mobile Wallet',
@@ -1773,6 +1826,7 @@
         shipping: 'Insured Shipping',
         grandTotal: 'Total Payable',
         confirmOrder: 'Confirm Order & Send Invoice',
+        submittingOrder: 'Registering order...',
         specDia: 'Case Diameter',
         specBezel: 'Bezel',
         specBracelet: 'Bracelet',
@@ -1845,7 +1899,7 @@
           </details>
           <details class="faq-item">
             <summary>ما هي وسائل الدفع المتاحة في OZMO؟ <span>+</span></summary>
-            <p>يمكنك الدفع عند الاستلام بعد المعاينة، أو التحويل عبر إنستا باي (InstaPay) أو المحافظ الإلكترونية على رقم ${CONFIG.transferNumber}، أو طلب رابط دفع بالبطاقة.</p>
+            <p>يمكنك الدفع عند الاستلام بعد المعاينة، أو التحويل عبر إنستا باي (InstaPay) أو المحافظ الإلكترونية على رقم <span class="ltr">${esc(CONFIG.transferNumber)}</span>، أو طلب رابط دفع بالبطاقة.</p>
           </details>
           <details class="faq-item">
             <summary>كيف يتم ضبط مقاس السوار ليناسب معصمي؟ <span>+</span></summary>
@@ -1879,7 +1933,7 @@
           </details>
           <details class="faq-item">
             <summary>Which payment methods are accepted? <span>+</span></summary>
-            <p>Cash on Delivery with full inspection, InstaPay or Mobile Wallet transfer to ${CONFIG.transferNumber}, or a secure card payment link.</p>
+            <p>Cash on Delivery with full inspection, InstaPay or Mobile Wallet transfer to <span class="ltr">${esc(CONFIG.transferNumber)}</span>, or a secure card payment link.</p>
           </details>
           <details class="faq-item">
             <summary>Can the bracelet size be adjusted? <span>+</span></summary>
@@ -1896,8 +1950,8 @@
 
       const cleanOrderNum = CONFIG.orderPhoneDisplay.replace(/\s+/g, '');
       document.getElementById('topAnnouncement').innerHTML = isAr
-        ? `شحن مؤمّن لجميع المحافظات • <span>معاينة كاملة قبل الاستلام</span> • واتساب الطلبات: ${cleanOrderNum}`
-        : `Insured Nationwide Delivery • <span>Inspect Before Payment</span> • Orders WhatsApp: ${cleanOrderNum}`;
+        ? `شحن مؤمّن لجميع المحافظات • <span>معاينة كاملة قبل الاستلام</span> • واتساب الطلبات: <span class="ltr">${esc(cleanOrderNum)}</span>`
+        : `Insured Nationwide Delivery • <span>Inspect Before Payment</span> • Orders WhatsApp: <span class="ltr">${esc(cleanOrderNum)}</span>`;
 
       document.getElementById('headerMenuText').textContent = t('menuBtn');
       document.getElementById('headerLangBtn').textContent = isAr ? 'EN' : 'عربي';
@@ -1996,9 +2050,9 @@
         </div>
 
         <div class="drawer-utility-grid">
-          <a href="${waTrack}" target="_blank" rel="noopener">${t('utilTrack')}</a>
+          <a href="${waTrack}" target="_blank" rel="noopener noreferrer">${t('utilTrack')}</a>
           <a href="#concierge" onclick="closeAllDrawers()">${t('utilPay')}</a>
-          <a href="${waGeneral}" target="_blank" rel="noopener">${t('utilPhotos')}</a>
+          <a href="${waGeneral}" target="_blank" rel="noopener noreferrer">${t('utilPhotos')}</a>
           <button type="button" onclick="openExchangeModal()">${t('utilExchange')}</button>
           <a href="#guaranteeFaq" onclick="closeAllDrawers()">${t('utilFaq')}</a>
         </div>
@@ -2170,19 +2224,19 @@
 
         return `
           <article class="watch-piece">
-            <div class="piece-stage" role="button" tabindex="0" aria-label="${w.title}" onclick="openSpecModal('${w.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSpecModal('${w.id}')}">
-              <span class="piece-tag ${isSoldOut ? 'soldout' : ''}">${isSoldOut ? t('soldOutBtn') : w.badge[lang]}</span>
-              <img src="${w.image}" alt="${w.title}" loading="lazy" onerror="this.onerror=null;this.src='m126000-0001.avif';" />
+            <div class="piece-stage" role="button" tabindex="0" aria-label="${esc(w.title)}" onclick="openSpecModal('${esc(w.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSpecModal('${esc(w.id)}')}">
+              <span class="piece-tag ${isSoldOut ? 'soldout' : ''}">${isSoldOut ? t('soldOutBtn') : esc(w.badge[lang])}</span>
+              <img src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy" onerror="this.onerror=null;this.src='m126000-0001.avif';" />
             </div>
             <div class="piece-meta">
-              <span class="piece-ref">${w.ref}</span>
-              <h3 class="piece-name" onclick="openSpecModal('${w.id}')">${w.title}</h3>
-              <p class="piece-subtitle">${w.desc[lang]}</p>
+              <span class="piece-ref">${esc(w.ref)}</span>
+              <h3 class="piece-name" onclick="openSpecModal('${esc(w.id)}')">${esc(w.title)}</h3>
+              <p class="piece-subtitle">${esc(w.desc[lang])}</p>
               <div class="piece-bottom">
                 <span class="piece-price">${formatPrice(w.price)}</span>
                 <div class="piece-btns">
-                  <button type="button" class="btn-add-pill" ${isSoldOut ? 'disabled' : ''} onclick="addToBag('${w.id}')">${isSoldOut ? t('soldOutBtn') : t('addToBag')}</button>
-                  <a href="${buildWaLink(waMsg)}" target="_blank" rel="noopener" class="btn-wa-pill">${t('waShort')}</a>
+                  <button type="button" class="btn-add-pill" ${isSoldOut ? 'disabled' : ''} onclick="addToBag('${esc(w.id)}')">${isSoldOut ? t('soldOutBtn') : t('addToBag')}</button>
+                  <a href="${buildWaLink(waMsg)}" target="_blank" rel="noopener noreferrer" class="btn-wa-pill">${t('waShort')}</a>
                 </div>
               </div>
             </div>
@@ -2209,25 +2263,25 @@
           </svg>
         </button>
         <div class="spec-media" style="${w.id === 'w-spotlight' ? 'padding:0;' : ''}">
-          <img src="${w.image}" alt="${w.title}" onerror="this.onerror=null;this.src='m126000-0001.avif';" style="${w.id === 'w-spotlight' ? 'inline-size:100%; block-size:100%; max-block-size:440px; object-fit:cover; object-position:center 32%;' : ''}" />
+          <img src="${esc(w.image)}" alt="${esc(w.title)}" onerror="this.onerror=null;this.src='m126000-0001.avif';" style="${w.id === 'w-spotlight' ? 'inline-size:100%; block-size:100%; max-block-size:440px; object-fit:cover; object-position:center 32%;' : ''}" />
         </div>
         <div class="spec-details">
           <div>
-            <span class="piece-ref" style="display:block; margin-block-end:0.35rem;">${w.ref}</span>
-            <h3 class="piece-name" style="font-size:1.5rem; margin-block-end:0.75rem; cursor:default;">${w.title}</h3>
-            <p style="font-size:0.9rem; color:var(--text-light-muted); line-height:1.7; margin-block-end:1.25rem;">${w.desc[lang]}</p>
+            <span class="piece-ref" style="display:block; margin-block-end:0.35rem;">${esc(w.ref)}</span>
+            <h3 class="piece-name" style="font-size:1.5rem; margin-block-end:0.75rem; cursor:default;">${esc(w.title)}</h3>
+            <p style="font-size:0.9rem; color:var(--text-light-muted); line-height:1.7; margin-block-end:1.25rem;">${esc(w.desc[lang])}</p>
 
             <div class="spec-table">
-              <div class="spec-row"><span>${t('specDia')}</span><span class="ltr">${smartSpecs.diameter}</span></div>
-              <div class="spec-row"><span>${t('specBezel')}</span><span class="ltr">${smartSpecs.bezel}</span></div>
-              <div class="spec-row"><span>${t('specBracelet')}</span><span class="ltr">${smartSpecs.bracelet}</span></div>
+              <div class="spec-row"><span>${t('specDia')}</span><span class="ltr">${esc(smartSpecs.diameter)}</span></div>
+              <div class="spec-row"><span>${t('specBezel')}</span><span class="ltr">${esc(smartSpecs.bezel)}</span></div>
+              <div class="spec-row"><span>${t('specBracelet')}</span><span class="ltr">${esc(smartSpecs.bracelet)}</span></div>
               <div class="spec-row"><span>${t('specPrice')}</span><span style="color:var(--champagne-light); font-weight:700;">${formatPrice(w.price)}</span></div>
             </div>
           </div>
 
           <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
-            <button type="button" class="pill-btn-primary" style="flex:1;" ${isSoldOut ? 'disabled' : ''} onclick="closeSpecModal(); addToBag('${w.id}')">${isSoldOut ? t('soldOutBtn') : t('addToBag')}</button>
-            <a href="${buildWaLink(waMsg)}" target="_blank" rel="noopener" class="pill-btn-glass">${t('heroWa')}</a>
+            <button type="button" class="pill-btn-primary" style="flex:1;" ${isSoldOut ? 'disabled' : ''} onclick="closeSpecModal(); addToBag('${esc(w.id)}')">${isSoldOut ? t('soldOutBtn') : t('addToBag')}</button>
+            <a href="${buildWaLink(waMsg)}" target="_blank" rel="noopener noreferrer" class="pill-btn-glass">${t('heroWa')}</a>
           </div>
         </div>
       `;
@@ -2352,8 +2406,8 @@
             <strong>${isAr ? 'التحويل عبر إنستا باي (InstaPay)' : 'InstaPay Transfer'}</strong>
             <p style="color:var(--text-dark-muted);">${isAr ? 'حوّل إجمالي المبلغ إلى الرقم المعتمد التالي:' : 'Transfer total amount to our verified InstaPay number:'}</p>
             <div class="copy-strip">
-              <span class="ltr" style="font-weight:700; color:var(--rolex-green);">${CONFIG.transferNumber}</span>
-              <button type="button" class="copy-pill-dark" style="padding-block:0.35rem; font-size:0.74rem;" onclick="copyNumber('${CONFIG.transferNumber}', this)">${t('copyBtn')}</button>
+              <span class="ltr" style="font-weight:700; color:var(--rolex-green);">${esc(CONFIG.transferNumber)}</span>
+              <button type="button" class="copy-pill-dark" style="padding-block:0.35rem; font-size:0.74rem;" onclick="copyNumber('${esc(CONFIG.transferNumber)}', this)">${t('copyBtn')}</button>
             </div>
             <div class="field">
               <label>${isAr ? 'عنوان IPA المحوِّل أو رقم العملية' : 'Sender IPA or Reference Number'}</label>
@@ -2368,8 +2422,8 @@
             <strong>${isAr ? 'محفظة إلكترونية (فودافون / أورنج / اتصالات كاش)' : 'Mobile Cash Wallet Transfer'}</strong>
             <p style="color:var(--text-dark-muted);">${isAr ? 'حوّل المبلغ إلى الرقم التالي ثم أدخل رقم محفظتك:' : 'Transfer to the number below and enter your sender wallet:'}</p>
             <div class="copy-strip">
-              <span class="ltr" style="font-weight:700; color:var(--rolex-green);">${CONFIG.transferNumber}</span>
-              <button type="button" class="copy-pill-dark" style="padding-block:0.35rem; font-size:0.74rem;" onclick="copyNumber('${CONFIG.transferNumber}', this)">${t('copyBtn')}</button>
+              <span class="ltr" style="font-weight:700; color:var(--rolex-green);">${esc(CONFIG.transferNumber)}</span>
+              <button type="button" class="copy-pill-dark" style="padding-block:0.35rem; font-size:0.74rem;" onclick="copyNumber('${esc(CONFIG.transferNumber)}', this)">${t('copyBtn')}</button>
             </div>
             <div class="field">
               <label>${isAr ? 'رقم المحفظة المحوِّلة' : 'Sender Wallet Number'}</label>
@@ -2413,29 +2467,30 @@
         return;
       }
 
-      const subtotal = bag.reduce((s, i) => s + i.price * i.qty, 0);
-      const grandTotal = subtotal + CONFIG.shippingFee;
+      const subtotal = bag.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
+      const grandTotal = subtotal + Number(CONFIG.shippingFee || 0);
       const transferSub = lang === 'ar' ? `تحويل على ${CONFIG.transferNumber}` : `Transfer to ${CONFIG.transferNumber}`;
 
       const itemsMarkup = bag.map((item) => `
         <div class="bag-item">
-          <img src="${item.image}" alt="${item.title}" onerror="this.onerror=null;this.src='m126000-0001.avif';" style="${item.id === 'w-spotlight' ? 'object-fit:cover; object-position:center 32%;' : ''}" />
+          <img src="${esc(item.image)}" alt="${esc(item.title)}" onerror="this.onerror=null;this.src='m126000-0001.avif';" style="${item.id === 'w-spotlight' ? 'object-fit:cover; object-position:center 32%;' : ''}" />
           <div>
-            <div class="ltr" style="font-weight:600; font-size:0.9rem;">${item.title}</div>
+            <div class="ltr" style="font-weight:600; font-size:0.9rem;">${esc(item.title)}</div>
             <div style="font-size:0.84rem; font-weight:700; color:var(--rolex-green);">${formatPrice(item.price)}</div>
             <div class="qty-box">
-              <button type="button" onclick="updateBagQty('${item.id}', -1)">−</button>
+              <button type="button" onclick="updateBagQty('${esc(item.id)}', -1)">−</button>
               <span class="ltr" style="font-size:0.8rem;">${item.qty}</span>
-              <button type="button" onclick="updateBagQty('${item.id}', 1)">+</button>
+              <button type="button" onclick="updateBagQty('${esc(item.id)}', 1)">+</button>
             </div>
           </div>
-          <button type="button" style="background:transparent; border:none; color:var(--text-dark-muted); cursor:pointer;" onclick="updateBagQty('${item.id}', -${item.qty})" aria-label="Remove">✕</button>
+          <button type="button" style="background:transparent; border:none; color:var(--text-dark-muted); cursor:pointer;" onclick="updateBagQty('${esc(item.id)}', -${item.qty})" aria-label="Remove">✕</button>
         </div>
       `).join('');
 
       body.innerHTML = `
         <div>${itemsMarkup}</div>
-        <form class="field-grid" onsubmit="completeOrder(event)">
+        <form id="ozmoCheckoutForm" class="field-grid" onsubmit="completeOrder(event)">
+          <div id="checkoutErrorBox" class="order-alert" style="display:none;"></div>
           <div>
             <div class="checkout-group-title">${t('step1')}</div>
             <div class="field-grid">
@@ -2451,18 +2506,22 @@
                 <div class="field">
                   <label>${t('lblCity')}</label>
                   <select id="ordCity">
-                    <option value="القاهرة / Cairo">القاهرة • Cairo</option>
-                    <option value="الجيزة / Giza">الجيزة • Giza</option>
-                    <option value="الإسكندرية / Alexandria">الإسكندرية • Alexandria</option>
-                    <option value="البحيرة / Beheira">البحيرة • Beheira</option>
-                    <option value="الدقهلية / Dakahlia">الدقهلية • Dakahlia</option>
-                    <option value="محافظة أخرى / Other">محافظة أخرى • Other</option>
+                    <option value="القاهرة">القاهرة • Cairo</option>
+                    <option value="الجيزة">الجيزة • Giza</option>
+                    <option value="الإسكندرية">الإسكندرية • Alexandria</option>
+                    <option value="البحيرة">البحيرة • Beheira</option>
+                    <option value="الدقهلية">الدقهلية • Dakahlia</option>
+                    <option value="محافظة أخرى">محافظة أخرى • Other</option>
                   </select>
                 </div>
               </div>
               <div class="field">
                 <label>${t('lblAddress')}</label>
                 <input type="text" id="ordAddress" required placeholder="${t('phAddress')}" />
+              </div>
+              <div class="field">
+                <label>${t('lblNotes')}</label>
+                <input type="text" id="ordNotes" placeholder="${t('phNotes')}" />
               </div>
             </div>
           </div>
@@ -2472,11 +2531,11 @@
             <div class="pay-grid">
               <label class="pay-radio">
                 <input type="radio" name="pm" value="instapay" ${selectedPayment === 'instapay' ? 'checked' : ''} onchange="setPaymentMethod('instapay')" />
-                <div class="pay-box"><strong>${t('payInsta')}</strong><span>${transferSub}</span></div>
+                <div class="pay-box"><strong>${t('payInsta')}</strong><span>${esc(transferSub)}</span></div>
               </label>
               <label class="pay-radio">
                 <input type="radio" name="pm" value="wallet" ${selectedPayment === 'wallet' ? 'checked' : ''} onchange="setPaymentMethod('wallet')" />
-                <div class="pay-box"><strong>${t('payWallet')}</strong><span>${transferSub}</span></div>
+                <div class="pay-box"><strong>${t('payWallet')}</strong><span>${esc(transferSub)}</span></div>
               </label>
               <label class="pay-radio">
                 <input type="radio" name="pm" value="visa" ${selectedPayment === 'visa' ? 'checked' : ''} onchange="setPaymentMethod('visa')" />
@@ -2497,57 +2556,104 @@
             <div class="summary-line total"><span>${t('grandTotal')}</span><span>${formatPrice(grandTotal)}</span></div>
           </div>
 
-          <button type="submit" class="pill-btn-primary" style="inline-size:100%; padding-block:0.95rem;">${t('confirmOrder')}</button>
+          <button type="submit" id="confirmOrderBtn" class="pill-btn-primary" style="inline-size:100%; padding-block:0.95rem;">${t('confirmOrder')}</button>
         </form>
       `;
     }
 
+    function showCheckoutError(msg) {
+      const box = document.getElementById('checkoutErrorBox');
+      if (!box) return;
+      box.textContent = msg;
+      box.style.display = 'block';
+    }
+
     window.completeOrder = async function (e) {
       e.preventDefault();
+      if (!Array.isArray(bag) || bag.length === 0) return;
+
       const isAr = lang === 'ar';
       const name = document.getElementById('ordName').value.trim();
       const phone = document.getElementById('ordPhone').value.trim();
-      const city = document.getElementById('ordCity').value;
-      const address = document.getElementById('ordAddress').value.trim();
-
+      const governorate = document.getElementById('ordCity').value.trim();
+      const addressDetails = document.getElementById('ordAddress').value.trim();
+      const notes = (document.getElementById('ordNotes')?.value || '').trim();
       const refInput = document.getElementById('payRefInput');
+      const payRef = refInput ? refInput.value.trim() : '';
+
+      if (!name || !phone || !addressDetails) {
+        showCheckoutError(isAr ? 'يرجى استكمال الاسم ورقم الموبايل والعنوان بالتفصيل.' : 'Please fill in name, mobile number, and street address.');
+        return;
+      }
+
+      if ((selectedPayment === 'instapay' || selectedPayment === 'wallet') && !payRef) {
+        showCheckoutError(isAr ? 'يرجى إدخال عنوان IPA أو رقم التحويل/المحفظة.' : 'Please enter your sender IPA or wallet transfer reference.');
+        return;
+      }
+
+      const submitBtn = document.getElementById('confirmOrderBtn');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = t('submittingOrder');
+      }
+
       let payNote = '';
-      if (selectedPayment === 'instapay') payNote = `InstaPay -> ${CONFIG.transferNumber} (${refInput ? refInput.value.trim() : ''})`;
-      else if (selectedPayment === 'wallet') payNote = `Wallet -> ${CONFIG.transferNumber} (${refInput ? refInput.value.trim() : ''})`;
+      if (selectedPayment === 'instapay') payNote = `InstaPay -> ${CONFIG.transferNumber} (${payRef})`;
+      else if (selectedPayment === 'wallet') payNote = `Wallet -> ${CONFIG.transferNumber} (${payRef})`;
       else if (selectedPayment === 'visa') payNote = 'Card - payment link requested';
       else payNote = 'Cash on Delivery';
 
-      const orderId = 'OZMO-' + Date.now().toString(36).slice(-5).toUpperCase();
-      const subtotal = bag.reduce((s, i) => s + i.price * i.qty, 0);
-      const grandTotal = subtotal + CONFIG.shippingFee;
+      const combinedNotes = [notes, payRef ? `Ref: ${payRef}` : ''].filter(Boolean).join(' | ');
+      const fallbackSubtotal = bag.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
+      const fallbackShipping = Number(CONFIG.shippingFee || 0);
+      const fallbackTotal = fallbackSubtotal + fallbackShipping;
       const itemsSnapshot = [...bag];
-      const itemsText = itemsSnapshot.map((i) => `- ${i.title} (${i.ref}) x${i.qty} = ${i.price * i.qty} EGP`).join('\n');
 
-      await saveOrderToSupabase({
-        customer_name: `${name} (${orderId})`,
-        customer_phone: phone,
-        governorate: city,
-        city: address,
-        subtotal: subtotal,
-        shipping_fee: CONFIG.shippingFee,
-        total_amount: grandTotal,
-        payment_method: selectedPayment,
-        payment_status: 'pending',
-        shipping_status: 'pending'
-      }, itemsSnapshot);
+      const saved = await persistOrderToSupabase({
+        customerName: name,
+        customerPhone: phone,
+        governorate: governorate,
+        city: governorate,
+        addressDetails: addressDetails,
+        notes: combinedNotes,
+        paymentMethod: selectedPayment,
+        couponCode: null,
+        bagItems: itemsSnapshot,
+        fallbackSubtotal,
+        fallbackShipping,
+        fallbackTotal
+      });
+
+      if (!saved.ok) {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = t('confirmOrder');
+        }
+        showCheckoutError(
+          isAr
+            ? `تعذر تسجيل الطلب حاليًا: ${saved.error || 'حاول مرة أخرى'}`
+            : `Could not place order: ${saved.error || 'Please try again'}`
+        );
+        return;
+      }
+
+      const orderNumber = saved.orderNumber || ('OZMO-' + Date.now().toString(36).slice(-5).toUpperCase());
+      const finalTotal = Number(saved.totalAmount ?? fallbackTotal);
+      const itemsText = itemsSnapshot.map((i) => `- ${i.title} (${i.ref}) x${i.qty} = ${Number(i.price || 0) * Number(i.qty || 1)} EGP`).join('\n');
 
       const waReceipt = [
         `New Order — OZMO`,
-        `Order ID: #${orderId}`,
+        `Order ID: #${orderNumber}`,
         `Customer: ${name}`,
         `Phone: ${phone}`,
-        `Address: ${city} - ${address}`,
+        `Address: ${governorate} - ${addressDetails}`,
+        combinedNotes ? `Notes: ${combinedNotes}` : '',
         `Payment: ${payNote}`,
         `--- Watches ---`,
         itemsText,
-        `Shipping: ${CONFIG.shippingFee} EGP`,
-        `Total: ${grandTotal} EGP`
-      ].join('\n');
+        `Shipping: ${fallbackShipping} EGP`,
+        `Total: ${finalTotal} EGP`
+      ].filter(Boolean).join('\n');
 
       bag = [];
       updateBagBadge();
@@ -2557,14 +2663,14 @@
           <span style="display:inline-block; background:var(--rolex-green); color:#fff; font-size:0.75rem; font-weight:600; padding:0.25rem 0.75rem; border-radius:999px; inline-size:fit-content;">
             ${isAr ? 'تم تسجيل الطلب بنجاح' : 'Order Registered'}
           </span>
-          <h3 style="font-size:1.25rem;">#${orderId}</h3>
+          <h3 class="ltr" style="font-size:1.25rem;">#${esc(orderNumber)}</h3>
           <p style="font-size:0.86rem; color:var(--text-dark-muted);">
             ${isAr
-              ? `شكرًا لك يا <strong>${esc(name)}</strong>. تم تسجيل طلبك واضغط بالأسفل لإرسال الفاتورة وإيصال التحويل إلى واتساب الطلبات (${CONFIG.orderPhoneDisplay.replace(/\s+/g, '')}).`
-              : `Thank you, <strong>${esc(name)}</strong>. Your order is recorded; click below to send your invoice directly to our WhatsApp line (${CONFIG.orderPhoneDisplay.replace(/\s+/g, '')}).`}
+              ? `شكرًا لك يا <strong>${esc(name)}</strong>. تم تسجيل طلبك واضغط بالأسفل لإرسال الفاتورة وإيصال التحويل إلى واتساب الطلبات (<span class="ltr">${esc(CONFIG.orderPhoneDisplay.replace(/\s+/g, ''))}</span>).`
+              : `Thank you, <strong>${esc(name)}</strong>. Your order is recorded; click below to send your invoice directly to our WhatsApp line (<span class="ltr">${esc(CONFIG.orderPhoneDisplay.replace(/\s+/g, ''))}</span>).`}
           </p>
-          <a href="${buildWaLink(waReceipt)}" target="_blank" rel="noopener" class="pill-btn-primary" style="inline-size:100%;">
-            ${isAr ? `إرسال الفاتورة على واتساب (${CONFIG.orderPhoneDisplay.replace(/\s+/g, '')})` : `Send Invoice via WhatsApp (${CONFIG.orderPhoneDisplay.replace(/\s+/g, '')})`}
+          <a href="${buildWaLink(waReceipt)}" target="_blank" rel="noopener noreferrer" class="pill-btn-primary" style="inline-size:100%;">
+            ${isAr ? `إرسال الفاتورة على واتساب (${esc(CONFIG.orderPhoneDisplay.replace(/\s+/g, ''))})` : `Send Invoice via WhatsApp (${esc(CONFIG.orderPhoneDisplay.replace(/\s+/g, ''))})`}
           </a>
           <button type="button" class="copy-pill-dark" onclick="closeAllDrawers()" style="inline-size:100%; padding-block:0.75rem;">
             ${isAr ? 'العودة للمتجر' : 'Back to Boutique'}
@@ -2573,7 +2679,7 @@
       `;
     };
 
-    const esc = (v) => String(v).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
     function saveBag() {
       try { localStorage.setItem('ozmo_bag', JSON.stringify(bag.map((i) => ({ id: i.id, qty: i.qty })))); } catch (e) {}
