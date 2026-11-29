@@ -1407,6 +1407,54 @@
       ? window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey)
       : null;
 
+    function getSmartWatchSpecs(product) {
+      const title = String(product?.title || product?.name || '');
+      const desc = String(typeof product?.desc === 'object'
+        ? ((product.desc.ar || '') + ' ' + (product.desc.en || ''))
+        : (product?.desc || product?.description || ''));
+      const text = (title + ' ' + desc).toLowerCase();
+
+      let diameter = '40 mm';
+      const sizeMatch = title.match(/\b(28|31|34|36|37|40|41|42|43|44)\b/);
+      if (sizeMatch) {
+        diameter = sizeMatch[1] + ' mm';
+      } else if (/deepsea/i.test(text)) {
+        diameter = '44 mm';
+      } else if (/sea-dweller/i.test(text)) {
+        diameter = '43 mm';
+      } else if (/sky-dweller|yacht-master\s*ii/i.test(text)) {
+        diameter = '42 mm';
+      } else if (/datejust\s*41|submariner/i.test(text)) {
+        diameter = '41 mm';
+      } else if (/datejust\s*36|explorer\b(?!\s*ii)|day-date\s*36/i.test(text)) {
+        diameter = '36 mm';
+      }
+
+      let bezel = 'Fluted Bezel';
+      if (/yacht-master/i.test(text) || /ثنائي الاتجاه|bidirectional/i.test(text)) {
+        bezel = 'Bidirectional Cerachrom';
+      } else if (/deepsea|submariner|sea-dweller|gmt-master/i.test(text) || /سيراكروم|cerachrom/i.test(text)) {
+        bezel = 'Unidirectional Cerachrom';
+      } else if (/daytona/i.test(text)) {
+        bezel = 'Tachymeter Bezel';
+      } else if (/oyster perpetual|explorer|air-king|milgauss/i.test(text)) {
+        bezel = 'Smooth Domed Bezel';
+      }
+
+      let bracelet = 'Oyster / Jubilee';
+      if (/oysterflex|أويستر فليكس|مطاط|rubber/i.test(text) || (/yacht-master/i.test(text) && /42|ذهب|gold/i.test(text))) {
+        bracelet = 'Oysterflex';
+      } else if (/day-date/i.test(text) || /president/i.test(text)) {
+        bracelet = 'President';
+      } else if (/deepsea|submariner|sea-dweller|daytona|explorer|air-king/i.test(text)) {
+        bracelet = 'Oyster';
+      } else if (/datejust/i.test(text)) {
+        bracelet = 'Jubilee';
+      }
+
+      return { diameter, bezel, bracelet };
+    }
+
     const SPOTLIGHT_WATCH = {
       id: 'w-spotlight',
       cat: 'op',
@@ -1479,13 +1527,14 @@
       const stockNum = Number(row.stock ?? 10);
       const descText = row.description || 'إصدار مختار من مجموعة ساعات OZMO.';
       const cleanImg = String(row.image_url || '').trim() || 'm126000-0001.avif';
+      const titleText = row.name || 'Rolex Timepiece';
       return {
         id: 'db-' + row.id,
         dbId: row.id,
         cat: mapCategoryFromDb(row.category),
         featured: priceNum < 7000 ? 'under7' : 'new',
         ref: row.category ? String(row.category).toUpperCase().slice(0, 22) : 'OZMO EDITION',
-        title: row.name || 'Rolex Timepiece',
+        title: titleText,
         price: priceNum,
         stock: stockNum,
         image: cleanImg,
@@ -1493,7 +1542,7 @@
           ? { ar: 'نفدت الكمية', en: 'Sold Out' }
           : (stockNum <= 2 ? { ar: `آخر ${stockNum} قطع`, en: `Only ${stockNum} Left` } : { ar: 'متاح الآن', en: 'Available' }),
         desc: { ar: descText, en: descText },
-        specs: { diameter: '40 mm', bezel: 'Fluted Bezel', bracelet: 'Oyster / Jubilee' }
+        specs: getSmartWatchSpecs({ title: titleText, description: descText })
       };
     }
 
@@ -2146,6 +2195,7 @@
       const w = findWatchById(watchId);
       if (!w) return;
 
+      const smartSpecs = w.dbId ? getSmartWatchSpecs(w) : (w.specs || getSmartWatchSpecs(w));
       const isSoldOut = typeof w.stock === 'number' && w.stock <= 0;
       const waMsg = lang === 'ar'
         ? `مرحبًا OZMO، أرغب في صور حية لهذه الساعة:\n${w.title} (${w.ref}) - ${formatPrice(w.price)}`
@@ -2168,9 +2218,9 @@
             <p style="font-size:0.9rem; color:var(--text-light-muted); line-height:1.7; margin-block-end:1.25rem;">${w.desc[lang]}</p>
 
             <div class="spec-table">
-              <div class="spec-row"><span>${t('specDia')}</span><span class="ltr">${w.specs.diameter}</span></div>
-              <div class="spec-row"><span>${t('specBezel')}</span><span class="ltr">${w.specs.bezel}</span></div>
-              <div class="spec-row"><span>${t('specBracelet')}</span><span class="ltr">${w.specs.bracelet}</span></div>
+              <div class="spec-row"><span>${t('specDia')}</span><span class="ltr">${smartSpecs.diameter}</span></div>
+              <div class="spec-row"><span>${t('specBezel')}</span><span class="ltr">${smartSpecs.bezel}</span></div>
+              <div class="spec-row"><span>${t('specBracelet')}</span><span class="ltr">${smartSpecs.bracelet}</span></div>
               <div class="spec-row"><span>${t('specPrice')}</span><span style="color:var(--champagne-light); font-weight:700;">${formatPrice(w.price)}</span></div>
             </div>
           </div>
