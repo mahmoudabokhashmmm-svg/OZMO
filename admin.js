@@ -382,6 +382,49 @@
     }
   }
 
+  async function toggleOrderItemsRow(orderId, detailRowEl, btnEl) {
+    const isHidden = detailRowEl.classList.contains('hidden');
+    if (!isHidden) {
+      detailRowEl.classList.add('hidden');
+      btnEl.textContent = 'الأصناف';
+      return;
+    }
+
+    detailRowEl.classList.remove('hidden');
+    btnEl.textContent = 'إخفاء';
+    const box = detailRowEl.querySelector('.order-items-box');
+    box.innerHTML = '<span class="muted">جاري تحميل الأصناف...</span>';
+
+    const { data: items, error } = await db
+      .from('order_items')
+      .select('*')
+      .eq('order_id', orderId);
+
+    if (error) {
+      box.innerHTML = `<span class="muted">تعذر جلب الأصناف: ${escapeHtml(error.message)}</span>`;
+      return;
+    }
+
+    if (!items || items.length === 0) {
+      box.innerHTML = '<span class="muted">لا توجد أصناف مسجلة لهذا الطلب.</span>';
+      return;
+    }
+
+    const rowsHtml = items
+      .map(
+        (it) => `
+        <li>
+          <strong>${escapeHtml(it.product_name || 'ساعة')}</strong> —
+          الكمية: <strong>${Number(it.quantity || 1)}</strong> —
+          سعر الوحدة: ${Number(it.unit_price || 0).toLocaleString('en-US')} EGP —
+          الإجمالي: <strong>${Number(it.line_total || 0).toLocaleString('en-US')} EGP</strong>
+        </li>`
+      )
+      .join('');
+
+    box.innerHTML = `<ul style="margin:0;padding-right:18px;line-height:1.8;">${rowsHtml}</ul>`;
+  }
+
   async function loadOrdersAndCustomers() {
     const { data: orders } = await db.from('orders').select('*').order('id', { ascending: false });
     const list = orders || [];
@@ -396,23 +439,39 @@
         .map(
           (o) => `
           <tr>
-            <td>#${escapeHtml(o.id)}</td>
+            <td>${escapeHtml(o.order_number || o.id)}</td>
             <td>${escapeHtml(o.customer_name || '')}<div class="muted">${escapeHtml(o.customer_phone || '')}</div></td>
             <td>${escapeHtml(o.governorate || '')} - ${escapeHtml(o.city || '')}</td>
             <td>${Number(o.total_amount || 0).toLocaleString('en-US')} EGP</td>
             <td>${escapeHtml(o.payment_method || '')}</td>
             <td>${escapeHtml(o.shipping_status || 'pending')}</td>
             <td>
-              <select class="ship-select" data-order-id="${escapeHtml(o.id)}" style="padding:4px 6px;font-size:12px;">
-                <option value="pending" ${o.shipping_status === 'pending' ? 'selected' : ''}>pending</option>
-                <option value="shipped" ${o.shipping_status === 'shipped' ? 'selected' : ''}>shipped</option>
-                <option value="delivered" ${o.shipping_status === 'delivered' ? 'selected' : ''}>delivered</option>
-                <option value="cancelled" ${o.shipping_status === 'cancelled' ? 'selected' : ''}>cancelled</option>
-              </select>
+              <div class="row-actions">
+                <button type="button" class="small secondary toggle-items-btn" data-order-id="${escapeHtml(o.id)}">الأصناف</button>
+                <select class="ship-select" data-order-id="${escapeHtml(o.id)}" style="padding:4px 6px;font-size:12px;width:auto;">
+                  <option value="pending" ${o.shipping_status === 'pending' ? 'selected' : ''}>pending</option>
+                  <option value="shipped" ${o.shipping_status === 'shipped' ? 'selected' : ''}>shipped</option>
+                  <option value="delivered" ${o.shipping_status === 'delivered' ? 'selected' : ''}>delivered</option>
+                  <option value="cancelled" ${o.shipping_status === 'cancelled' ? 'selected' : ''}>cancelled</option>
+                </select>
+              </div>
+            </td>
+          </tr>
+          <tr class="order-detail-row hidden" data-detail-for="${escapeHtml(o.id)}">
+            <td colspan="7">
+              <div class="order-items-box"></div>
             </td>
           </tr>`
         )
         .join('');
+
+      ordersBody.querySelectorAll('.toggle-items-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const oid = btn.dataset.orderId;
+          const detailRow = ordersBody.querySelector(`.order-detail-row[data-detail-for="${CSS.escape(oid)}"]`);
+          if (detailRow) toggleOrderItemsRow(oid, detailRow, btn);
+        });
+      });
 
       ordersBody.querySelectorAll('.ship-select').forEach((sel) => {
         sel.addEventListener('change', async () => {
