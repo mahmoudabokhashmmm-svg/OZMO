@@ -27,11 +27,9 @@
     :root {
       --bg-obsidian: #060807;
       --bg-deep: #0b0f0d;
-      --bg-card: #0d120f;
       --bg-ivory: #f6f5f0;
       --bg-sand: #ece9e0;
       --rolex-green: #006039;
-      --rolex-green-glow: rgba(0, 96, 57, 0.34);
       --rolex-green-dark: #00472a;
       --champagne: #a37e2c;
       --champagne-light: #c9a75c;
@@ -39,8 +37,8 @@
       --text-light-muted: rgba(245, 244, 239, 0.72);
       --text-dark: #111613;
       --text-dark-muted: #5a635e;
-      --border-light: rgba(201, 167, 92, 0.16);
-      --border-light-strong: rgba(201, 167, 92, 0.42);
+      --border-light: rgba(245, 244, 239, 0.14);
+      --border-light-strong: rgba(245, 244, 239, 0.32);
       --border-dark: rgba(17, 22, 19, 0.12);
       --border-dark-strong: rgba(17, 22, 19, 0.25);
 
@@ -98,13 +96,13 @@
     }
 
     .announcement-bar {
-      background: linear-gradient(90deg, #040605 0%, #071911 50%, #040605 100%);
+      background-color: #030404;
       color: var(--text-light-muted);
       font-size: 0.74rem;
       letter-spacing: 0.04em;
       border-block-end: 1px solid var(--border-light);
       text-align: center;
-      padding-block: 0.58rem;
+      padding-block: 0.55rem;
       padding-inline: 1rem;
     }
 
@@ -117,9 +115,9 @@
       position: sticky;
       inset-block-start: 0;
       z-index: 90;
-      background-color: rgba(6, 8, 7, 0.9);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background-color: rgba(6, 8, 7, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-block-end: 1px solid var(--border-light);
       transition: background-color 0.3s ease;
     }
@@ -162,13 +160,13 @@
       block-size: 32px;
       border-radius: 999px;
       border: 1px solid var(--border-light-strong);
-      background: rgba(0, 96, 57, 0.12);
-      color: var(--champagne-light);
+      background: transparent;
+      color: var(--text-light);
       cursor: pointer;
       transition: all 0.25s ease;
     }
 
-    .lang-pill:hover { border-color: var(--champagne-light); background-color: var(--rolex-green); color: #ffffff; }
+    .lang-pill:hover { border-color: var(--champagne-light); color: var(--champagne-light); }
 
     .bag-count {
       position: absolute;
@@ -179,7 +177,6 @@
       padding-inline: 4px;
       border-radius: 999px;
       background-color: var(--rolex-green);
-      border: 1px solid var(--champagne-light);
       color: #ffffff;
       font-family: var(--font-sans);
       font-size: 0.65rem;
@@ -198,12 +195,7 @@
       gap: 0.24rem;
     }
 
-    .brand-emblem {
-      display: block;
-      inline-size: 76px;
-      block-size: 38px;
-      filter: drop-shadow(0 0 10px rgba(201, 167, 92, 0.25));
-    }
+    .brand-emblem { display: block; inline-size: 76px; block-size: 38px; }
 
     .brand-word {
       display: block;
@@ -216,7 +208,7 @@
       letter-spacing: 0.36em;
       padding-left: 0.36em;
       text-align: center;
-      color: var(--champagne-light);
+      color: #ffffff;
     }
 
     .search-bar-wrap {
@@ -248,8 +240,8 @@
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(0, 0, 0, 0.76);
-      backdrop-filter: blur(5px);
+      background-color: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
       display: none;
       z-index: 200;
     }
@@ -262,16 +254,15 @@
       inset-inline-start: 0;
       inline-size: min(100vw, 440px);
       max-inline-size: 100vw;
-      background-color: var(--bg-deep);
-      color: var(--text-light);
-      border-inline-end: 1px solid var(--border-light-strong);
+      background-color: var(--bg-ivory);
+      color: var(--text-dark);
       z-index: 210;
       display: flex;
       flex-direction: column;
       visibility: hidden;
       pointer-events: none;
       transition: transform 0.35s var(--ease), visibility 0.35s ease;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
     html[dir="rtl"] .nav-drawer { transform: translateX(100%); }
@@ -288,7 +279,7 @@
       justify-content: space-between;
       block-size: 70px;
       padding-inline: 1.5rem;
-      border-block-end: 1px solid var(--border-light);
+      border-block-end: 1px solid var(--border-dark);
     }
 
     .nav-drawer-brand {
@@ -298,7 +289,7 @@
       font-weight: 700;
       letter-spacing: 0.34em;
       padding-left: 0.34em;
-      color: var(--champagne-light);
+      color: var(--text-dark);
     }
 
     .nav-drawer-close {
@@ -308,9 +299,8 @@
       align-items: center;
       justify-content: center;
       background: transparent;
-      border: 1px solid var(--border-light);
-      border-radius: 999px;
-      color: var(--text-light);
+      border: none;
+      color: var(--text-dark);
       cursor: pointer;
     }
 
@@ -331,7 +321,7 @@
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--champagne-light);
+      color: var(--text-dark);
       margin-block-end: 1.1rem;
     }
 
@@ -345,7 +335,7 @@
       text-align: start;
       font-size: 0.9rem;
       font-weight: 400;
-      color: var(--text-light-muted);
+      color: var(--text-dark-muted);
       cursor: pointer;
       transition: color 0.2s ease, transform 0.2s ease;
       display: inline-flex;
@@ -354,20 +344,20 @@
     }
 
     .mega-list button:hover,
-    .mega-list a:hover { color: var(--champagne-light); }
+    .mega-list a:hover { color: var(--rolex-green); }
 
     .tag-new {
       font-family: var(--font-sans);
       font-size: 0.62rem;
       font-weight: 700;
       letter-spacing: 0.08em;
-      color: #6ee7b7;
+      color: var(--rolex-green);
       text-transform: uppercase;
     }
 
     .drawer-utility-grid {
       padding-block-start: 1.5rem;
-      border-block-start: 1px solid var(--border-light);
+      border-block-start: 1px solid var(--border-dark);
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1.1rem 1.5rem;
@@ -381,23 +371,23 @@
       text-align: start;
       font-size: 0.88rem;
       font-weight: 500;
-      color: var(--text-light);
+      color: var(--text-dark);
       cursor: pointer;
       transition: color 0.2s ease;
     }
 
     .drawer-utility-grid a:hover,
-    .drawer-utility-grid button:hover { color: var(--champagne-light); }
+    .drawer-utility-grid button:hover { color: var(--rolex-green); }
 
     .nav-drawer-footer {
       padding: 1rem 1.5rem;
-      border-block-start: 1px solid var(--border-light);
-      background-color: #060807;
+      border-block-start: 1px solid var(--border-dark);
+      background-color: var(--bg-sand);
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-size: 0.84rem;
-      color: var(--text-light-muted);
+      color: var(--text-dark);
     }
 
     .drawer-lang-switch {
@@ -405,56 +395,39 @@
       align-items: center;
       gap: 0.45rem;
       background: transparent;
-      border: 1px solid var(--border-light-strong);
+      border: 1px solid var(--border-dark-strong);
       padding: 0.35rem 0.8rem;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      color: var(--champagne-light);
+      color: var(--text-dark);
     }
 
     .hero-rolex {
       position: relative;
       min-block-size: clamp(600px, 86vh, 860px);
-      background-color: #060807;
+      background-color: #04131a;
       background-image:
-        radial-gradient(ellipse 68% 55% at 50% 42%, var(--rolex-green-glow) 0%, rgba(0, 96, 57, 0.1) 45%, rgba(6, 8, 7, 0.85) 100%),
-        linear-gradient(180deg, rgba(6, 8, 7, 0.42) 0%, rgba(6, 8, 7, 0.22) 45%, rgba(6, 8, 7, 0.96) 100%),
+        linear-gradient(180deg, rgba(4, 15, 20, 0.35) 0%, rgba(4, 15, 20, 0.15) 45%, rgba(6, 8, 7, 0.94) 100%),
         url('m136660-0005_1170x2532.jpg');
-      background-size: cover, cover, cover;
-      background-position: center, center, center 22%;
+      background-size: cover;
+      background-position: center 22%;
       background-repeat: no-repeat;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       padding-block: clamp(3rem, 6vw, 5rem);
-      border-block-end: 1px solid var(--border-light-strong);
+      border-block-end: 1px solid var(--border-light);
     }
 
     .hero-rolex-content {
-      max-inline-size: 700px;
+      max-inline-size: 680px;
       margin-inline: auto;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-    }
-
-    .hero-kicker-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.35rem 0.95rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-light-strong);
-      background: rgba(6, 8, 7, 0.72);
-      color: var(--champagne-light);
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-block-end: 1rem;
     }
 
     .hero-headline {
@@ -463,7 +436,6 @@
       line-height: 1.12;
       letter-spacing: -0.02em;
       color: #ffffff;
-      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.65);
       margin-block-end: 1rem;
     }
 
@@ -476,8 +448,8 @@
     .hero-sub {
       font-size: clamp(0.98rem, 1.2vw, 1.1rem);
       font-weight: 300;
-      color: rgba(245, 244, 239, 0.88);
-      max-inline-size: 54ch;
+      color: rgba(245, 244, 239, 0.86);
+      max-inline-size: 52ch;
       margin-block-end: 2rem;
     }
 
@@ -491,20 +463,16 @@
       padding-block: 0.85rem;
       padding-inline: 2rem;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--rolex-green) 0%, var(--rolex-green-dark) 100%);
-      border: 1px solid rgba(201, 167, 92, 0.45);
+      background-color: var(--rolex-green);
+      border: 1px solid var(--rolex-green);
       color: #ffffff;
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 96, 57, 0.35);
-      transition: background-color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+      transition: background-color 0.25s ease, transform 0.25s ease;
     }
 
-    .pill-btn-primary:hover:not(:disabled) {
-      border-color: var(--champagne-light);
-      transform: translateY(-1px);
-    }
+    .pill-btn-primary:hover:not(:disabled) { background-color: var(--rolex-green-dark); transform: translateY(-1px); }
     .pill-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .pill-btn-glass {
@@ -515,27 +483,23 @@
       padding-block: 0.85rem;
       padding-inline: 1.85rem;
       border-radius: 999px;
-      background-color: rgba(6, 8, 7, 0.6);
+      background-color: rgba(6, 8, 7, 0.45);
       backdrop-filter: blur(10px);
-      border: 1px solid var(--border-light-strong);
-      color: var(--champagne-light);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      color: #ffffff;
       font-size: 0.88rem;
       font-weight: 500;
       cursor: pointer;
-      transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
     }
 
-    .pill-btn-glass:hover {
-      border-color: var(--champagne-light);
-      background-color: rgba(201, 167, 92, 0.14);
-      color: #ffffff;
-    }
+    .pill-btn-glass:hover { border-color: #ffffff; background-color: rgba(255, 255, 255, 0.12); }
 
     .editorial-band {
-      background: radial-gradient(circle at 80% 35%, rgba(0, 96, 57, 0.22) 0%, var(--bg-deep) 62%);
-      color: var(--text-light);
+      background-color: var(--bg-ivory);
+      color: var(--text-dark);
       padding-block: clamp(4rem, 7vw, 6rem);
-      border-block-end: 1px solid var(--border-light);
+      border-block-end: 1px solid var(--border-dark);
     }
 
     .editorial-split {
@@ -551,7 +515,7 @@
       font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--champagne-light);
+      color: var(--rolex-green);
       margin-block-end: 0.75rem;
     }
 
@@ -559,7 +523,7 @@
       font-size: clamp(1.9rem, 3.4vw, 2.8rem);
       font-weight: 700;
       line-height: 1.18;
-      color: #ffffff;
+      color: var(--text-dark);
       margin-block-end: 1.1rem;
     }
 
@@ -567,15 +531,13 @@
 
     .editorial-text {
       font-size: 0.98rem;
-      color: var(--text-light-muted);
+      color: var(--text-dark-muted);
       line-height: 1.8;
       margin-block-end: 1.75rem;
     }
 
     .editorial-visual {
-      background-color: #040705;
-      border: 1px solid var(--border-light-strong);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 42px rgba(0, 96, 57, 0.24);
+      background-color: #0b1926;
       aspect-ratio: 3 / 4;
       max-block-size: 560px;
       inline-size: 100%;
@@ -595,7 +557,7 @@
     }
 
     .catalogue-section {
-      background: radial-gradient(ellipse 75% 40% at 50% 0%, rgba(0, 96, 57, 0.16) 0%, var(--bg-obsidian) 70%);
+      background-color: var(--bg-obsidian);
       padding-block: clamp(4.5rem, 8vw, 7rem);
       border-block-end: 1px solid var(--border-light);
     }
@@ -624,8 +586,8 @@
       padding-block: 0.55rem;
       padding-inline: 1.15rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border-light);
+      background: transparent;
+      border: 1px solid var(--border-light-strong);
       color: var(--text-light-muted);
       font-size: 0.82rem;
       font-weight: 500;
@@ -633,12 +595,8 @@
       transition: all 0.25s ease;
     }
 
-    .f-pill:hover { border-color: var(--champagne-light); color: var(--champagne-light); }
-    .f-pill.active {
-      background: linear-gradient(135deg, var(--rolex-green) 0%, var(--rolex-green-dark) 100%);
-      border-color: var(--champagne-light);
-      color: #ffffff;
-    }
+    .f-pill:hover { border-color: #ffffff; color: #ffffff; }
+    .f-pill.active { background-color: var(--rolex-green); border-color: var(--rolex-green); color: #ffffff; }
 
     .watches-gallery {
       display: grid;
@@ -649,29 +607,23 @@
     .watch-piece {
       display: flex;
       flex-direction: column;
-      background: linear-gradient(180deg, rgba(13, 18, 15, 0.9) 0%, rgba(6, 8, 7, 0.96) 100%);
-      border: 1px solid var(--border-light);
-      padding: 1rem;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s var(--ease);
+      border-block-end: 1px solid var(--border-light);
+      padding-block-end: 1.5rem;
+      transition: border-color 0.3s ease;
     }
 
-    .watch-piece:hover {
-      border-color: var(--champagne-light);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55), 0 0 24px rgba(0, 96, 57, 0.2);
-      transform: translateY(-2px);
-    }
+    .watch-piece:hover { border-color: var(--champagne-light); }
 
     .piece-stage {
       position: relative;
-      background: radial-gradient(circle at 50% 50%, rgba(0, 96, 57, 0.2) 0%, #000000 72%);
-      border: 1px solid rgba(201, 167, 92, 0.12);
+      background-color: #000000;
       aspect-ratio: 4 / 4.5;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       cursor: pointer;
-      margin-block-end: 1.15rem;
+      margin-block-end: 1.25rem;
     }
 
     .piece-stage img {
@@ -686,14 +638,14 @@
 
     .piece-tag {
       position: absolute;
-      inset-block-start: 0.85rem;
-      inset-inline-start: 0.85rem;
+      inset-block-start: 0.9rem;
+      inset-inline-start: 0.9rem;
       font-size: 0.7rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       color: var(--champagne-light);
-      background-color: rgba(6, 8, 7, 0.84);
-      border: 1px solid var(--border-light-strong);
+      background-color: rgba(6, 8, 7, 0.78);
+      border: 1px solid var(--border-light);
       padding: 0.25rem 0.65rem;
       border-radius: 999px;
     }
@@ -704,7 +656,7 @@
       background-color: rgba(60, 12, 12, 0.88);
     }
 
-    .piece-meta { display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
+    .piece-meta { display: flex; flex-direction: column; gap: 0.35rem; }
 
     .piece-ref {
       font-family: var(--font-sans);
@@ -739,14 +691,13 @@
     .piece-bottom {
       margin-block-start: auto;
       padding-block-start: 0.85rem;
-      border-block-start: 1px solid rgba(201, 167, 92, 0.1);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
     }
 
-    .piece-price { font-size: 1.08rem; font-weight: 700; color: var(--champagne-light); }
+    .piece-price { font-size: 1.08rem; font-weight: 700; color: #ffffff; }
     .piece-btns { display: inline-flex; align-items: center; gap: 0.5rem; }
 
     .btn-add-pill {
@@ -754,15 +705,15 @@
       padding-inline: 1.1rem;
       border-radius: 999px;
       background-color: var(--rolex-green);
-      border: 1px solid rgba(201, 167, 92, 0.35);
+      border: 1px solid var(--rolex-green);
       color: #ffffff;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+      transition: background-color 0.2s ease;
     }
 
-    .btn-add-pill:hover { background-color: var(--rolex-green-dark); border-color: var(--champagne-light); }
+    .btn-add-pill:hover { background-color: var(--rolex-green-dark); }
     .btn-add-pill:disabled {
       background-color: #272d2a;
       border-color: #37403c;
@@ -786,10 +737,10 @@
     .btn-wa-pill:hover { border-color: var(--champagne-light); color: var(--champagne-light); }
 
     .concierge-section {
-      background: radial-gradient(circle at 20% 50%, rgba(0, 96, 57, 0.18) 0%, var(--bg-deep) 65%);
-      color: var(--text-light);
+      background-color: var(--bg-ivory);
+      color: var(--text-dark);
       padding-block: clamp(4rem, 7vw, 6rem);
-      border-block-end: 1px solid var(--border-light);
+      border-block-end: 1px solid var(--border-dark);
     }
 
     .concierge-grid {
@@ -799,7 +750,7 @@
       align-items: center;
     }
 
-    .number-list { display: flex; flex-direction: column; border-block-start: 1px solid var(--border-light); }
+    .number-list { display: flex; flex-direction: column; border-block-start: 1px solid var(--border-dark); }
 
     .number-row {
       display: flex;
@@ -807,15 +758,15 @@
       justify-content: space-between;
       gap: 1rem;
       padding-block: 1.35rem;
-      border-block-end: 1px solid var(--border-light);
+      border-block-end: 1px solid var(--border-dark);
     }
 
-    .number-info span { display: block; font-size: 0.82rem; color: var(--text-light-muted); margin-block-end: 0.2rem; }
+    .number-info span { display: block; font-size: 0.82rem; color: var(--text-dark-muted); margin-block-end: 0.2rem; }
     .number-info strong {
       font-family: var(--font-sans);
       font-size: 1.25rem;
       font-weight: 700;
-      color: var(--champagne-light);
+      color: var(--rolex-green);
       direction: ltr;
       display: inline-block;
     }
@@ -824,19 +775,19 @@
       padding-block: 0.5rem;
       padding-inline: 1.15rem;
       border-radius: 999px;
-      background-color: transparent;
-      color: var(--champagne-light);
-      border: 1px solid var(--border-light-strong);
+      background-color: var(--text-dark);
+      color: #ffffff;
+      border: none;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      transition: background-color 0.2s ease;
     }
 
-    .copy-pill-dark:hover { background-color: var(--rolex-green); border-color: var(--champagne-light); color: #ffffff; }
+    .copy-pill-dark:hover { background-color: var(--rolex-green); }
 
     .faq-section {
-      background-color: var(--bg-obsidian);
+      background-color: var(--bg-deep);
       color: var(--text-light);
       padding-block: clamp(4rem, 7vw, 6rem);
       border-block-end: 1px solid var(--border-light);
@@ -850,7 +801,7 @@
     }
 
     .trust-card {
-      background: linear-gradient(180deg, rgba(0, 96, 57, 0.11) 0%, rgba(255, 255, 255, 0.02) 100%);
+      background-color: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border-light);
       padding: 1.4rem;
       display: flex;
@@ -908,7 +859,7 @@
       position: fixed;
       inset: 0;
       z-index: 220;
-      background-color: rgba(0, 0, 0, 0.84);
+      background-color: rgba(0, 0, 0, 0.82);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -921,7 +872,6 @@
     .spec-modal {
       background-color: #0b0e0d;
       border: 1px solid var(--border-light-strong);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 36px rgba(0, 96, 57, 0.22);
       inline-size: min(100%, 880px);
       max-block-size: 90vh;
       overflow-y: auto;
@@ -931,10 +881,9 @@
     }
 
     .exchange-modal {
-      background-color: var(--bg-deep);
-      color: var(--text-light);
-      border: 1px solid var(--border-light-strong);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75), 0 0 32px rgba(0, 96, 57, 0.2);
+      background-color: var(--bg-ivory);
+      color: var(--text-dark);
+      border: 1px solid var(--border-dark-strong);
       inline-size: min(100%, 540px);
       max-block-size: 92vh;
       overflow-y: auto;
@@ -969,9 +918,9 @@
       inline-size: 36px;
       block-size: 36px;
       border-radius: 999px;
-      background-color: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-light-strong);
-      color: var(--text-light);
+      background-color: transparent;
+      border: 1px solid var(--border-dark-strong);
+      color: var(--text-dark);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -979,10 +928,10 @@
     }
 
     .policy-rule-card {
-      background-color: rgba(0, 96, 57, 0.12);
-      border-inline-start: 3px solid var(--champagne-light);
-      border-block: 1px solid var(--border-light);
-      border-inline-end: 1px solid var(--border-light);
+      background-color: #ffffff;
+      border-inline-start: 3px solid var(--rolex-green);
+      border-block: 1px solid var(--border-dark);
+      border-inline-end: 1px solid var(--border-dark);
       padding: 1rem 1.1rem;
       display: flex;
       flex-direction: column;
@@ -995,25 +944,25 @@
       gap: 0.6rem;
       font-size: 0.88rem;
       line-height: 1.6;
-      color: var(--text-light);
+      color: var(--text-dark);
     }
 
-    .policy-rule-item svg { flex-shrink: 0; margin-block-start: 0.2rem; color: var(--champagne-light); }
+    .policy-rule-item svg { flex-shrink: 0; margin-block-start: 0.2rem; color: var(--rolex-green); }
 
     .policy-duration-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background-color: rgba(201, 167, 92, 0.12);
-      border: 1px solid var(--border-light-strong);
-      color: var(--champagne-light);
+      background-color: rgba(0, 96, 57, 0.08);
+      border: 1px solid rgba(0, 96, 57, 0.25);
+      color: var(--rolex-green);
       font-size: 0.83rem;
       font-weight: 700;
       padding: 0.55rem 0.85rem;
     }
 
     .spec-media {
-      background: radial-gradient(circle at 50% 50%, rgba(0, 96, 57, 0.24) 0%, #000000 75%);
+      background-color: #000000;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1050,9 +999,8 @@
       inset-inline-end: 0;
       inline-size: min(100vw, 480px);
       max-inline-size: 100vw;
-      background-color: var(--bg-deep);
-      color: var(--text-light);
-      border-inline-start: 1px solid var(--border-light-strong);
+      background-color: var(--bg-ivory);
+      color: var(--text-dark);
       z-index: 215;
       display: flex;
       flex-direction: column;
@@ -1060,7 +1008,7 @@
       pointer-events: none;
       transform: translateX(100%);
       transition: transform 0.35s var(--ease), visibility 0.35s ease;
-      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.65);
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
     }
 
     html[dir="ltr"] .bag-drawer { transform: translateX(100%); }
@@ -1073,8 +1021,7 @@
 
     .bag-head {
       padding: 1.25rem 1.5rem;
-      background: linear-gradient(90deg, #060807 0%, #0a1f16 100%);
-      border-block-end: 1px solid var(--border-light);
+      background-color: var(--bg-obsidian);
       color: #ffffff;
       display: flex;
       align-items: center;
@@ -1097,52 +1044,45 @@
       gap: 0.9rem;
       align-items: center;
       padding-block-end: 1rem;
-      border-block-end: 1px solid var(--border-light);
+      border-block-end: 1px solid var(--border-dark);
     }
 
-    .bag-item img { inline-size: 72px; block-size: 72px; object-fit: contain; background-color: #000000; border: 1px solid var(--border-light); }
+    .bag-item img { inline-size: 72px; block-size: 72px; object-fit: contain; background-color: #000000; }
 
     .qty-box {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
       margin-block-start: 0.4rem;
-      border: 1px solid var(--border-light-strong);
+      border: 1px solid var(--border-dark-strong);
       border-radius: 999px;
       padding-inline: 0.35rem;
     }
 
-    .qty-box button { inline-size: 24px; block-size: 24px; background: transparent; border: none; color: var(--champagne-light); cursor: pointer; font-weight: 700; }
+    .qty-box button { inline-size: 24px; block-size: 24px; background: transparent; border: none; cursor: pointer; font-weight: 700; }
 
     .checkout-group-title {
       font-size: 0.9rem;
       font-weight: 700;
-      color: var(--champagne-light);
+      color: var(--text-dark);
       padding-block-end: 0.45rem;
-      border-block-end: 1px solid var(--border-light);
+      border-block-end: 1px solid var(--border-dark);
       margin-block-end: 0.85rem;
     }
 
     .field-grid { display: grid; gap: 0.85rem; }
     .field-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
     .field { display: flex; flex-direction: column; gap: 0.3rem; }
-    .field label { font-size: 0.78rem; font-weight: 600; color: var(--text-light-muted); }
+    .field label { font-size: 0.78rem; font-weight: 600; color: var(--text-dark-muted); }
 
     .field input,
     .field select,
     .field textarea {
-      background-color: #060807;
-      border: 1px solid var(--border-light);
+      background-color: #ffffff;
+      border: 1px solid var(--border-dark-strong);
       padding: 0.65rem 0.8rem;
       font-size: 0.88rem;
-      color: #ffffff;
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      border-color: var(--champagne-light);
-      outline: none;
+      color: var(--text-dark);
     }
 
     .field textarea { resize: vertical; min-block-size: 92px; line-height: 1.6; }
@@ -1152,7 +1092,7 @@
       align-items: flex-start;
       gap: 0.55rem;
       font-size: 0.82rem;
-      color: var(--text-light-muted);
+      color: var(--text-dark);
       cursor: pointer;
     }
 
@@ -1170,8 +1110,8 @@
 
     .pay-box {
       padding: 0.75rem;
-      background-color: #060807;
-      border: 1px solid var(--border-light);
+      background-color: #ffffff;
+      border: 1px solid var(--border-dark-strong);
       display: flex;
       flex-direction: column;
       gap: 0.2rem;
@@ -1179,58 +1119,57 @@
     }
 
     .pay-radio input:checked + .pay-box {
-      border-color: var(--champagne-light);
-      background-color: rgba(0, 96, 57, 0.22);
-      box-shadow: inset 0 0 0 1px var(--champagne-light);
+      border-color: var(--rolex-green);
+      background-color: rgba(0, 96, 57, 0.06);
+      box-shadow: inset 0 0 0 1px var(--rolex-green);
     }
 
-    .pay-box strong { font-size: 0.84rem; color: #ffffff; }
-    .pay-box span { font-size: 0.72rem; color: var(--text-light-muted); }
+    .pay-box strong { font-size: 0.84rem; color: var(--text-dark); }
+    .pay-box span { font-size: 0.72rem; color: var(--text-dark-muted); }
 
     .transfer-notice {
-      background-color: rgba(0, 96, 57, 0.12);
-      border: 1px solid var(--border-light);
+      background-color: var(--bg-sand);
+      border: 1px solid var(--border-dark-strong);
       padding: 0.95rem;
       display: grid;
       gap: 0.7rem;
       font-size: 0.83rem;
-      color: var(--text-light);
     }
 
     .copy-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background-color: #060807;
+      background-color: #ffffff;
       padding: 0.5rem 0.75rem;
-      border: 1px solid var(--border-light-strong);
+      border: 1px solid var(--border-dark);
     }
 
     .summary-box {
-      background-color: #060807;
-      border: 1px solid var(--border-light);
+      background-color: #ffffff;
+      border: 1px solid var(--border-dark);
       padding: 0.95rem;
       display: grid;
       gap: 0.45rem;
       font-size: 0.88rem;
     }
 
-    .summary-line { display: flex; justify-content: space-between; color: var(--text-light-muted); }
+    .summary-line { display: flex; justify-content: space-between; color: var(--text-dark-muted); }
     .summary-line.total {
       padding-block-start: 0.5rem;
-      border-block-start: 1px solid var(--border-light);
+      border-block-start: 1px solid var(--border-dark);
       font-size: 1.05rem;
       font-weight: 700;
-      color: var(--champagne-light);
+      color: var(--rolex-green);
     }
 
     .order-alert {
       padding: 0.75rem 0.85rem;
       font-size: 0.82rem;
       border-radius: 6px;
-      background-color: rgba(153, 27, 27, 0.22);
-      color: #fca5a5;
-      border: 1px solid rgba(248, 113, 113, 0.4);
+      background-color: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
     }
 
     .site-footer {
@@ -1361,7 +1300,6 @@
     <section class="hero-rolex">
       <div class="container">
         <div class="hero-rolex-content">
-          <span class="hero-kicker-badge" id="heroBadge">OZMO • ROLEX ATELIER</span>
           <h1 class="hero-headline" id="heroHeadline"></h1>
           <p class="hero-sub" id="heroSub"></p>
           <div class="hero-pills">
@@ -1439,7 +1377,7 @@
 
   <footer class="site-footer">
     <div class="container footer-row">
-      <div><strong class="ltr" style="color:var(--champagne-light); letter-spacing:0.25em;">OZMO</strong> — <span id="footerTag"></span></div>
+      <div><strong class="ltr" style="color:#ffffff; letter-spacing:0.25em;">OZMO</strong> — <span id="footerTag"></span></div>
       <div>© 2026 OZMO</div>
     </div>
   </footer>
@@ -1472,15 +1410,7 @@
       orderPhoneDisplay: '0100 582 3798',
       orderWaNumber: '201005823798',
       transferNumber: '01010143989',
-      instapayHandle: '',
-      paymentNotes: '',
-      shippingFee: 150,
-      paymentFlags: {
-        cod: true,
-        instapay: true,
-        wallet: true,
-        visa: true
-      }
+      shippingFee: 150
     };
 
     const ozmoDb = (window.supabase && typeof window.supabase.createClient === 'function')
@@ -1626,18 +1556,6 @@
       };
     }
 
-    function ensureSelectedPaymentAllowed() {
-      const enabledList = ['instapay', 'wallet', 'visa', 'cod'].filter((m) => CONFIG.paymentFlags[m] !== false);
-      if (!enabledList.length) {
-        CONFIG.paymentFlags.cod = true;
-        selectedPayment = 'cod';
-        return;
-      }
-      if (!enabledList.includes(selectedPayment)) {
-        selectedPayment = enabledList[0];
-      }
-    }
-
     async function syncSettingsFromSupabase() {
       if (!ozmoDb) return;
       try {
@@ -1655,26 +1573,12 @@
             if (waDigits) CONFIG.orderWaNumber = waDigits;
             CONFIG.orderPhoneDisplay = formatDisplayPhone(waRaw);
           }
-          const trRaw = data.wallet_number || data.transfer_number;
-          if (trRaw) {
-            CONFIG.transferNumber = String(trRaw).replace(/\s+/g, '');
-          }
-          if (typeof data.instapay_handle === 'string') {
-            CONFIG.instapayHandle = data.instapay_handle.trim();
-          }
-          if (typeof data.payment_notes === 'string') {
-            CONFIG.paymentNotes = data.payment_notes.trim();
+          if (data.transfer_number) {
+            CONFIG.transferNumber = String(data.transfer_number).replace(/\s+/g, '');
           }
           if (data.shipping_fee !== null && data.shipping_fee !== undefined && !Number.isNaN(Number(data.shipping_fee))) {
             CONFIG.shippingFee = Number(data.shipping_fee);
           }
-          CONFIG.paymentFlags = {
-            cod: data.cod_enabled !== false,
-            instapay: data.instapay_enabled !== false,
-            wallet: data.wallet_enabled !== false,
-            visa: data.visa_enabled !== false
-          };
-          ensureSelectedPaymentAllowed();
           applyTranslations();
         }
       } catch (err) {
@@ -1707,23 +1611,7 @@
       }
     }
 
-    async function uploadProofIfSelected(orderNumber) {
-      const fileInput = document.getElementById('payProofFile');
-      const file = fileInput && fileInput.files && fileInput.files[0];
-      if (!file || !ozmoDb) return null;
-
-      try {
-        const safeName = `${orderNumber}_${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-        const { error } = await ozmoDb.storage.from('payment-proofs').upload(safeName, file, { upsert: false });
-        if (error) return null;
-        const { data: pubData } = ozmoDb.storage.from('payment-proofs').getPublicUrl(safeName);
-        return pubData?.publicUrl || null;
-      } catch (_) {
-        return null;
-      }
-    }
-
-    async function persistOrderToSupabase({ customerName, customerPhone, governorate, city, addressDetails, notes, paymentMethod, paymentReference, couponCode, bagItems, fallbackSubtotal, fallbackShipping, fallbackTotal }) {
+    async function persistOrderToSupabase({ customerName, customerPhone, governorate, city, addressDetails, notes, paymentMethod, couponCode, bagItems, fallbackSubtotal, fallbackShipping, fallbackTotal }) {
       if (!ozmoDb) return { ok: false, error: 'Database client unavailable' };
 
       const dbItems = bagItems
@@ -1745,22 +1633,10 @@
 
         if (!error) {
           const row = Array.isArray(data) ? data[0] : data;
-          const resolvedOrderId = row?.order_id;
-          const resolvedOrderNumber = row?.order_number || null;
-          const proofUrl = resolvedOrderNumber ? await uploadProofIfSelected(resolvedOrderNumber) : null;
-
-          if (resolvedOrderId && (paymentReference || proofUrl)) {
-            await ozmoDb.from('orders').update({
-              payment_reference: paymentReference || null,
-              payment_proof_url: proofUrl
-            }).eq('id', resolvedOrderId);
-          }
-
           await syncProductsFromSupabase();
           return {
             ok: true,
-            orderNumber: resolvedOrderNumber,
-            paymentStatus: row?.payment_status || ((paymentMethod === 'instapay' || paymentMethod === 'wallet') ? 'awaiting_verification' : 'pending'),
+            orderNumber: row?.order_number || null,
             totalAmount: row?.total_amount ?? fallbackTotal
           };
         }
@@ -1768,9 +1644,6 @@
       }
 
       const fallbackOrderNumber = 'OZMO-' + Date.now().toString(36).slice(-5).toUpperCase();
-      const proofUrl = await uploadProofIfSelected(fallbackOrderNumber);
-      const initialPayStatus = (paymentMethod === 'instapay' || paymentMethod === 'wallet') ? 'awaiting_verification' : 'pending';
-
       const { error: insErr } = await ozmoDb.from('orders').insert([{
         order_number: fallbackOrderNumber,
         customer_name: customerName,
@@ -1780,9 +1653,7 @@
         address_details: addressDetails,
         notes: notes,
         payment_method: paymentMethod,
-        payment_status: initialPayStatus,
-        payment_reference: paymentReference || null,
-        payment_proof_url: proofUrl,
+        payment_status: paymentMethod === 'instapay' || paymentMethod === 'wallet' ? 'awaiting_verification' : 'pending',
         shipping_status: 'pending',
         subtotal_amount: fallbackSubtotal,
         shipping_amount: fallbackShipping,
@@ -1793,7 +1664,7 @@
       if (insErr) {
         return { ok: false, error: insErr.message || 'Order insert failed' };
       }
-      return { ok: true, orderNumber: fallbackOrderNumber, paymentStatus: initialPayStatus, totalAmount: fallbackTotal };
+      return { ok: true, orderNumber: fallbackOrderNumber, totalAmount: fallbackTotal };
     }
 
     const I18N = {
@@ -1819,7 +1690,6 @@
         utilExchange: 'الاستبدال',
         utilFaq: 'الضمان والأسئلة الشائعة',
         regionText: 'مصر • جنيه مصري',
-        heroBadge: 'OZMO • ROLEX ATELIER',
         heroHeadline: 'فخامة تُقاس بالتفاصيل.',
         heroSub: 'مجموعة مختارة من ساعات Rolex بتقفيل استثنائي وأسعار من 6,200 إلى 8,000 ج.م. اطلب مباشرة أو استلم صور القطعة الحية على واتساب.',
         heroExplore: 'اكتشف المجموعة',
@@ -1861,7 +1731,7 @@
         payInsta: 'إنستا باي',
         payWallet: 'محفظة إلكترونية',
         payVisa: 'فيزا / ماستركارد',
-        payVisaSub: 'تحقق عبر بوابة دفع معتمدة',
+        payVisaSub: 'رابط دفع آمن على واتساب',
         payCod: 'عند الاستلام',
         payCodSub: 'معاينة قبل الدفع',
         subtotal: 'المجموع الفرعي',
@@ -1908,7 +1778,6 @@
         utilExchange: 'Exchange',
         utilFaq: 'Guarantee & FAQ',
         regionText: 'Egypt • EGP',
-        heroBadge: 'OZMO • ROLEX ATELIER',
         heroHeadline: 'Presence in Every Detail.',
         heroSub: 'A curated selection of Rolex timepieces priced from 6,200 to 8,000 EGP. Order online or request live photos directly via WhatsApp.',
         heroExplore: 'Discover Collection',
@@ -1950,7 +1819,7 @@
         payInsta: 'InstaPay',
         payWallet: 'Mobile Wallet',
         payVisa: 'Visa / Mastercard',
-        payVisaSub: 'Approved gateway verification',
+        payVisaSub: 'Secure link via WhatsApp',
         payCod: 'Cash on Delivery',
         payCodSub: 'Inspect before paying',
         subtotal: 'Subtotal',
@@ -2030,7 +1899,7 @@
           </details>
           <details class="faq-item">
             <summary>ما هي وسائل الدفع المتاحة في OZMO؟ <span>+</span></summary>
-            <p>يمكنك الدفع عند الاستلام بعد المعاينة، أو التحويل عبر إنستا باي (InstaPay) أو المحافظ الإلكترونية على رقم <span class="ltr">${esc(CONFIG.transferNumber)}</span>، أو عبر بوابة الدفع للبطاقات.</p>
+            <p>يمكنك الدفع عند الاستلام بعد المعاينة، أو التحويل عبر إنستا باي (InstaPay) أو المحافظ الإلكترونية على رقم <span class="ltr">${esc(CONFIG.transferNumber)}</span>، أو طلب رابط دفع بالبطاقة.</p>
           </details>
           <details class="faq-item">
             <summary>كيف يتم ضبط مقاس السوار ليناسب معصمي؟ <span>+</span></summary>
@@ -2064,7 +1933,7 @@
           </details>
           <details class="faq-item">
             <summary>Which payment methods are accepted? <span>+</span></summary>
-            <p>Cash on Delivery with full inspection, InstaPay or Mobile Wallet transfer to <span class="ltr">${esc(CONFIG.transferNumber)}</span>, or card payment via an approved gateway.</p>
+            <p>Cash on Delivery with full inspection, InstaPay or Mobile Wallet transfer to <span class="ltr">${esc(CONFIG.transferNumber)}</span>, or a secure card payment link.</p>
           </details>
           <details class="faq-item">
             <summary>Can the bracelet size be adjusted? <span>+</span></summary>
@@ -2090,7 +1959,6 @@
       document.getElementById('drawerRegionLabel').textContent = t('regionText');
       document.getElementById('liveSearchInput').placeholder = t('searchPlaceholder');
 
-      document.getElementById('heroBadge').textContent = t('heroBadge');
       document.getElementById('heroHeadline').textContent = t('heroHeadline');
       document.getElementById('heroSub').textContent = t('heroSub');
       document.getElementById('heroCtaExplore').textContent = t('heroExplore');
@@ -2202,7 +2070,7 @@
 
         <div>
           <span class="editorial-kicker" style="margin-block-end:0.35rem;">${t('exKicker')}</span>
-          <h3 style="font-size:1.45rem; font-weight:700; color:#ffffff;">${t('exTitle')}</h3>
+          <h3 style="font-size:1.45rem; font-weight:700; color:var(--text-dark);">${t('exTitle')}</h3>
         </div>
 
         <div class="policy-rule-card">
@@ -2497,17 +2365,6 @@
       cb();
     }
 
-    function saveBag() {
-      try { localStorage.setItem('ozmo_bag', JSON.stringify(bag.map((i) => ({ id: i.id, qty: i.qty })))); } catch (e) {}
-    }
-
-    function loadBag() {
-      try {
-        const saved = JSON.parse(localStorage.getItem('ozmo_bag') || '[]');
-        bag = saved.map((r) => { const w = findWatchById(r.id); return w && r.qty > 0 ? { ...w, qty: r.qty } : null; }).filter(Boolean);
-      } catch (e) { bag = []; }
-    }
-
     function updateBagBadge() {
       const count = bag.reduce((acc, item) => acc + item.qty, 0);
       document.getElementById('bagCountBadge').textContent = count;
@@ -2543,29 +2400,18 @@
 
     function getPaymentPanelHTML(method) {
       const isAr = lang === 'ar';
-      const extraNoteHtml = CONFIG.paymentNotes
-        ? `<p style="color:var(--text-light); font-size:0.78rem;">${esc(CONFIG.paymentNotes)}</p>`
-        : '';
-
       if (method === 'instapay') {
-        const targetHandle = CONFIG.instapayHandle || CONFIG.transferNumber;
         return `
           <div class="transfer-notice">
-            <strong style="color:var(--champagne-light);">${isAr ? 'التحويل عبر إنستا باي (InstaPay)' : 'InstaPay Transfer'}</strong>
-            <p style="color:var(--text-light-muted);">${isAr ? 'حوّل إجمالي المبلغ إلى بيانات InstaPay المعتمدة التالية:' : 'Transfer total amount to our InstaPay details below:'}</p>
+            <strong>${isAr ? 'التحويل عبر إنستا باي (InstaPay)' : 'InstaPay Transfer'}</strong>
+            <p style="color:var(--text-dark-muted);">${isAr ? 'حوّل إجمالي المبلغ إلى الرقم المعتمد التالي:' : 'Transfer total amount to our verified InstaPay number:'}</p>
             <div class="copy-strip">
-              <span class="ltr" style="font-weight:700; color:var(--champagne-light);">${esc(targetHandle)}</span>
-              <button type="button" class="copy-pill-dark" style="padding-block:0.35rem; font-size:0.74rem;" onclick="copyNumber('${esc(targetHandle)}', this)">${t('copyBtn')}</button>
+              <span class="ltr" style="font-weight:700; color:var(--rolex-green);">${esc(CONFIG.transferNumber)}</span>
+              <button type="button" class="copy-pill-dark" style="padding-block:0.35rem; font-size:0.74rem;" onclick="copyNumber('${esc(CONFIG.transferNumber)}', this)">${t('copyBtn')}</button>
             </div>
-            <p style="color:var(--text-light-muted); font-size:0.78rem;">${isAr ? 'يظل الطلب «في انتظار مراجعة الدفع» بعد إرسال المرجع أو الصورة، ولا يُعتبر إثبات التحويل تأكيدًا نهائيًا قبل مراجعة الإدارة.' : 'Order remains «awaiting payment verification» until manually verified; transfer proof is not final confirmation before review.'}</p>
-            ${extraNoteHtml}
             <div class="field">
               <label>${isAr ? 'عنوان IPA المحوِّل أو رقم العملية' : 'Sender IPA or Reference Number'}</label>
               <input type="text" id="payRefInput" required placeholder="${isAr ? 'مثال: name@instapay' : 'e.g. name@instapay'}" />
-            </div>
-            <div class="field">
-              <label>${isAr ? 'صورة إثبات التحويل (اختياري)' : 'Transfer Proof Image (Optional)'}</label>
-              <input type="file" id="payProofFile" accept="image/*" />
             </div>
           </div>
         `;
@@ -2573,21 +2419,15 @@
       if (method === 'wallet') {
         return `
           <div class="transfer-notice">
-            <strong style="color:var(--champagne-light);">${isAr ? 'محفظة إلكترونية (فودافون / أورنج / اتصالات كاش)' : 'Mobile Cash Wallet Transfer'}</strong>
-            <p style="color:var(--text-light-muted);">${isAr ? 'حوّل المبلغ إلى الرقم التالي ثم أدخل رقم محفظتك أو المرجع:' : 'Transfer to the number below and enter your sender wallet or reference:'}</p>
+            <strong>${isAr ? 'محفظة إلكترونية (فودافون / أورنج / اتصالات كاش)' : 'Mobile Cash Wallet Transfer'}</strong>
+            <p style="color:var(--text-dark-muted);">${isAr ? 'حوّل المبلغ إلى الرقم التالي ثم أدخل رقم محفظتك:' : 'Transfer to the number below and enter your sender wallet:'}</p>
             <div class="copy-strip">
-              <span class="ltr" style="font-weight:700; color:var(--champagne-light);">${esc(CONFIG.transferNumber)}</span>
+              <span class="ltr" style="font-weight:700; color:var(--rolex-green);">${esc(CONFIG.transferNumber)}</span>
               <button type="button" class="copy-pill-dark" style="padding-block:0.35rem; font-size:0.74rem;" onclick="copyNumber('${esc(CONFIG.transferNumber)}', this)">${t('copyBtn')}</button>
             </div>
-            <p style="color:var(--text-light-muted); font-size:0.78rem;">${isAr ? 'يظل الطلب «في انتظار مراجعة الدفع» بعد إرسال المرجع أو الصورة، ولا يُعتبر إثبات التحويل تأكيدًا نهائيًا قبل مراجعة الإدارة.' : 'Order remains «awaiting payment verification» until manually verified; transfer proof is not final confirmation before review.'}</p>
-            ${extraNoteHtml}
             <div class="field">
-              <label>${isAr ? 'رقم المحفظة المحوِّلة أو رقم العملية' : 'Sender Wallet Number or Reference'}</label>
-              <input type="text" id="payRefInput" required placeholder="010XXXXXXXX" />
-            </div>
-            <div class="field">
-              <label>${isAr ? 'صورة إثبات التحويل (اختياري)' : 'Transfer Proof Image (Optional)'}</label>
-              <input type="file" id="payProofFile" accept="image/*" />
+              <label>${isAr ? 'رقم المحفظة المحوِّلة' : 'Sender Wallet Number'}</label>
+              <input type="tel" id="payRefInput" required placeholder="010XXXXXXXX" />
             </div>
           </div>
         `;
@@ -2595,23 +2435,20 @@
       if (method === 'visa') {
         return `
           <div class="transfer-notice">
-            <strong style="color:var(--champagne-light);">${isAr ? 'الدفع بالبطاقة (Visa / Mastercard)' : 'Visa / Mastercard'}</strong>
-            <p style="color:var(--text-light-muted);">${isAr ? 'يتم الدفع عبر بوابة دفع معتمدة ولا يتم تأكيد الدفع بالبطاقة إلا بعد التحقق الفعلي من البوابة. لا تُدخل بيانات البطاقة هنا.' : 'Processed through an approved payment gateway and confirmed only after gateway verification. Never enter card details here.'}</p>
-            ${extraNoteHtml}
+            <strong>${isAr ? 'الدفع بالبطاقة (Visa / Mastercard)' : 'Visa / Mastercard'}</strong>
+            <p style="color:var(--text-dark-muted);">${isAr ? 'بعد تأكيد الطلب سنرسل لك رابط دفع آمن على واتساب. لا تُدخل بيانات البطاقة هنا.' : 'After you confirm, we send a secure payment link on WhatsApp. Never enter card details here.'}</p>
           </div>
         `;
       }
       return `
         <div class="transfer-notice">
-          <strong style="color:var(--champagne-light);">${isAr ? 'الدفع عند الاستلام (معاينة كاملة)' : 'Cash on Delivery (Full Inspection)'}</strong>
-          <p style="color:var(--text-light-muted);">${isAr ? 'يحق لك معاينة الساعة ومطابقة المواصفات أمام المندوب قبل سداد المبلغ نقدًا.' : 'Inspect the timepiece in person upon delivery before paying in cash.'}</p>
-          ${extraNoteHtml}
+          <strong>${isAr ? 'الدفع عند الاستلام (معاينة كاملة)' : 'Cash on Delivery (Full Inspection)'}</strong>
+          <p style="color:var(--text-dark-muted);">${isAr ? 'يحق لك معاينة الساعة ومطابقة المواصفات أمام المندوب قبل سداد المبلغ نقدًا.' : 'Inspect the timepiece in person upon delivery before paying in cash.'}</p>
         </div>
       `;
     }
 
     window.setPaymentMethod = function (m) {
-      if (CONFIG.paymentFlags[m] === false) return;
       selectedPayment = m;
       const box = document.getElementById('paymentPanelBox');
       if (box) box.innerHTML = getPaymentPanelHTML(m);
@@ -2622,34 +2459,31 @@
       if (bag.length === 0) {
         body.innerHTML = `
           <div style="text-align:center; padding-block:3.5rem;">
-            <p style="font-size:1.05rem; font-weight:700; color:#ffffff; margin-block-end:0.4rem;">${t('bagEmptyTitle')}</p>
-            <p style="font-size:0.86rem; color:var(--text-light-muted); margin-block-end:1.5rem;">${t('bagEmptySub')}</p>
+            <p style="font-size:1.05rem; font-weight:700; margin-block-end:0.4rem;">${t('bagEmptyTitle')}</p>
+            <p style="font-size:0.86rem; color:var(--text-dark-muted); margin-block-end:1.5rem;">${t('bagEmptySub')}</p>
             <button type="button" class="pill-btn-primary" onclick="closeAllDrawers()">${t('browseBtn')}</button>
           </div>
         `;
         return;
       }
 
-      ensureSelectedPaymentAllowed();
-
       const subtotal = bag.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
       const grandTotal = subtotal + Number(CONFIG.shippingFee || 0);
       const transferSub = lang === 'ar' ? `تحويل على ${CONFIG.transferNumber}` : `Transfer to ${CONFIG.transferNumber}`;
-      const instaSub = CONFIG.instapayHandle || transferSub;
 
       const itemsMarkup = bag.map((item) => `
         <div class="bag-item">
           <img src="${esc(item.image)}" alt="${esc(item.title)}" onerror="this.onerror=null;this.src='m126000-0001.avif';" style="${item.id === 'w-spotlight' ? 'object-fit:cover; object-position:center 32%;' : ''}" />
           <div>
-            <div class="ltr" style="font-weight:600; font-size:0.9rem; color:#ffffff;">${esc(item.title)}</div>
-            <div style="font-size:0.84rem; font-weight:700; color:var(--champagne-light);">${formatPrice(item.price)}</div>
+            <div class="ltr" style="font-weight:600; font-size:0.9rem;">${esc(item.title)}</div>
+            <div style="font-size:0.84rem; font-weight:700; color:var(--rolex-green);">${formatPrice(item.price)}</div>
             <div class="qty-box">
               <button type="button" onclick="updateBagQty('${esc(item.id)}', -1)">−</button>
-              <span class="ltr" style="font-size:0.8rem; color:#ffffff;">${item.qty}</span>
+              <span class="ltr" style="font-size:0.8rem;">${item.qty}</span>
               <button type="button" onclick="updateBagQty('${esc(item.id)}', 1)">+</button>
             </div>
           </div>
-          <button type="button" style="background:transparent; border:none; color:var(--text-light-muted); cursor:pointer;" onclick="updateBagQty('${esc(item.id)}', -${item.qty})" aria-label="Remove">✕</button>
+          <button type="button" style="background:transparent; border:none; color:var(--text-dark-muted); cursor:pointer;" onclick="updateBagQty('${esc(item.id)}', -${item.qty})" aria-label="Remove">✕</button>
         </div>
       `).join('');
 
@@ -2695,26 +2529,22 @@
           <div>
             <div class="checkout-group-title">${t('step2')}</div>
             <div class="pay-grid">
-              ${CONFIG.paymentFlags.instapay !== false ? `
               <label class="pay-radio">
                 <input type="radio" name="pm" value="instapay" ${selectedPayment === 'instapay' ? 'checked' : ''} onchange="setPaymentMethod('instapay')" />
-                <div class="pay-box"><strong>${t('payInsta')}</strong><span>${esc(instaSub)}</span></div>
-              </label>` : ''}
-              ${CONFIG.paymentFlags.wallet !== false ? `
+                <div class="pay-box"><strong>${t('payInsta')}</strong><span>${esc(transferSub)}</span></div>
+              </label>
               <label class="pay-radio">
                 <input type="radio" name="pm" value="wallet" ${selectedPayment === 'wallet' ? 'checked' : ''} onchange="setPaymentMethod('wallet')" />
                 <div class="pay-box"><strong>${t('payWallet')}</strong><span>${esc(transferSub)}</span></div>
-              </label>` : ''}
-              ${CONFIG.paymentFlags.visa !== false ? `
+              </label>
               <label class="pay-radio">
                 <input type="radio" name="pm" value="visa" ${selectedPayment === 'visa' ? 'checked' : ''} onchange="setPaymentMethod('visa')" />
                 <div class="pay-box"><strong>${t('payVisa')}</strong><span>${t('payVisaSub')}</span></div>
-              </label>` : ''}
-              ${CONFIG.paymentFlags.cod !== false ? `
+              </label>
               <label class="pay-radio">
                 <input type="radio" name="pm" value="cod" ${selectedPayment === 'cod' ? 'checked' : ''} onchange="setPaymentMethod('cod')" />
                 <div class="pay-box"><strong>${t('payCod')}</strong><span>${t('payCodSub')}</span></div>
-              </label>` : ''}
+              </label>
             </div>
           </div>
 
@@ -2742,8 +2572,6 @@
       e.preventDefault();
       if (!Array.isArray(bag) || bag.length === 0) return;
 
-      ensureSelectedPaymentAllowed();
-
       const isAr = lang === 'ar';
       const name = document.getElementById('ordName').value.trim();
       const phone = document.getElementById('ordPhone').value.trim();
@@ -2770,10 +2598,10 @@
       }
 
       let payNote = '';
-      if (selectedPayment === 'instapay') payNote = `InstaPay -> ${CONFIG.instapayHandle || CONFIG.transferNumber} (${payRef}) [awaiting_verification]`;
-      else if (selectedPayment === 'wallet') payNote = `Wallet -> ${CONFIG.transferNumber} (${payRef}) [awaiting_verification]`;
-      else if (selectedPayment === 'visa') payNote = 'Card - awaiting gateway verification';
-      else payNote = 'Cash on Delivery (pending)';
+      if (selectedPayment === 'instapay') payNote = `InstaPay -> ${CONFIG.transferNumber} (${payRef})`;
+      else if (selectedPayment === 'wallet') payNote = `Wallet -> ${CONFIG.transferNumber} (${payRef})`;
+      else if (selectedPayment === 'visa') payNote = 'Card - payment link requested';
+      else payNote = 'Cash on Delivery';
 
       const combinedNotes = [notes, payRef ? `Ref: ${payRef}` : ''].filter(Boolean).join(' | ');
       const fallbackSubtotal = bag.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
@@ -2789,7 +2617,6 @@
         addressDetails: addressDetails,
         notes: combinedNotes,
         paymentMethod: selectedPayment,
-        paymentReference: payRef,
         couponCode: null,
         bagItems: itemsSnapshot,
         fallbackSubtotal,
@@ -2811,14 +2638,12 @@
       }
 
       const orderNumber = saved.orderNumber || ('OZMO-' + Date.now().toString(36).slice(-5).toUpperCase());
-      const payStatus = saved.paymentStatus || ((selectedPayment === 'instapay' || selectedPayment === 'wallet') ? 'awaiting_verification' : 'pending');
       const finalTotal = Number(saved.totalAmount ?? fallbackTotal);
       const itemsText = itemsSnapshot.map((i) => `- ${i.title} (${i.ref}) x${i.qty} = ${Number(i.price || 0) * Number(i.qty || 1)} EGP`).join('\n');
 
       const waReceipt = [
         `New Order — OZMO`,
         `Order ID: #${orderNumber}`,
-        `Payment Status: ${payStatus}`,
         `Customer: ${name}`,
         `Phone: ${phone}`,
         `Address: ${governorate} - ${addressDetails}`,
@@ -2833,28 +2658,16 @@
       bag = [];
       updateBagBadge();
 
-      const statusMessageAr = payStatus === 'awaiting_verification'
-        ? `الطلب مسجل بحالة <strong>«في انتظار مراجعة الدفع»</strong>؛ إرسال بيانات التحويل لا يُعد تأكيدًا نهائيًا قبل مراجعة الإدارة.`
-        : (selectedPayment === 'visa'
-          ? `الطلب مسجل بحالة <strong>«في انتظار الدفع»</strong>؛ الدفع بالبطاقة لا يُؤكد إلا بعد التحقق من بوابة الدفع المعتمدة.`
-          : `الطلب مسجل بحالة <strong>«في انتظار الدفع»</strong> لحين التحصيل عند الاستلام.`);
-
-      const statusMessageEn = payStatus === 'awaiting_verification'
-        ? `Recorded as <strong>«Awaiting Payment Verification»</strong>; transfer details are not final confirmation before admin review.`
-        : (selectedPayment === 'visa'
-          ? `Recorded as <strong>«Pending Payment»</strong>; card payment is confirmed only after approved gateway verification.`
-          : `Recorded as <strong>«Pending Payment»</strong> for payment upon delivery.`);
-
       document.getElementById('bagDrawerBody').innerHTML = `
-        <div style="background:#060807; border:1px solid var(--champagne-light); padding:1.5rem; display:grid; gap:1rem;">
+        <div style="background:#ffffff; border:1px solid var(--rolex-green); padding:1.5rem; display:grid; gap:1rem;">
           <span style="display:inline-block; background:var(--rolex-green); color:#fff; font-size:0.75rem; font-weight:600; padding:0.25rem 0.75rem; border-radius:999px; inline-size:fit-content;">
             ${isAr ? 'تم تسجيل الطلب بنجاح' : 'Order Registered'}
           </span>
-          <h3 class="ltr" style="font-size:1.25rem; color:var(--champagne-light);">#${esc(orderNumber)}</h3>
-          <p style="font-size:0.86rem; color:var(--text-light-muted);">
+          <h3 class="ltr" style="font-size:1.25rem;">#${esc(orderNumber)}</h3>
+          <p style="font-size:0.86rem; color:var(--text-dark-muted);">
             ${isAr
-              ? `شكرًا لك يا <strong>${esc(name)}</strong>. ${statusMessageAr} اضغط بالأسفل لإرسال الفاتورة إلى واتساب الطلبات (<span class="ltr">${esc(CONFIG.orderPhoneDisplay.replace(/\s+/g, ''))}</span>).`
-              : `Thank you, <strong>${esc(name)}</strong>. ${statusMessageEn} Click below to send your invoice to WhatsApp (<span class="ltr">${esc(CONFIG.orderPhoneDisplay.replace(/\s+/g, ''))}</span>).`}
+              ? `شكرًا لك يا <strong>${esc(name)}</strong>. تم تسجيل طلبك واضغط بالأسفل لإرسال الفاتورة وإيصال التحويل إلى واتساب الطلبات (<span class="ltr">${esc(CONFIG.orderPhoneDisplay.replace(/\s+/g, ''))}</span>).`
+              : `Thank you, <strong>${esc(name)}</strong>. Your order is recorded; click below to send your invoice directly to our WhatsApp line (<span class="ltr">${esc(CONFIG.orderPhoneDisplay.replace(/\s+/g, ''))}</span>).`}
           </p>
           <a href="${buildWaLink(waReceipt)}" target="_blank" rel="noopener noreferrer" class="pill-btn-primary" style="inline-size:100%;">
             ${isAr ? `إرسال الفاتورة على واتساب (${esc(CONFIG.orderPhoneDisplay.replace(/\s+/g, ''))})` : `Send Invoice via WhatsApp (${esc(CONFIG.orderPhoneDisplay.replace(/\s+/g, ''))})`}
@@ -2867,6 +2680,16 @@
     };
 
     const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+    function saveBag() {
+      try { localStorage.setItem('ozmo_bag', JSON.stringify(bag.map((i) => ({ id: i.id, qty: i.qty })))); } catch (e) {}
+    }
+    function loadBag() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('ozmo_bag') || '[]');
+        bag = saved.map((r) => { const w = findWatchById(r.id); return w && r.qty > 0 ? { ...w, qty: r.qty } : null; }).filter(Boolean);
+      } catch (e) { bag = []; }
+    }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { closeAllDrawers(); closeSpecModal(); closeExchangeModal(); }
@@ -2890,3 +2713,4 @@
   </script>
 </body>
 </html>
+ده الكود وحسب البروموت شوف اللس عايز يتحسن
