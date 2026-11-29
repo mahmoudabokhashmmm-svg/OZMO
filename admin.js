@@ -64,6 +64,28 @@
     }[ch]));
   }
 
+  function formatPaymentStatusLabel(status) {
+    const map = {
+      pending: 'في انتظار الدفع (pending)',
+      awaiting_verification: 'قيد المراجعة (awaiting_verification)',
+      paid: 'مدفوع (paid)',
+      rejected: 'مرفوض (rejected)',
+      failed: 'مرفوض (failed)',
+      refunded: 'مسترد (refunded)'
+    };
+    return map[status] || status || 'pending';
+  }
+
+  function formatPaymentMethodLabel(method) {
+    const map = {
+      cod: 'الدفع عند الاستلام (COD)',
+      instapay: 'InstaPay',
+      wallet: 'محفظة إلكترونية',
+      visa: 'Visa / Mastercard'
+    };
+    return map[method] || method || '-';
+  }
+
   async function checkSessionAndInit() {
     const { data } = await db.auth.getSession();
     if (data && data.session) {
@@ -238,7 +260,15 @@
       }
       const wa = data.whatsapp_number || data.support_phone || '';
       if ($('setSupportPhone') && wa) $('setSupportPhone').value = wa;
-      if ($('setTransferNumber') && data.transfer_number) $('setTransferNumber').value = data.transfer_number;
+      const walletVal = data.wallet_number || data.transfer_number || '';
+      if ($('setTransferNumber') && walletVal) $('setTransferNumber').value = walletVal;
+      if ($('setInstapayHandle')) $('setInstapayHandle').value = data.instapay_handle || '';
+      if ($('setPaymentNotes')) $('setPaymentNotes').value = data.payment_notes || '';
+
+      if ($('payCodEnabled')) $('payCodEnabled').checked = data.cod_enabled !== false;
+      if ($('payInstapayEnabled')) $('payInstapayEnabled').checked = data.instapay_enabled !== false;
+      if ($('payWalletEnabled')) $('payWalletEnabled').checked = data.wallet_enabled !== false;
+      if ($('payVisaEnabled')) $('payVisaEnabled').checked = data.visa_enabled === true;
     }
   }
 
@@ -253,13 +283,22 @@
     const storeName = $('setStoreName').value.trim() || 'OZMO';
     const shippingFee = Number($('setShippingDefault').value || 150);
     const whatsappNum = cleanDigits($('setSupportPhone').value);
-    const transferNum = cleanDigits($('setTransferNumber').value);
+    const walletNum = cleanDigits($('setTransferNumber').value);
+    const instapayHandle = $('setInstapayHandle')?.value.trim() || '';
+    const paymentNotes = $('setPaymentNotes')?.value.trim() || '';
 
     const payload = {
       store_name: storeName,
       shipping_fee: shippingFee,
       whatsapp_number: whatsappNum,
-      transfer_number: transferNum
+      transfer_number: walletNum,
+      wallet_number: walletNum,
+      instapay_handle: instapayHandle,
+      payment_notes: paymentNotes,
+      cod_enabled: Boolean($('payCodEnabled')?.checked),
+      instapay_enabled: Boolean($('payInstapayEnabled')?.checked),
+      wallet_enabled: Boolean($('payWalletEnabled')?.checked),
+      visa_enabled: Boolean($('payVisaEnabled')?.checked)
     };
 
     try {
@@ -288,7 +327,7 @@
         settingsRowId = res.data.id;
       }
 
-      showNotice('تم حفظ الإعدادات بنجاح! اعمل Refresh لصفحة المتجر لمشاهدة التحديث فوراً.', false);
+      showNotice('تم حفظ إعدادات المتجر ووسائل الدفع بنجاح.', false);
     } catch (err) {
       showNotice('حدث خطأ: ' + (err.message || err), true);
     } finally {
@@ -417,7 +456,7 @@
     }
   }
 
-  async function toggleOrderItemsRow(orderId, detailRowEl, btnEl) {
+  async function toggleOrderItemsRow(orderObj, detailRowEl, btnEl) {
     const isHidden = detailRowEl.classList.contains('hidden');
     if (!isHidden) {
       detailRowEl.classList.add('hidden');
@@ -428,20 +467,46 @@
     detailRowEl.classList.remove('hidden');
     btnEl.textContent = 'إخفاء';
     const box = detailRowEl.querySelector('.order-items-box');
-    box.innerHTML = '<span class="muted">جاري تحميل الأصناف...</span>';
+    box.innerHTML = '<span class="muted">جاري تحميل الأصناف وبيانات الدفع...</span>';
 
     const { data: items, error } = await db
       .from('order_items')
       .select('*')
-      .eq('order_id', orderId);
+      .eq('order_id', orderObj.id);
+
+    const paymentInfoLines = [];
+    if (orderObj.payment_reference) {
+      paymentInfoLines.push(`مرجع التحويل: <strong>${escapeHtml(orderObj.payment_reference)}</strong>`);
+    }
+    if (orderObj.payment_proof_url) {
+      paymentInfoLines.push(
+        `إثبات التحويل: <a href="${escapeHtml(orderObj.payment_proof_url)}" target="_blank" rel="noopener" style="color:var(--accent);">عرض المرفق</a>`
+      );
+    }
+    if (orderObj.payment_verified_at) {
+      paymentInfoLines.push(
+        `تاريخ التحقق: ${escapeHtml(new Date(orderObj.payment_verified_at).toLocaleString('ar-EG'))}`
+      );
+    }
+    if (orderObj.address_details) {
+      paymentInfoLines.push(`العنوان التفصيلي: ${escapeHtml(orderObj.address_details)}`);
+    }
+    if (orderObj.notes) {
+      paymentInfoLines.push(`ملاحظات: ${escapeHtml(orderObj.notes)}`);
+    }
+
+    const metaHtml =
+      paymentInfoLines.length > 0
+        ? `<div class="muted" style="margin-bottom:8px;line-height:1.7;">${paymentInfoLines.join(' | ')}</div>`
+        : '';
 
     if (error) {
-      box.innerHTML = `<span class="muted">تعذر جلب الأصناف: ${escapeHtml(error.message)}</span>`;
+      box.innerHTML = `${metaHtml}<span class="muted">تعذر جلب الأصناف: ${escapeHtml(error.message)}</span>`;
       return;
     }
 
     if (!items || items.length === 0) {
-      box.innerHTML = '<span class="muted">لا توجد أصناف مسجلة لهذا الطلب.</span>';
+      box.innerHTML = `${metaHtml}<span class="muted">لا توجد أصناف مسجلة لهذا الطلب.</span>`;
       return;
     }
 
@@ -457,7 +522,7 @@
       )
       .join('');
 
-    box.innerHTML = `<ul style="margin:0;padding-right:18px;line-height:1.8;">${rowsHtml}</ul>`;
+    box.innerHTML = `${metaHtml}<ul style="margin:0;padding-right:18px;line-height:1.8;">${rowsHtml}</ul>`;
   }
 
   async function loadOrdersAndCustomers() {
@@ -471,14 +536,25 @@
     const ordersBody = $('ordersTableBody');
     if (ordersBody) {
       ordersBody.innerHTML = list
-        .map(
-          (o) => `
+        .map((o) => {
+          const payStatus = o.payment_status || 'pending';
+          return `
           <tr>
             <td>${escapeHtml(o.order_number || o.id)}</td>
             <td>${escapeHtml(o.customer_name || '')}<div class="muted">${escapeHtml(o.customer_phone || '')}</div></td>
             <td>${escapeHtml(o.governorate || '')} - ${escapeHtml(o.city || '')}</td>
             <td>${Number(o.total_amount || 0).toLocaleString('en-US')} EGP</td>
-            <td>${escapeHtml(o.payment_method || '')}</td>
+            <td>${escapeHtml(formatPaymentMethodLabel(o.payment_method))}</td>
+            <td>
+              <div>${escapeHtml(formatPaymentStatusLabel(payStatus))}</div>
+              <select class="pay-select" data-order-id="${escapeHtml(o.id)}" style="padding:4px 6px;font-size:12px;margin-top:4px;">
+                <option value="pending" ${payStatus === 'pending' ? 'selected' : ''}>في انتظار الدفع (pending)</option>
+                <option value="awaiting_verification" ${payStatus === 'awaiting_verification' ? 'selected' : ''}>قيد المراجعة (awaiting_verification)</option>
+                <option value="paid" ${payStatus === 'paid' ? 'selected' : ''}>مدفوع (paid)</option>
+                <option value="rejected" ${payStatus === 'rejected' || payStatus === 'failed' ? 'selected' : ''}>مرفوض (rejected)</option>
+                <option value="refunded" ${payStatus === 'refunded' ? 'selected' : ''}>مسترد (refunded)</option>
+              </select>
+            </td>
             <td>${escapeHtml(o.shipping_status || 'pending')}</td>
             <td>
               <div class="row-actions">
@@ -499,18 +575,39 @@
             </td>
           </tr>
           <tr class="order-detail-row hidden" data-detail-for="${escapeHtml(o.id)}">
-            <td colspan="7">
+            <td colspan="8">
               <div class="order-items-box"></div>
             </td>
-          </tr>`
-        )
+          </tr>`;
+        })
         .join('');
 
       ordersBody.querySelectorAll('.toggle-items-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const oid = btn.dataset.orderId;
+          const orderObj = list.find((item) => String(item.id) === String(oid));
           const detailRow = ordersBody.querySelector(`.order-detail-row[data-detail-for="${CSS.escape(oid)}"]`);
-          if (detailRow) toggleOrderItemsRow(oid, detailRow, btn);
+          if (orderObj && detailRow) toggleOrderItemsRow(orderObj, detailRow, btn);
+        });
+      });
+
+      ordersBody.querySelectorAll('.pay-select').forEach((sel) => {
+        sel.addEventListener('change', async () => {
+          const nextStatus = sel.value;
+          const updatePayload = {
+            payment_status: nextStatus,
+            payment_verified_at: nextStatus === 'paid' ? new Date().toISOString() : null
+          };
+          const { error } = await db
+            .from('orders')
+            .update(updatePayload)
+            .eq('id', sel.dataset.orderId);
+          if (error) {
+            showNotice('فشل تحديث حالة الدفع: ' + error.message, true);
+          } else {
+            await loadOrdersAndCustomers();
+            showNotice('تم تحديث حالة الدفع بنجاح.', false);
+          }
         });
       });
 
@@ -520,8 +617,8 @@
             .from('orders')
             .update({ shipping_status: sel.value })
             .eq('id', sel.dataset.orderId);
-          if (error) showNotice('فشل تحديث الحالة: ' + error.message, true);
-          else showNotice('تم تحديث حالة الطلب.', false);
+          if (error) showNotice('فشل تحديث حالة الشحن: ' + error.message, true);
+          else showNotice('تم تحديث حالة الشحن.', false);
         });
       });
 
