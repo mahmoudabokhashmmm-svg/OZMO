@@ -1410,7 +1410,15 @@
       orderPhoneDisplay: '0100 582 3798',
       orderWaNumber: '201005823798',
       transferNumber: '01010143989',
-      shippingFee: 150
+      instapayHandle: '',
+      paymentNotes: '',
+      shippingFee: 150,
+      paymentFlags: {
+        cod: true,
+        instapay: true,
+        wallet: true,
+        visa: true
+      }
     };
 
     const ozmoDb = (window.supabase && typeof window.supabase.createClient === 'function')
@@ -1556,6 +1564,18 @@
       };
     }
 
+    function ensureSelectedPaymentAllowed() {
+      const enabledList = ['instapay', 'wallet', 'visa', 'cod'].filter((m) => CONFIG.paymentFlags[m] !== false);
+      if (!enabledList.length) {
+        CONFIG.paymentFlags.cod = true;
+        selectedPayment = 'cod';
+        return;
+      }
+      if (!enabledList.includes(selectedPayment)) {
+        selectedPayment = enabledList[0];
+      }
+    }
+
     async function syncSettingsFromSupabase() {
       if (!ozmoDb) return;
       try {
@@ -1573,12 +1593,26 @@
             if (waDigits) CONFIG.orderWaNumber = waDigits;
             CONFIG.orderPhoneDisplay = formatDisplayPhone(waRaw);
           }
-          if (data.transfer_number) {
-            CONFIG.transferNumber = String(data.transfer_number).replace(/\s+/g, '');
+          const trRaw = data.wallet_number || data.transfer_number;
+          if (trRaw) {
+            CONFIG.transferNumber = String(trRaw).replace(/\s+/g, '');
+          }
+          if (typeof data.instapay_handle === 'string') {
+            CONFIG.instapayHandle = data.instapay_handle.trim();
+          }
+          if (typeof data.payment_notes === 'string') {
+            CONFIG.paymentNotes = data.payment_notes.trim();
           }
           if (data.shipping_fee !== null && data.shipping_fee !== undefined && !Number.isNaN(Number(data.shipping_fee))) {
             CONFIG.shippingFee = Number(data.shipping_fee);
           }
+          CONFIG.paymentFlags = {
+            cod: data.cod_enabled !== false,
+            instapay: data.instapay_enabled !== false,
+            wallet: data.wallet_enabled !== false,
+            visa: data.visa_enabled !== false
+          };
+          ensureSelectedPaymentAllowed();
           applyTranslations();
         }
       } catch (err) {
@@ -1611,7 +1645,23 @@
       }
     }
 
-    async function persistOrderToSupabase({ customerName, customerPhone, governorate, city, addressDetails, notes, paymentMethod, couponCode, bagItems, fallbackSubtotal, fallbackShipping, fallbackTotal }) {
+    async function uploadProofIfSelected(orderNumber) {
+      const fileInput = document.getElementById('payProofFile');
+      const file = fileInput && fileInput.files && fileInput.files[0];
+      if (!file || !ozmoDb) return null;
+
+      try {
+        const safeName = `${orderNumber}_${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+        const { error } = await ozmoDb.storage.from('payment-proofs').upload(safeName, file, { upsert: false });
+        if (error) return null;
+        const { data: pubData } = ozmoDb.storage.from('payment-proofs').getPublicUrl(safeName);
+        return pubData?.publicUrl || null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function persistOrderToSupabase({ customerName, customerPhone, governorate, city, addressDetails, notes, paymentMethod, paymentReference, couponCode, bagItems, fallbackSubtotal, fallbackShipping, fallbackTotal }) {
       if (!ozmoDb) return { ok: false, error: 'Database client unavailable' };
 
       const dbItems = bagItems
@@ -1633,10 +1683,22 @@
 
         if (!error) {
           const row = Array.isArray(data) ? data[0] : data;
+          const resolvedOrderId = row?.order_id;
+          const resolvedOrderNumber = row?.order_number || null;
+          const proofUrl = resolvedOrderNumber ? await uploadProofIfSelected(resolvedOrderNumber) : null;
+
+          if (resolvedOrderId && (paymentReference || proofUrl)) {
+            await ozmoDb.from('orders').update({
+              payment_reference: paymentReference || null,
+              payment_proof_url: proofUrl
+            }).eq('id', resolvedOrderId);
+          }
+
           await syncProductsFromSupabase();
           return {
             ok: true,
-            orderNumber: row?.order_number || null,
+            orderNumber: resolvedOrderNumber,
+            paymentStatus: row?.payment_status || ((paymentMethod === 'instapay' || paymentMethod === 'wallet') ? 'awaiting_verification' : 'pending'),
             totalAmount: row?.total_amount ?? fallbackTotal
           };
         }
@@ -1644,6 +1706,9 @@
       }
 
       const fallbackOrderNumber = 'OZMO-' + Date.now().toString(36).slice(-5).toUpperCase();
+      const proofUrl = await uploadProofIfSelected(fallbackOrderNumber);
+      const initialPayStatus = (paymentMethod === 'instapay' || paymentMethod === 'wallet') ? 'awaiting_verification' : 'pending';
+
       const { error: insErr } = await ozmoDb.from('orders').insert([{
         order_number: fallbackOrderNumber,
         customer_name: customerName,
@@ -1653,7 +1718,9 @@
         address_details: addressDetails,
         notes: notes,
         payment_method: paymentMethod,
-        payment_status: paymentMethod === 'instapay' || paymentMethod === 'wallet' ? 'awaiting_verification' : 'pending',
+        payment_status: initialPayStatus,
+        payment_reference: paymentReference || null,
+        payment_proof_url: proofUrl,
         shipping_status: 'pending',
         subtotal_amount: fallbackSubtotal,
         shipping_amount: fallbackShipping,
@@ -1664,7 +1731,7 @@
       if (insErr) {
         return { ok: false, error: insErr.message || 'Order insert failed' };
       }
-      return { ok: true, orderNumber: fallbackOrderNumber, totalAmount: fallbackTotal };
+      return { ok: true, orderNumber: fallbackOrderNumber, paymentStatus: initialPayStatus, totalAmount: fallbackTotal };
     }
 
     const I18N = {
@@ -1731,7 +1798,7 @@
         payInsta: 'إنستا باي',
         payWallet: 'محفظة إلكترونية',
         payVisa: 'فيزا / ماستركارد',
-        payVisaSub: 'رابط دفع آمن على واتساب',
+        payVisaSub: 'تحقق عبر بوابة دفع معتمدة',
         payCod: 'عند الاستلام',
         payCodSub: 'معاينة قبل الدفع',
         subtotal: 'المجموع الفرعي',
@@ -1819,7 +1886,7 @@
         payInsta: 'InstaPay',
         payWallet: 'Mobile Wallet',
         payVisa: 'Visa / Mastercard',
-        payVisaSub: 'Secure link via WhatsApp',
+        payVisaSub: 'Approved gateway verification',
         payCod: 'Cash on Delivery',
         payCodSub: 'Inspect before paying',
         subtotal: 'Subtotal',
@@ -1899,7 +1966,7 @@
           </details>
           <details class="faq-item">
             <summary>ما هي وسائل الدفع المتاحة في OZMO؟ <span>+</span></summary>
-            <p>يمكنك الدفع عند الاستلام بعد المعاينة، أو التحويل عبر إنستا باي (InstaPay) أو المحافظ الإلكترونية على رقم <span class="ltr">${esc(CONFIG.transferNumber)}</span>، أو طلب رابط دفع بالبطاقة.</p>
+            <p>يمكنك الدفع عند الاستلام بعد المعاينة، أو التحويل عبر إنستا باي (InstaPay) أو المحافظ الإلكترونية على رقم <span class="ltr">${esc(CONFIG.transferNumber)}</span>، أو عبر بوابة الدفع للبطاقات.</p>
           </details>
           <details class="faq-item">
             <summary>كيف يتم ضبط مقاس السوار ليناسب معصمي؟ <span>+</span></summary>
@@ -1933,7 +2000,7 @@
           </details>
           <details class="faq-item">
             <summary>Which payment methods are accepted? <span>+</span></summary>
-            <p>Cash on Delivery with full inspection, InstaPay or Mobile Wallet transfer to <span class="ltr">${esc(CONFIG.transferNumber)}</span>, or a secure card payment link.</p>
+            <p>Cash on Delivery with full inspection, InstaPay or Mobile Wallet transfer to <span class="ltr">${esc(CONFIG.transferNumber)}</span>, or card payment via an approved gateway.</p>
           </details>
           <details class="faq-item">
             <summary>Can the bracelet size be adjusted? <span>+</span></summary>
@@ -2365,6 +2432,17 @@
       cb();
     }
 
+    function saveBag() {
+      try { localStorage.setItem('ozmo_bag', JSON.stringify(bag.map((i) => ({ id: i.id, qty: i.qty })))); } catch (e) {}
+    }
+
+    function loadBag() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('ozmo_bag') || '[]');
+        bag = saved.map((r) => { const w = findWatchById(r.id); return w && r.qty > 0 ? { ...w, qty: r.qty } : null; }).filter(Boolean);
+      } catch (e) { bag = []; }
+    }
+
     function updateBagBadge() {
       const count = bag.reduce((acc, item) => acc + item.qty, 0);
       document.getElementById('bagCountBadge').textContent = count;
@@ -2400,18 +2478,29 @@
 
     function getPaymentPanelHTML(method) {
       const isAr = lang === 'ar';
+      const extraNoteHtml = CONFIG.paymentNotes
+        ? `<p style="color:var(--text-dark); font-size:0.78rem;">${esc(CONFIG.paymentNotes)}</p>`
+        : '';
+
       if (method === 'instapay') {
+        const targetHandle = CONFIG.instapayHandle || CONFIG.transferNumber;
         return `
           <div class="transfer-notice">
             <strong>${isAr ? 'التحويل عبر إنستا باي (InstaPay)' : 'InstaPay Transfer'}</strong>
-            <p style="color:var(--text-dark-muted);">${isAr ? 'حوّل إجمالي المبلغ إلى الرقم المعتمد التالي:' : 'Transfer total amount to our verified InstaPay number:'}</p>
+            <p style="color:var(--text-dark-muted);">${isAr ? 'حوّل إجمالي المبلغ إلى بيانات InstaPay المعتمدة التالية:' : 'Transfer total amount to our InstaPay details below:'}</p>
             <div class="copy-strip">
-              <span class="ltr" style="font-weight:700; color:var(--rolex-green);">${esc(CONFIG.transferNumber)}</span>
-              <button type="button" class="copy-pill-dark" style="padding-block:0.35rem; font-size:0.74rem;" onclick="copyNumber('${esc(CONFIG.transferNumber)}', this)">${t('copyBtn')}</button>
+              <span class="ltr" style="font-weight:700; color:var(--rolex-green);">${esc(targetHandle)}</span>
+              <button type="button" class="copy-pill-dark" style="padding-block:0.35rem; font-size:0.74rem;" onclick="copyNumber('${esc(targetHandle)}', this)">${t('copyBtn')}</button>
             </div>
+            <p style="color:var(--text-dark-muted); font-size:0.78rem;">${isAr ? 'يظل الطلب «في انتظار مراجعة الدفع» بعد إرسال المرجع أو الصورة، ولا يُعتبر إثبات التحويل تأكيدًا نهائيًا قبل مراجعة الإدارة.' : 'Order remains «awaiting payment verification» until manually verified; transfer proof is not final confirmation before review.'}</p>
+            ${extraNoteHtml}
             <div class="field">
               <label>${isAr ? 'عنوان IPA المحوِّل أو رقم العملية' : 'Sender IPA or Reference Number'}</label>
               <input type="text" id="payRefInput" required placeholder="${isAr ? 'مثال: name@instapay' : 'e.g. name@instapay'}" />
+            </div>
+            <div class="field">
+              <label>${isAr ? 'صورة إثبات التحويل (اختياري)' : 'Transfer Proof Image (Optional)'}</label>
+              <input type="file" id="payProofFile" accept="image/*" />
             </div>
           </div>
         `;
@@ -2420,14 +2509,20 @@
         return `
           <div class="transfer-notice">
             <strong>${isAr ? 'محفظة إلكترونية (فودافون / أورنج / اتصالات كاش)' : 'Mobile Cash Wallet Transfer'}</strong>
-            <p style="color:var(--text-dark-muted);">${isAr ? 'حوّل المبلغ إلى الرقم التالي ثم أدخل رقم محفظتك:' : 'Transfer to the number below and enter your sender wallet:'}</p>
+            <p style="color:var(--text-dark-muted);">${isAr ? 'حوّل المبلغ إلى الرقم التالي ثم أدخل رقم محفظتك أو المرجع:' : 'Transfer to the number below and enter your sender wallet or reference:'}</p>
             <div class="copy-strip">
               <span class="ltr" style="font-weight:700; color:var(--rolex-green);">${esc(CONFIG.transferNumber)}</span>
               <button type="button" class="copy-pill-dark" style="padding-block:0.35rem; font-size:0.74rem;" onclick="copyNumber('${esc(CONFIG.transferNumber)}', this)">${t('copyBtn')}</button>
             </div>
+            <p style="color:var(--text-dark-muted); font-size:0.78rem;">${isAr ? 'يظل الطلب «في انتظار مراجعة الدفع» بعد إرسال المرجع أو الصورة، ولا يُعتبر إثبات التحويل تأكيدًا نهائيًا قبل مراجعة الإدارة.' : 'Order remains «awaiting payment verification» until manually verified; transfer proof is not final confirmation before review.'}</p>
+            ${extraNoteHtml}
             <div class="field">
-              <label>${isAr ? 'رقم المحفظة المحوِّلة' : 'Sender Wallet Number'}</label>
-              <input type="tel" id="payRefInput" required placeholder="010XXXXXXXX" />
+              <label>${isAr ? 'رقم المحفظة المحوِّلة أو رقم العملية' : 'Sender Wallet Number or Reference'}</label>
+              <input type="text" id="payRefInput" required placeholder="010XXXXXXXX" />
+            </div>
+            <div class="field">
+              <label>${isAr ? 'صورة إثبات التحويل (اختياري)' : 'Transfer Proof Image (Optional)'}</label>
+              <input type="file" id="payProofFile" accept="image/*" />
             </div>
           </div>
         `;
@@ -2436,7 +2531,8 @@
         return `
           <div class="transfer-notice">
             <strong>${isAr ? 'الدفع بالبطاقة (Visa / Mastercard)' : 'Visa / Mastercard'}</strong>
-            <p style="color:var(--text-dark-muted);">${isAr ? 'بعد تأكيد الطلب سنرسل لك رابط دفع آمن على واتساب. لا تُدخل بيانات البطاقة هنا.' : 'After you confirm, we send a secure payment link on WhatsApp. Never enter card details here.'}</p>
+            <p style="color:var(--text-dark-muted);">${isAr ? 'يتم الدفع عبر بوابة دفع معتمدة ولا يتم تأكيد الدفع بالبطاقة إلا بعد التحقق الفعلي من البوابة. لا تُدخل بيانات البطاقة هنا.' : 'Processed through an approved payment gateway and confirmed only after gateway verification. Never enter card details here.'}</p>
+            ${extraNoteHtml}
           </div>
         `;
       }
@@ -2444,11 +2540,13 @@
         <div class="transfer-notice">
           <strong>${isAr ? 'الدفع عند الاستلام (معاينة كاملة)' : 'Cash on Delivery (Full Inspection)'}</strong>
           <p style="color:var(--text-dark-muted);">${isAr ? 'يحق لك معاينة الساعة ومطابقة المواصفات أمام المندوب قبل سداد المبلغ نقدًا.' : 'Inspect the timepiece in person upon delivery before paying in cash.'}</p>
+          ${extraNoteHtml}
         </div>
       `;
     }
 
     window.setPaymentMethod = function (m) {
+      if (CONFIG.paymentFlags[m] === false) return;
       selectedPayment = m;
       const box = document.getElementById('paymentPanelBox');
       if (box) box.innerHTML = getPaymentPanelHTML(m);
@@ -2467,9 +2565,12 @@
         return;
       }
 
+      ensureSelectedPaymentAllowed();
+
       const subtotal = bag.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
       const grandTotal = subtotal + Number(CONFIG.shippingFee || 0);
       const transferSub = lang === 'ar' ? `تحويل على ${CONFIG.transferNumber}` : `Transfer to ${CONFIG.transferNumber}`;
+      const instaSub = CONFIG.instapayHandle || transferSub;
 
       const itemsMarkup = bag.map((item) => `
         <div class="bag-item">
@@ -2529,22 +2630,26 @@
           <div>
             <div class="checkout-group-title">${t('step2')}</div>
             <div class="pay-grid">
+              ${CONFIG.paymentFlags.instapay !== false ? `
               <label class="pay-radio">
                 <input type="radio" name="pm" value="instapay" ${selectedPayment === 'instapay' ? 'checked' : ''} onchange="setPaymentMethod('instapay')" />
-                <div class="pay-box"><strong>${t('payInsta')}</strong><span>${esc(transferSub)}</span></div>
-              </label>
+                <div class="pay-box"><strong>${t('payInsta')}</strong><span>${esc(instaSub)}</span></div>
+              </label>` : ''}
+              ${CONFIG.paymentFlags.wallet !== false ? `
               <label class="pay-radio">
                 <input type="radio" name="pm" value="wallet" ${selectedPayment === 'wallet' ? 'checked' : ''} onchange="setPaymentMethod('wallet')" />
                 <div class="pay-box"><strong>${t('payWallet')}</strong><span>${esc(transferSub)}</span></div>
-              </label>
+              </label>` : ''}
+              ${CONFIG.paymentFlags.visa !== false ? `
               <label class="pay-radio">
                 <input type="radio" name="pm" value="visa" ${selectedPayment === 'visa' ? 'checked' : ''} onchange="setPaymentMethod('visa')" />
                 <div class="pay-box"><strong>${t('payVisa')}</strong><span>${t('payVisaSub')}</span></div>
-              </label>
+              </label>` : ''}
+              ${CONFIG.paymentFlags.cod !== false ? `
               <label class="pay-radio">
                 <input type="radio" name="pm" value="cod" ${selectedPayment === 'cod' ? 'checked' : ''} onchange="setPaymentMethod('cod')" />
                 <div class="pay-box"><strong>${t('payCod')}</strong><span>${t('payCodSub')}</span></div>
-              </label>
+              </label>` : ''}
             </div>
           </div>
 
@@ -2572,6 +2677,8 @@
       e.preventDefault();
       if (!Array.isArray(bag) || bag.length === 0) return;
 
+      ensureSelectedPaymentAllowed();
+
       const isAr = lang === 'ar';
       const name = document.getElementById('ordName').value.trim();
       const phone = document.getElementById('ordPhone').value.trim();
@@ -2598,10 +2705,10 @@
       }
 
       let payNote = '';
-      if (selectedPayment === 'instapay') payNote = `InstaPay -> ${CONFIG.transferNumber} (${payRef})`;
-      else if (selectedPayment === 'wallet') payNote = `Wallet -> ${CONFIG.transferNumber} (${payRef})`;
-      else if (selectedPayment === 'visa') payNote = 'Card - payment link requested';
-      else payNote = 'Cash on Delivery';
+      if (selectedPayment === 'instapay') payNote = `InstaPay -> ${CONFIG.instapayHandle || CONFIG.transferNumber} (${payRef}) [awaiting_verification]`;
+      else if (selectedPayment === 'wallet') payNote = `Wallet -> ${CONFIG.transferNumber} (${payRef}) [awaiting_verification]`;
+      else if (selectedPayment === 'visa') payNote = 'Card - awaiting gateway verification';
+      else payNote = 'Cash on Delivery (pending)';
 
       const combinedNotes = [notes, payRef ? `Ref: ${payRef}` : ''].filter(Boolean).join(' | ');
       const fallbackSubtotal = bag.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
@@ -2617,6 +2724,7 @@
         addressDetails: addressDetails,
         notes: combinedNotes,
         paymentMethod: selectedPayment,
+        paymentReference: payRef,
         couponCode: null,
         bagItems: itemsSnapshot,
         fallbackSubtotal,
@@ -2638,12 +2746,14 @@
       }
 
       const orderNumber = saved.orderNumber || ('OZMO-' + Date.now().toString(36).slice(-5).toUpperCase());
+      const payStatus = saved.paymentStatus || ((selectedPayment === 'instapay' || selectedPayment === 'wallet') ? 'awaiting_verification' : 'pending');
       const finalTotal = Number(saved.totalAmount ?? fallbackTotal);
       const itemsText = itemsSnapshot.map((i) => `- ${i.title} (${i.ref}) x${i.qty} = ${Number(i.price || 0) * Number(i.qty || 1)} EGP`).join('\n');
 
       const waReceipt = [
         `New Order — OZMO`,
         `Order ID: #${orderNumber}`,
+        `Payment Status: ${payStatus}`,
         `Customer: ${name}`,
         `Phone: ${phone}`,
         `Address: ${governorate} - ${addressDetails}`,
@@ -2658,6 +2768,18 @@
       bag = [];
       updateBagBadge();
 
+      const statusMessageAr = payStatus === 'awaiting_verification'
+        ? `الطلب مسجل بحالة <strong>«في انتظار مراجعة الدفع»</strong>؛ إرسال بيانات التحويل لا يُعد تأكيدًا نهائيًا قبل مراجعة الإدارة.`
+        : (selectedPayment === 'visa'
+          ? `الطلب مسجل بحالة <strong>«في انتظار الدفع»</strong>؛ الدفع بالبطاقة لا يُؤكد إلا بعد التحقق من بوابة الدفع المعتمدة.`
+          : `الطلب مسجل بحالة <strong>«في انتظار الدفع»</strong> لحين التحصيل عند الاستلام.`);
+
+      const statusMessageEn = payStatus === 'awaiting_verification'
+        ? `Recorded as <strong>«Awaiting Payment Verification»</strong>; transfer details are not final confirmation before admin review.`
+        : (selectedPayment === 'visa'
+          ? `Recorded as <strong>«Pending Payment»</strong>; card payment is confirmed only after approved gateway verification.`
+          : `Recorded as <strong>«Pending Payment»</strong> for payment upon delivery.`);
+
       document.getElementById('bagDrawerBody').innerHTML = `
         <div style="background:#ffffff; border:1px solid var(--rolex-green); padding:1.5rem; display:grid; gap:1rem;">
           <span style="display:inline-block; background:var(--rolex-green); color:#fff; font-size:0.75rem; font-weight:600; padding:0.25rem 0.75rem; border-radius:999px; inline-size:fit-content;">
@@ -2666,8 +2788,8 @@
           <h3 class="ltr" style="font-size:1.25rem;">#${esc(orderNumber)}</h3>
           <p style="font-size:0.86rem; color:var(--text-dark-muted);">
             ${isAr
-              ? `شكرًا لك يا <strong>${esc(name)}</strong>. تم تسجيل طلبك واضغط بالأسفل لإرسال الفاتورة وإيصال التحويل إلى واتساب الطلبات (<span class="ltr">${esc(CONFIG.orderPhoneDisplay.replace(/\s+/g, ''))}</span>).`
-              : `Thank you, <strong>${esc(name)}</strong>. Your order is recorded; click below to send your invoice directly to our WhatsApp line (<span class="ltr">${esc(CONFIG.orderPhoneDisplay.replace(/\s+/g, ''))}</span>).`}
+              ? `شكرًا لك يا <strong>${esc(name)}</strong>. ${statusMessageAr} اضغط بالأسفل لإرسال الفاتورة إلى واتساب الطلبات (<span class="ltr">${esc(CONFIG.orderPhoneDisplay.replace(/\s+/g, ''))}</span>).`
+              : `Thank you, <strong>${esc(name)}</strong>. ${statusMessageEn} Click below to send your invoice to WhatsApp (<span class="ltr">${esc(CONFIG.orderPhoneDisplay.replace(/\s+/g, ''))}</span>).`}
           </p>
           <a href="${buildWaLink(waReceipt)}" target="_blank" rel="noopener noreferrer" class="pill-btn-primary" style="inline-size:100%;">
             ${isAr ? `إرسال الفاتورة على واتساب (${esc(CONFIG.orderPhoneDisplay.replace(/\s+/g, ''))})` : `Send Invoice via WhatsApp (${esc(CONFIG.orderPhoneDisplay.replace(/\s+/g, ''))})`}
@@ -2680,16 +2802,6 @@
     };
 
     const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-
-    function saveBag() {
-      try { localStorage.setItem('ozmo_bag', JSON.stringify(bag.map((i) => ({ id: i.id, qty: i.qty })))); } catch (e) {}
-    }
-    function loadBag() {
-      try {
-        const saved = JSON.parse(localStorage.getItem('ozmo_bag') || '[]');
-        bag = saved.map((r) => { const w = findWatchById(r.id); return w && r.qty > 0 ? { ...w, qty: r.qty } : null; }).filter(Boolean);
-      } catch (e) { bag = []; }
-    }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { closeAllDrawers(); closeSpecModal(); closeExchangeModal(); }
