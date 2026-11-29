@@ -55,6 +55,7 @@
       background: var(--accent);
       color: #111;
     }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
     button.secondary { background: #262b36; color: var(--text); }
     button.danger { background: var(--danger); color: #fff; }
     button.small { padding: 6px 10px; margin-top: 0; font-size: 12px; }
@@ -78,7 +79,8 @@
       background: var(--card);
       border-bottom: 1px solid var(--line);
     }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .tabs button { margin-top: 0; }
     .container { max-width: 1200px; margin: 20px auto; padding: 0 16px; }
     .grid-4 {
       display: grid;
@@ -93,6 +95,15 @@
       padding: 16px;
       margin-bottom: 16px;
     }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .card-head button { margin-top: 0; }
     .stat-val { font-size: 24px; font-weight: bold; margin-top: 6px; color: var(--accent); }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; }
     th, td {
@@ -164,7 +175,10 @@
           </div>
         </div>
         <div class="card">
-          <h3>ملخص سريع</h3>
+          <div class="card-head">
+            <h3>ملخص سريع</h3>
+            <button type="button" class="danger small reset-orders-btn">تصفير الطلبات والبيانات</button>
+          </div>
           <p id="statActiveProducts" class="muted">جاري تحميل البيانات...</p>
         </div>
       </div>
@@ -232,7 +246,10 @@
 
       <div id="tab-orders" class="tab-panel hidden">
         <div class="card">
-          <h3>إدارة الطلبات</h3>
+          <div class="card-head">
+            <h3>إدارة الطلبات</h3>
+            <button type="button" class="danger small reset-orders-btn">تصفير كل الطلبات</button>
+          </div>
           <div style="overflow-x:auto;">
             <table>
               <thead>
@@ -254,7 +271,10 @@
 
       <div id="tab-customers" class="tab-panel hidden">
         <div class="card">
-          <h3>قائمة العملاء</h3>
+          <div class="card-head">
+            <h3>قائمة العملاء</h3>
+            <button type="button" class="danger small reset-orders-btn">تصفير سجل العملاء</button>
+          </div>
           <div style="overflow-x:auto;">
             <table>
               <thead>
@@ -300,6 +320,6 @@
     </main>
   </section>
 
-  <script src="admin.js?v=8"></script>
+  <script src="admin.js?v=9"></script>
 </body>
 </html>
