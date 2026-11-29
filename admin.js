@@ -10,6 +10,7 @@
 
   let settingsRowId = null;
   let allProducts = [];
+  let isResettingOrders = false;
 
   const $ = (id) => document.getElementById(id);
 
@@ -132,6 +133,53 @@
         panel.classList.toggle('hidden', panel.id !== 'tab-' + target);
       });
     });
+  });
+
+  async function resetAllOrdersAndData() {
+    if (isResettingOrders) return;
+
+    const ok = confirm(
+      'تأكيد التصفير: سيتم حذف جميع الطلبات وأصنافها وتصفير إحصائيات المبيعات والعملاء إلى 0، ولن يتم حذف الساعات أو إعدادات المتجر. هل تريد المتابعة؟'
+    );
+    if (!ok) return;
+
+    isResettingOrders = true;
+    const resetButtons = Array.from(document.querySelectorAll('.reset-orders-btn'));
+    const previousLabels = resetButtons.map((b) => b.textContent);
+
+    resetButtons.forEach((b) => {
+      b.disabled = true;
+      b.textContent = 'جاري التصفير...';
+    });
+
+    try {
+      const { error: itemsErr } = await db.from('order_items').delete().not('id', 'is', null);
+      if (itemsErr) {
+        showNotice('فشل حذف أصناف الطلبات: ' + itemsErr.message, true);
+        return;
+      }
+
+      const { error: ordersErr } = await db.from('orders').delete().not('id', 'is', null);
+      if (ordersErr) {
+        showNotice('فشل حذف الطلبات: ' + ordersErr.message, true);
+        return;
+      }
+
+      await loadOrdersAndCustomers();
+      showNotice('تم تصفير الطلبات وإرجاع أرقام لوحة التحكم إلى الصفر بنجاح.', false);
+    } catch (err) {
+      showNotice('حدث خطأ أثناء التصفير: ' + (err.message || err), true);
+    } finally {
+      resetButtons.forEach((b, idx) => {
+        b.disabled = false;
+        b.textContent = previousLabels[idx];
+      });
+      isResettingOrders = false;
+    }
+  }
+
+  document.querySelectorAll('.reset-orders-btn').forEach((btn) => {
+    btn.addEventListener('click', resetAllOrdersAndData);
   });
 
   async function loadSettings() {
