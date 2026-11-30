@@ -1,0 +1,2916 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OZMO — Luxury Rolex Timepieces</title>
+  <meta name="description" content="OZMO — مجموعة مختارة من ساعات Rolex بتقفيل استثنائي مع معاينة كاملة قبل الاستلام وطلب مباشر عبر واتساب." />
+  <meta name="theme-color" content="#060807" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OZMO" />
+  <meta property="og:title" content="OZMO — Luxury Rolex Timepieces" />
+  <meta property="og:description" content="ساعات Rolex مختارة بتقفيل استثنائي • معاينة كاملة قبل الاستلام • شحن مؤمّن لجميع المحافظات." />
+  <meta property="og:url" content="https://mahmoudabokhashmmm-svg.github.io/OZMO/" />
+  <meta property="og:image" content="https://mahmoudabokhashmmm-svg.github.io/OZMO/m127334-0001_v01-portrait.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OZMO — Luxury Rolex Timepieces" />
+  <meta name="twitter:description" content="ساعات Rolex مختارة بتقفيل استثنائي • معاينة كاملة قبل الاستلام." />
+  <meta name="twitter:image" content="https://mahmoudabokhashmmm-svg.github.io/OZMO/m127334-0001_v01-portrait.jpeg" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060807'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23C9A75C' stroke-width='4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <style>
+    :root {
+      --bg-obsidian: #060807;
+      --bg-deep: #0b0f0d;
+      --bg-ivory: #f6f5f0;
+      --bg-sand: #ece9e0;
+      --rolex-green: #006039;
+      --rolex-green-dark: #00472a;
+      --champagne: #a37e2c;
+      --champagne-light: #c9a75c;
+      --text-light: #f5f4ef;
+      --text-light-muted: rgba(245, 244, 239, 0.72);
+      --text-dark: #111613;
+      --text-dark-muted: #5a635e;
+      --border-light: rgba(245, 244, 239, 0.14);
+      --border-light-strong: rgba(245, 244, 239, 0.32);
+      --border-dark: rgba(17, 22, 19, 0.12);
+      --border-dark-strong: rgba(17, 22, 19, 0.25);
+
+      --font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-light);
+      font-family: var(--font-ar);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[lang="en"] {
+      font-family: var(--font-sans);
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-light);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    img { display: block; max-inline-size: 100%; }
+
+    :focus-visible {
+      outline: 2px solid var(--champagne-light);
+      outline-offset: 2px;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: var(--font-sans);
+    }
+
+    .container {
+      inline-size: 100%;
+      max-inline-size: 1320px;
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+    }
+
+    .announcement-bar {
+      background-color: #030404;
+      color: var(--text-light-muted);
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      border-block-end: 1px solid var(--border-light);
+      text-align: center;
+      padding-block: 0.55rem;
+      padding-inline: 1rem;
+    }
+
+    .announcement-bar span {
+      color: var(--champagne-light);
+      font-weight: 600;
+    }
+
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 90;
+      background-color: rgba(6, 8, 7, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-block-end: 1px solid var(--border-light);
+      transition: background-color 0.3s ease;
+    }
+
+    .header-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      block-size: 84px;
+    }
+
+    .header-start { display: flex; align-items: center; gap: 0.5rem; }
+    .header-end { display: flex; align-items: center; justify-content: flex-end; gap: 0.45rem; }
+
+    .hdr-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-inline-size: 42px;
+      block-size: 42px;
+      padding-inline: 0.5rem;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hdr-btn:hover { color: var(--champagne-light); }
+    .menu-label { font-size: 0.82rem; font-weight: 500; }
+
+    .lang-pill {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding-inline: 0.75rem;
+      block-size: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light-strong);
+      background: transparent;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .lang-pill:hover { border-color: var(--champagne-light); color: var(--champagne-light); }
+
+    .bag-count {
+      position: absolute;
+      inset-block-start: 5px;
+      inset-inline-end: 3px;
+      min-inline-size: 17px;
+      block-size: 17px;
+      padding-inline: 4px;
+      border-radius: 999px;
+      background-color: var(--rolex-green);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      justify-self: center;
+      gap: 0.24rem;
+    }
+
+    .brand-emblem { display: block; inline-size: 76px; block-size: 38px; }
+
+    .brand-word {
+      display: block;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0.36em;
+      padding-left: 0.36em;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .search-bar-wrap {
+      display: none;
+      background-color: #0b0e0d;
+      border-block-end: 1px solid var(--border-light);
+      padding-block: 1rem;
+    }
+
+    .search-bar-wrap.open { display: block; }
+
+    .search-field-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-block-end: 1px solid var(--border-light-strong);
+      padding-block-end: 0.5rem;
+    }
+
+    .search-field-row input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      font-size: 0.98rem;
+      color: #ffffff;
+      outline: none;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      z-index: 200;
+    }
+
+    .drawer-backdrop.open { display: block; }
+
+    .nav-drawer {
+      position: fixed;
+      inset-block: 0;
+      inset-inline-start: 0;
+      inline-size: min(100vw, 440px);
+      max-inline-size: 100vw;
+      background-color: var(--bg-ivory);
+      color: var(--text-dark);
+      z-index: 210;
+      display: flex;
+      flex-direction: column;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.35s var(--ease), visibility 0.35s ease;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    html[dir="rtl"] .nav-drawer { transform: translateX(100%); }
+    html[dir="ltr"] .nav-drawer { transform: translateX(-100%); }
+    .nav-drawer.open {
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(0) !important;
+    }
+
+    .nav-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      block-size: 70px;
+      padding-inline: 1.5rem;
+      border-block-end: 1px solid var(--border-dark);
+    }
+
+    .nav-drawer-brand {
+      direction: ltr;
+      font-family: var(--font-sans);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      padding-left: 0.34em;
+      color: var(--text-dark);
+    }
+
+    .nav-drawer-close {
+      inline-size: 38px;
+      block-size: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    .nav-drawer-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .mega-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+    .mega-col-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      margin-block-end: 1.1rem;
+    }
+
+    .mega-list { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
+
+    .mega-list button,
+    .mega-list a {
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: start;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text-dark-muted);
+      cursor: pointer;
+      transition: color 0.2s ease, transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .mega-list button:hover,
+    .mega-list a:hover { color: var(--rolex-green); }
+
+    .tag-new {
+      font-family: var(--font-sans);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--rolex-green);
+      text-transform: uppercase;
+    }
+
+    .drawer-utility-grid {
+      padding-block-start: 1.5rem;
+      border-block-start: 1px solid var(--border-dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem 1.5rem;
+    }
+
+    .drawer-utility-grid a,
+    .drawer-utility-grid button {
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: start;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .drawer-utility-grid a:hover,
+    .drawer-utility-grid button:hover { color: var(--rolex-green); }
+
+    .nav-drawer-footer {
+      padding: 1rem 1.5rem;
+      border-block-start: 1px solid var(--border-dark);
+      background-color: var(--bg-sand);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--text-dark);
+    }
+
+    .drawer-lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: transparent;
+      border: 1px solid var(--border-dark-strong);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-dark);
+    }
+
+    .hero-rolex {
+      position: relative;
+      min-block-size: clamp(600px, 86vh, 860px);
+      background-color: #04131a;
+      background-image:
+        linear-gradient(180deg, rgba(4, 15, 20, 0.35) 0%, rgba(4, 15, 20, 0.15) 45%, rgba(6, 8, 7, 0.94) 100%),
+        url('m136660-0005_1170x2532.jpg');
+      background-size: cover;
+      background-position: center 22%;
+      background-repeat: no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-block: clamp(3rem, 6vw, 5rem);
+      border-block-end: 1px solid var(--border-light);
+    }
+
+    .hero-rolex-content {
+      max-inline-size: 680px;
+      margin-inline: auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-headline {
+      font-size: clamp(2.4rem, 5vw, 4.25rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-block-end: 1rem;
+    }
+
+    html[lang="en"] .hero-headline {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.98rem, 1.2vw, 1.1rem);
+      font-weight: 300;
+      color: rgba(245, 244, 239, 0.86);
+      max-inline-size: 52ch;
+      margin-block-end: 2rem;
+    }
+
+    .hero-pills { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.9rem; }
+
+    .pill-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding-block: 0.85rem;
+      padding-inline: 2rem;
+      border-radius: 999px;
+      background-color: var(--rolex-green);
+      border: 1px solid var(--rolex-green);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .pill-btn-primary:hover:not(:disabled) { background-color: var(--rolex-green-dark); transform: translateY(-1px); }
+    .pill-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .pill-btn-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding-block: 0.85rem;
+      padding-inline: 1.85rem;
+      border-radius: 999px;
+      background-color: rgba(6, 8, 7, 0.45);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .pill-btn-glass:hover { border-color: #ffffff; background-color: rgba(255, 255, 255, 0.12); }
+
+    .editorial-band {
+      background-color: var(--bg-ivory);
+      color: var(--text-dark);
+      padding-block: clamp(4rem, 7vw, 6rem);
+      border-block-end: 1px solid var(--border-dark);
+    }
+
+    .editorial-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: center;
+    }
+
+    .editorial-kicker {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rolex-green);
+      margin-block-end: 0.75rem;
+    }
+
+    .editorial-title {
+      font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--text-dark);
+      margin-block-end: 1.1rem;
+    }
+
+    html[lang="en"] .editorial-title { font-family: var(--font-serif); font-weight: 600; }
+
+    .editorial-text {
+      font-size: 0.98rem;
+      color: var(--text-dark-muted);
+      line-height: 1.8;
+      margin-block-end: 1.75rem;
+    }
+
+    .editorial-visual {
+      background-color: #0b1926;
+      aspect-ratio: 3 / 4;
+      max-block-size: 560px;
+      inline-size: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .editorial-visual img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      object-position: center 32%;
+    }
+
+    .catalogue-section {
+      background-color: var(--bg-obsidian);
+      padding-block: clamp(4.5rem, 8vw, 7rem);
+      border-block-end: 1px solid var(--border-light);
+    }
+
+    .catalogue-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-block-end: 2.5rem;
+    }
+
+    .catalogue-title {
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    html[lang="en"] .catalogue-title { font-family: var(--font-serif); font-weight: 600; }
+
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: 3rem; }
+
+    .f-pill {
+      padding-block: 0.55rem;
+      padding-inline: 1.15rem;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid var(--border-light-strong);
+      color: var(--text-light-muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .f-pill:hover { border-color: #ffffff; color: #ffffff; }
+    .f-pill.active { background-color: var(--rolex-green); border-color: var(--rolex-green); color: #ffffff; }
+
+    .watches-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.5rem 1.75rem;
+    }
+
+    .watch-piece {
+      display: flex;
+      flex-direction: column;
+      border-block-end: 1px solid var(--border-light);
+      padding-block-end: 1.5rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .watch-piece:hover { border-color: var(--champagne-light); }
+
+    .piece-stage {
+      position: relative;
+      background-color: var(--bg-obsidian);
+      aspect-ratio: 4 / 4.5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      margin-block-end: 1.25rem;
+    }
+
+    .piece-stage img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.7s var(--ease);
+    }
+
+    .watch-piece:hover .piece-stage img { transform: scale(1.05); }
+
+    .piece-tag {
+      position: absolute;
+      inset-block-start: 0.9rem;
+      inset-inline-start: 0.9rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--champagne-light);
+      background-color: rgba(6, 8, 7, 0.78);
+      border: 1px solid var(--border-light);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      z-index: 2;
+    }
+
+    .piece-tag.soldout {
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.45);
+      background-color: rgba(60, 12, 12, 0.88);
+    }
+
+    .piece-meta { display: flex; flex-direction: column; gap: 0.35rem; }
+
+    .piece-ref {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--champagne-light);
+      direction: ltr;
+      text-align: start;
+    }
+
+    .piece-name {
+      font-family: var(--font-sans);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: #ffffff;
+      direction: ltr;
+      text-align: start;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .piece-name:hover { color: var(--champagne-light); }
+
+    .piece-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-light-muted);
+      line-height: 1.55;
+      margin-block-end: 0.65rem;
+    }
+
+    .piece-bottom {
+      margin-block-start: auto;
+      padding-block-start: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .piece-price { font-size: 1.08rem; font-weight: 700; color: #ffffff; }
+    .piece-btns { display: inline-flex; align-items: center; gap: 0.5rem; }
+
+    .btn-add-pill {
+      padding-block: 0.52rem;
+      padding-inline: 1.1rem;
+      border-radius: 999px;
+      background-color: var(--rolex-green);
+      border: 1px solid var(--rolex-green);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-add-pill:hover { background-color: var(--rolex-green-dark); }
+    .btn-add-pill:disabled {
+      background-color: #272d2a;
+      border-color: #37403c;
+      color: rgba(255, 255, 255, 0.5);
+      cursor: not-allowed;
+    }
+
+    .btn-wa-pill {
+      padding-block: 0.52rem;
+      padding-inline: 0.9rem;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid var(--border-light-strong);
+      color: var(--text-light);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-wa-pill:hover { border-color: var(--champagne-light); color: var(--champagne-light); }
+
+    .concierge-section {
+      background-color: var(--bg-ivory);
+      color: var(--text-dark);
+      padding-block: clamp(4rem, 7vw, 6rem);
+      border-block-end: 1px solid var(--border-dark);
+    }
+
+    .concierge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .number-list { display: flex; flex-direction: column; border-block-start: 1px solid var(--border-dark); }
+
+    .number-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 1.35rem;
+      border-block-end: 1px solid var(--border-dark);
+    }
+
+    .number-info span { display: block; font-size: 0.82rem; color: var(--text-dark-muted); margin-block-end: 0.2rem; }
+    .number-info strong {
+      font-family: var(--font-sans);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--rolex-green);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .copy-pill-dark {
+      padding-block: 0.5rem;
+      padding-inline: 1.15rem;
+      border-radius: 999px;
+      background-color: var(--text-dark);
+      color: #ffffff;
+      border: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .copy-pill-dark:hover { background-color: var(--rolex-green); }
+
+    .faq-section {
+      background-color: var(--bg-deep);
+      color: var(--text-light);
+      padding-block: clamp(4rem, 7vw, 6rem);
+      border-block-end: 1px solid var(--border-light);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-block: 2rem 3rem;
+    }
+
+    .trust-card {
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-light);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .trust-card strong {
+      font-size: 1rem;
+      color: var(--champagne-light);
+    }
+
+    .trust-card p {
+      font-size: 0.86rem;
+      color: var(--text-light-muted);
+      line-height: 1.65;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 0.85rem;
+      max-inline-size: 900px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border-light);
+      background-color: rgba(255, 255, 255, 0.02);
+      padding: 1.05rem 1.25rem;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: #ffffff;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item p {
+      margin-block-start: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--text-light-muted);
+      line-height: 1.7;
+      border-block-start: 1px solid var(--border-light);
+      padding-block-start: 0.75rem;
+    }
+
+    .modal-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background-color: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-wrap.open { display: flex; }
+
+    .spec-modal {
+      background-color: #0b0e0d;
+      border: 1px solid var(--border-light-strong);
+      inline-size: min(100%, 880px);
+      max-block-size: 90vh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      position: relative;
+    }
+
+    .exchange-modal {
+      background-color: var(--bg-ivory);
+      color: var(--text-dark);
+      border: 1px solid var(--border-dark-strong);
+      inline-size: min(100%, 540px);
+      max-block-size: 92vh;
+      overflow-y: auto;
+      padding: clamp(1.5rem, 4vw, 2.25rem);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .spec-close {
+      position: absolute;
+      inset-block-start: 1rem;
+      inset-inline-end: 1rem;
+      z-index: 5;
+      inline-size: 38px;
+      block-size: 38px;
+      border-radius: 999px;
+      background-color: rgba(6, 8, 7, 0.85);
+      border: 1px solid var(--border-light-strong);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .exchange-close {
+      position: absolute;
+      inset-block-start: 1.1rem;
+      inset-inline-end: 1.1rem;
+      inline-size: 36px;
+      block-size: 36px;
+      border-radius: 999px;
+      background-color: transparent;
+      border: 1px solid var(--border-dark-strong);
+      color: var(--text-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .policy-rule-card {
+      background-color: #ffffff;
+      border-inline-start: 3px solid var(--rolex-green);
+      border-block: 1px solid var(--border-dark);
+      border-inline-end: 1px solid var(--border-dark);
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .policy-rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text-dark);
+    }
+
+    .policy-rule-item svg { flex-shrink: 0; margin-block-start: 0.2rem; color: var(--rolex-green); }
+
+    .policy-duration-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: rgba(0, 96, 57, 0.08);
+      border: 1px solid rgba(0, 96, 57, 0.25);
+      color: var(--rolex-green);
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 0.55rem 0.85rem;
+    }
+
+    .spec-media {
+      background-color: var(--bg-obsidian);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      min-block-size: 360px;
+      overflow: hidden;
+    }
+
+    .spec-media img { inline-size: 100%; block-size: 100%; max-block-size: 440px; object-fit: cover; object-position: center; }
+
+    .spec-details {
+      padding: 2.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .spec-table { border-block-start: 1px solid var(--border-light); display: grid; }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      padding-block: 0.65rem;
+      border-block-end: 1px solid var(--border-light);
+      font-size: 0.84rem;
+    }
+
+    .spec-row span:first-child { color: var(--text-light-muted); }
+    .spec-row span:last-child { color: #ffffff; font-weight: 500; }
+
+    .bag-drawer {
+      position: fixed;
+      inset-block: 0;
+      inset-inline-end: 0;
+      inline-size: min(100vw, 480px);
+      max-inline-size: 100vw;
+      background-color: var(--bg-ivory);
+      color: var(--text-dark);
+      z-index: 215;
+      display: flex;
+      flex-direction: column;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateX(100%);
+      transition: transform 0.35s var(--ease), visibility 0.35s ease;
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
+    }
+
+    html[dir="ltr"] .bag-drawer { transform: translateX(100%); }
+    html[dir="rtl"] .bag-drawer { transform: translateX(-100%); }
+    .bag-drawer.open {
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(0) !important;
+    }
+
+    .bag-head {
+      padding: 1.25rem 1.5rem;
+      background-color: var(--bg-obsidian);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .bag-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .bag-item {
+      display: grid;
+      grid-template-columns: 72px 1fr auto;
+      gap: 0.9rem;
+      align-items: center;
+      padding-block-end: 1rem;
+      border-block-end: 1px solid var(--border-dark);
+    }
+
+    .bag-item img { inline-size: 72px; block-size: 72px; object-fit: cover; object-position: center; background-color: var(--bg-obsidian); }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-block-start: 0.4rem;
+      border: 1px solid var(--border-dark-strong);
+      border-radius: 999px;
+      padding-inline: 0.35rem;
+    }
+
+    .qty-box button { inline-size: 24px; block-size: 24px; background: transparent; border: none; cursor: pointer; font-weight: 700; }
+
+    .checkout-group-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      padding-block-end: 0.45rem;
+      border-block-end: 1px solid var(--border-dark);
+      margin-block-end: 0.85rem;
+    }
+
+    .field-grid { display: grid; gap: 0.85rem; }
+    .field-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .field { display: flex; flex-direction: column; gap: 0.3rem; }
+    .field label { font-size: 0.78rem; font-weight: 600; color: var(--text-dark-muted); }
+
+    .field input,
+    .field select,
+    .field textarea {
+      background-color: #ffffff;
+      border: 1px solid var(--border-dark-strong);
+      padding: 0.65rem 0.8rem;
+      font-size: 0.88rem;
+      color: var(--text-dark);
+    }
+
+    .field textarea { resize: vertical; min-block-size: 92px; line-height: 1.6; }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.82rem;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      margin-block-start: 0.22rem;
+      accent-color: var(--rolex-green);
+      inline-size: 16px;
+      block-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+    .pay-radio { position: relative; cursor: pointer; }
+    .pay-radio input { position: absolute; opacity: 0; }
+
+    .pay-box {
+      padding: 0.75rem;
+      background-color: #ffffff;
+      border: 1px solid var(--border-dark-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      transition: all 0.2s ease;
+    }
+
+    .pay-radio input:checked + .pay-box {
+      border-color: var(--rolex-green);
+      background-color: rgba(0, 96, 57, 0.06);
+      box-shadow: inset 0 0 0 1px var(--rolex-green);
+    }
+
+    .pay-box strong { font-size: 0.84rem; color: var(--text-dark); }
+    .pay-box span { font-size: 0.72rem; color: var(--text-dark-muted); }
+
+    .transfer-notice {
+      background-color: var(--bg-sand);
+      border: 1px solid var(--border-dark-strong);
+      padding: 0.95rem;
+      display: grid;
+      gap: 0.7rem;
+      font-size: 0.83rem;
+    }
+
+    .copy-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #ffffff;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border-dark);
+    }
+
+    .summary-box {
+      background-color: #ffffff;
+      border: 1px solid var(--border-dark);
+      padding: 0.95rem;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+    }
+
+    .summary-line { display: flex; justify-content: space-between; color: var(--text-dark-muted); }
+    .summary-line.total {
+      padding-block-start: 0.5rem;
+      border-block-start: 1px solid var(--border-dark);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--rolex-green);
+    }
+
+    .order-alert {
+      padding: 0.75rem 0.85rem;
+      font-size: 0.82rem;
+      border-radius: 6px;
+      background-color: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .site-footer {
+      background-color: #030404;
+      color: var(--text-light-muted);
+      padding-block: 3rem;
+      font-size: 0.82rem;
+    }
+
+    .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+
+    @media (max-width: 1024px) {
+      .watches-gallery, .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .editorial-split, .concierge-grid, .spec-modal { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .watches-gallery, .pay-grid, .field-2col, .trust-grid { grid-template-columns: 1fr; }
+      .menu-label { display: none; }
+      .piece-bottom { flex-direction: column; align-items: stretch; }
+      .piece-btns { inline-size: 100%; }
+      .piece-btns .btn-add-pill { flex: 1; padding-block: .75rem; }
+      .btn-wa-pill { padding-block: .75rem; }
+      .header-inner { block-size: 72px; }
+    }
+
+    .skip-link{position:absolute;inset-block-start:-100px;inset-inline-start:1rem;z-index:300;background:var(--champagne-light);color:#111;padding:.6rem 1rem;border-radius:999px;font-weight:600}
+    .skip-link:focus{inset-block-start:.75rem}
+
+    /* OZMO premium visual refinement — presentation only */
+    :root {
+      --bg-obsidian: #070b12;
+      --bg-deep: #0b1422;
+      --rolex-green: #173f59;
+      --rolex-green-dark: #102f45;
+      --champagne: #b99a62;
+      --champagne-light: #ddc18a;
+      --border-light: rgba(221, 193, 138, .18);
+    }
+    .announcement-bar { background: #050a12; color: #c5cbd4; letter-spacing: .02em; }
+    .site-header { background: rgba(5, 10, 18, .9); border-color: rgba(221,193,138,.2); }
+    .brand-word { letter-spacing: .42em; }
+    .hero-rolex {
+      min-block-size: clamp(620px, 88vh, 900px);
+      background-color: #071b31;
+      background-image:
+        linear-gradient(180deg, rgba(4, 15, 20, 0.35) 0%, rgba(4, 15, 20, 0.15) 45%, rgba(6, 8, 7, 0.94) 100%),
+        url('m136660-0005_1170x2532.jpg');
+      background-position: center, center 24%;
+      background-size: cover;
+    }
+    .hero-rolex-content { max-inline-size: 760px; padding: 2rem; }
+    .hero-headline { text-shadow: 0 8px 34px rgba(0,0,0,.45); letter-spacing: -.035em; }
+    .hero-sub { color: rgba(246,248,251,.88); max-inline-size: 48ch; }
+    .pill-btn-primary, .btn-add-pill { background: #b99a62; border-color: #b99a62; color: #07101a; }
+    .pill-btn-primary:hover:not(:disabled), .btn-add-pill:hover { background: #ddc18a; border-color: #ddc18a; }
+    .pill-btn-glass { border-color: rgba(221,193,138,.65); background: rgba(7,16,28,.42); }
+    .editorial-band, .concierge-section { background: #f4f2ec; }
+    .editorial-kicker { color: #315a75; }
+    .editorial-visual { background: #0a1d31; box-shadow: 0 24px 60px rgba(7,17,29,.16); }
+    .catalogue-section { background: #080e18; }
+    .catalogue-top { margin-block-end: 2.8rem; }
+    .catalogue-title { letter-spacing: -.025em; }
+    .watches-gallery { gap: 3rem 1.65rem; }
+    .watch-piece { border: 1px solid rgba(221,193,138,.13); padding: .75rem .75rem 1.15rem; background: linear-gradient(160deg, rgba(255,255,255,.035), rgba(255,255,255,0)); transition: transform .35s var(--ease), border-color .35s ease, background .35s ease; }
+    .watch-piece:hover { transform: translateY(-5px); border-color: rgba(221,193,138,.48); background: rgba(255,255,255,.035); }
+    .piece-stage { background: radial-gradient(ellipse at 50% 45%, #1a2c40 0%, #0a111d 68%, #080e18 100%); aspect-ratio: 4 / 4.65; }
+    .piece-stage img { object-fit: contain; padding: 1.1rem; }
+    .piece-name { font-size: 1.04rem; }
+    .piece-price { color: #e4c991; }
+    .f-pill.active { background: #b99a62; border-color: #b99a62; color: #07101a; }
+    .site-footer { background: #040810; border-block-start: 1px solid rgba(221,193,138,.2); }
+    @media (max-width: 600px) {
+      .hero-rolex { min-block-size: 690px; background-position: center, center, 54% center; }
+      .hero-rolex-content { padding: 1rem 1.25rem; }
+      .watches-gallery { gap: 1.25rem; }
+      .watch-piece { padding: .55rem .55rem .9rem; }
+      .piece-stage img { padding: .45rem; }
+    }
+  </style>
+
+  <style id="ozmo-figma-phase1">
+    :root {
+      --bg-obsidian:#080909;
+      --bg-deep:#101211;
+      --bg-ivory:#f3f1eb;
+      --bg-sand:#e9e5dc;
+      --champagne:#b89a61;
+      --champagne-light:#d6bd88;
+      --text-light:#f6f4ee;
+      --text-light-muted:rgba(246,244,238,.68);
+      --text-dark:#171916;
+      --border-light:rgba(255,255,255,.12);
+      --ease:cubic-bezier(.2,.8,.2,1);
+    }
+
+    html { scroll-padding-top:92px; }
+    body { background:var(--bg-obsidian); }
+    .container { max-width:1360px; padding-inline:clamp(20px,5vw,76px); }
+
+    .announcement-bar {
+      min-height:36px; display:flex; align-items:center; justify-content:center;
+      background:#050606; color:rgba(245,244,239,.72);
+      border-bottom:1px solid rgba(214,189,136,.14);
+      font-size:.76rem; letter-spacing:.025em;
+    }
+    .announcement-bar span { color:var(--champagne-light); }
+
+    .site-header {
+      background:rgba(8,9,9,.88); border-bottom:1px solid rgba(214,189,136,.16);
+      box-shadow:0 12px 34px rgba(0,0,0,.12);
+    }
+    .header-inner { min-height:82px; }
+    .hdr-btn { border-radius:50%; transition:background .25s var(--ease),color .25s var(--ease),transform .25s var(--ease); }
+    .hdr-btn:hover { background:rgba(214,189,136,.08); transform:translateY(-1px); }
+    .brand-mark { gap:7px; }
+    .brand-emblem { width:86px; height:43px; }
+    .brand-word { font-size:1.04rem; letter-spacing:.48em; font-weight:500; }
+    .lang-pill { min-width:48px; height:35px; border-color:rgba(255,255,255,.24); }
+    .bag-count { background:#b89a61; color:#111; font-weight:700; }
+
+    .hero-rolex {
+      isolation:isolate; position:relative; overflow:hidden;
+      min-height:clamp(690px,88svh,940px);
+      display:flex; justify-content:flex-end; align-items:center;
+      padding-block:clamp(72px,9vw,120px) clamp(58px,7vw,92px);
+      background-color:#0a0c0d;
+      background-image:url('m136660-0005_1170x2532.jpg');
+      background-size:cover; background-position:center 22%; background-repeat:no-repeat;
+      border-bottom:1px solid rgba(214,189,136,.15);
+    }
+    .hero-rolex::before {
+      content:""; position:absolute; z-index:-1; inset:0;
+      background:linear-gradient(180deg,rgba(0,0,0,.02) 0%,rgba(0,0,0,0) 38%,rgba(4,5,5,.26) 61%,rgba(5,6,6,.94) 100%);
+      pointer-events:none;
+    }
+    .hero-rolex-content {
+      max-width:760px; padding:0 clamp(18px,3vw,38px);
+      text-align:center; gap:0;
+    }
+    .hero-headline {
+      max-width:14ch; margin-inline:auto; margin-bottom:18px;
+      font-size:clamp(2.65rem,6vw,5.1rem); line-height:1.16;
+      letter-spacing:-.045em; text-wrap:balance;
+      text-shadow:0 5px 28px rgba(0,0,0,.48);
+    }
+    .hero-sub {
+      max-width:48ch; margin-bottom:30px; font-size:clamp(1rem,1.35vw,1.18rem);
+      line-height:1.95; color:rgba(250,249,245,.88);
+      text-shadow:0 2px 18px rgba(0,0,0,.65);
+    }
+    .hero-pills { gap:12px; }
+    .pill-btn-primary,.pill-btn-glass {
+      min-height:54px; padding:14px 30px; border-radius:999px;
+      font-size:.92rem; letter-spacing:0; transition:transform .28s var(--ease),background .28s,border-color .28s,box-shadow .28s;
+    }
+    .pill-btn-primary {
+      background:linear-gradient(135deg,#d4bb87,#b5965d); border:1px solid #d4bb87;
+      color:#17150f; box-shadow:0 12px 32px rgba(0,0,0,.2);
+    }
+    .pill-btn-primary:hover { transform:translateY(-3px); box-shadow:0 16px 36px rgba(0,0,0,.28); }
+    .pill-btn-glass {
+      border:1px solid rgba(230,214,181,.62); background:rgba(9,11,11,.38);
+      color:#f8f5ed; backdrop-filter:blur(10px);
+    }
+    .pill-btn-glass:hover { background:rgba(214,189,136,.12); border-color:#d6bd88; transform:translateY(-3px); }
+
+    .editorial-band { padding-block:clamp(76px,9vw,130px); background:#f1efe9; color:#171916; }
+    .editorial-split { gap:clamp(42px,7vw,100px); align-items:center; }
+    .editorial-kicker { display:inline-flex; align-items:center; gap:12px; font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:#8b7041; }
+    .editorial-kicker::before { content:""; width:28px; height:1px; background:currentColor; }
+    .editorial-title { max-width:13ch; margin-block:16px 20px; font-size:clamp(2rem,4.1vw,3.6rem); line-height:1.22; letter-spacing:-.04em; }
+    .editorial-text { max-width:52ch; color:#62665f; line-height:2; font-size:1rem; margin-bottom:28px; }
+    .editorial-visual { border-radius:4px; overflow:hidden; background:radial-gradient(ellipse at center,#fff 0%,#e6e4df 78%); box-shadow:0 28px 70px rgba(20,20,18,.13); }
+    .editorial-visual img { width:100%; max-height:620px; object-fit:contain; transition:transform .8s var(--ease); }
+    .editorial-visual:hover img { transform:scale(1.035); }
+    .editorial-band .pill-btn-primary { background:#171916; border-color:#171916; color:#f5f1e8; box-shadow:none; }
+    .editorial-band .copy-pill-dark { border-radius:999px; }
+
+    .catalogue-section { padding-block:clamp(76px,9vw,124px); background:#090b0a; }
+    .catalogue-top { display:flex; align-items:end; justify-content:space-between; gap:30px; margin-bottom:36px; }
+    .catalogue-title { margin-top:12px; font-size:clamp(2.1rem,4vw,3.5rem); line-height:1.2; letter-spacing:-.04em; }
+    .catalogue-top p { line-height:1.9; color:rgba(246,244,238,.62)!important; }
+    .filter-pills { gap:9px; margin-bottom:30px; }
+    .f-pill { border-radius:999px; padding:9px 18px; border:1px solid rgba(255,255,255,.16); background:transparent; transition:all .25s var(--ease); }
+    .f-pill:hover { border-color:var(--champagne-light); color:var(--champagne-light); }
+    .f-pill.active { background:var(--champagne); border-color:var(--champagne); color:#14130f; }
+    .watches-gallery { gap:28px 20px; }
+    .watch-piece {
+      padding:10px 10px 20px; border:1px solid rgba(255,255,255,.09);
+      border-radius:4px; background:linear-gradient(155deg,rgba(255,255,255,.045),rgba(255,255,255,.008));
+      transition:transform .35s var(--ease),border-color .35s,background .35s;
+    }
+    .watch-piece:hover { transform:translateY(-7px); border-color:rgba(214,189,136,.42); background:rgba(255,255,255,.045); }
+    .piece-stage { border-radius:2px; aspect-ratio:4/4.7; background:radial-gradient(ellipse at 50% 42%,#333631 0%,#171a17 57%,#0d0f0e 100%); }
+    .piece-stage img { object-fit:contain; padding:18px; transition:transform .6s var(--ease); }
+    .watch-piece:hover .piece-stage img { transform:scale(1.045); }
+    .piece-name { font-size:1.02rem; line-height:1.5; }
+    .piece-price { color:#d8bd88; font-weight:700; }
+    .piece-ref,.piece-meta { color:rgba(246,244,238,.55); }
+    .btn-add-pill { border-radius:999px; }
+    .site-footer { padding-block:55px 30px; background:#050606; }
+
+    @media (min-width:1000px) {
+      .hero-rolex { background-position:center 20%; }
+      .hero-rolex-content { margin-inline-start:auto; margin-inline-end:5vw; }
+      .editorial-split { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); }
+    }
+    @media (max-width:760px) {
+      .announcement-bar { font-size:.68rem; padding-inline:12px; }
+      .header-inner { min-height:70px; }
+      .brand-emblem { width:76px; }
+      .brand-word { font-size:.92rem; letter-spacing:.4em; }
+      .hero-rolex {
+        min-height:820px; min-height:86svh; justify-content:flex-end;
+        padding-block:0 48px; background-size:auto 100%; background-position:center 12%;
+      }
+      .hero-rolex::before {
+        background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.02) 38%,rgba(4,5,5,.42) 57%,rgba(5,6,6,.96) 100%);
+      }
+      .hero-rolex-content { padding-inline:18px; }
+      .hero-headline { font-size:clamp(2.45rem,10vw,3.4rem); margin-bottom:14px; }
+      .hero-sub { font-size:.98rem; line-height:1.9; margin-bottom:23px; }
+      .hero-pills { width:100%; flex-direction:column; gap:10px; }
+      .hero-pills a { width:min(100%,340px); min-height:52px; }
+      .editorial-band { padding-block:64px; }
+      .editorial-split { display:grid; grid-template-columns:1fr; gap:34px; }
+      .editorial-title { max-width:16ch; }
+      .editorial-visual { order:-1; }
+      .editorial-visual img { max-height:460px; }
+      .catalogue-section { padding-block:64px; }
+      .catalogue-top { display:block; margin-bottom:25px; }
+      .catalogue-top p { margin-top:14px; }
+      .watches-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+      .watch-piece { padding:7px 7px 12px; }
+      .piece-stage img { padding:7px; }
+      .piece-name { font-size:.9rem; }
+    }
+    @media (max-width:380px) {
+      .watches-gallery { grid-template-columns:1fr; }
+      .hero-rolex { min-height:790px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; }
+    }
+  </style>
+
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+  <div class="announcement-bar" id="topAnnouncement"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-start">
+        <button type="button" class="hdr-btn" id="openMenuBtn" aria-label="Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span class="menu-label" id="headerMenuText">القائمة</span>
+        </button>
+
+        <button type="button" class="hdr-btn" id="toggleSearchBtn" aria-label="Search">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </button>
+      </div>
+
+      <a href="#" class="brand-mark" aria-label="OZMO">
+        <svg class="brand-emblem" viewBox="0 0 88 44" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="84" height="40" rx="20" stroke="#C9A75C" stroke-width="1.8" />
+          <circle cx="22" cy="22" r="8.5" stroke="#C9A75C" stroke-width="2.1" />
+          <path d="M36 14H50L36 30H50" stroke="#C9A75C" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" />
+          <path d="M57 30V14L65 23.5L73 14V30" stroke="#C9A75C" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" />
+        </svg>
+        <span class="brand-word">OZMO</span>
+      </a>
+
+      <div class="header-end">
+        <button type="button" class="lang-pill" id="headerLangBtn" onclick="toggleLanguage()">EN</button>
+
+        <button type="button" class="hdr-btn" id="openBagBtn" aria-label="Shopping Bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="bag-count" id="bagCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-bar-wrap" id="searchBarWrap">
+      <div class="container">
+        <div class="search-field-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A75C" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <input type="search" id="liveSearchInput" aria-label="بحث / Search" oninput="handleSearch(this.value)" />
+          <button type="button" class="hdr-btn" onclick="clearSearch()" aria-label="Close Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="globalBackdrop"></div>
+  <aside class="nav-drawer" id="navDrawer" role="dialog" aria-modal="true" aria-label="Navigation Menu">
+    <div class="nav-drawer-top">
+      <button type="button" class="nav-drawer-close" id="closeMenuBtn" aria-label="Close Menu">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <span class="nav-drawer-brand">OZMO</span>
+      <span style="inline-size:38px;"></span>
+    </div>
+
+    <div class="nav-drawer-scroll" id="navDrawerBody"></div>
+
+    <div class="nav-drawer-footer">
+      <button type="button" class="drawer-lang-switch" onclick="toggleLanguage()" id="drawerLangBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+        <span id="drawerLangLabel">English</span>
+      </button>
+      <span id="drawerRegionLabel">مصر • EGP</span>
+    </div>
+  </aside>
+
+  <main id="main">
+    <section class="hero-rolex">
+      <div class="container">
+        <div class="hero-rolex-content">
+          <h1 class="hero-headline" id="heroHeadline"></h1>
+          <p class="hero-sub" id="heroSub"></p>
+          <div class="hero-pills">
+            <a href="#catalogue" class="pill-btn-primary" id="heroCtaExplore"></a>
+            <a href="#" id="heroCtaWa" target="_blank" rel="noopener noreferrer" class="pill-btn-glass"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-band">
+      <div class="container editorial-split">
+        <div>
+          <span class="editorial-kicker" id="editKicker"></span>
+          <h2 class="editorial-title" id="editTitle"></h2>
+          <p class="editorial-text" id="editText"></p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+            <button type="button" class="pill-btn-primary" onclick="openSpecModal('w-spotlight')" id="editBtnDetails"></button>
+            <button type="button" class="copy-pill-dark" onclick="addToBag('w-spotlight')" id="editBtnBag"></button>
+          </div>
+        </div>
+        <div class="editorial-visual">
+          <img id="spotlightImg" src="m127334-0001_v01-portrait.jpeg" decoding="async" alt="Rolex Oyster Perpetual Land-Dweller 40" />
+        </div>
+      </div>
+    </section>
+
+    <section class="catalogue-section" id="catalogue">
+      <div class="container">
+        <div class="catalogue-top">
+          <div>
+            <span class="editorial-kicker" style="color:var(--champagne-light);" id="catKicker"></span>
+            <h2 class="catalogue-title" id="catTitle"></h2>
+          </div>
+          <p style="font-size:0.9rem; color:var(--text-light-muted); max-inline-size:46ch;" id="catDesc"></p>
+        </div>
+
+        <div class="filter-pills" id="filterPills"></div>
+        <div class="watches-gallery" id="watchesGallery"></div>
+      </div>
+    </section>
+
+    <section class="concierge-section" id="concierge">
+      <div class="container concierge-grid">
+        <div>
+          <span class="editorial-kicker" id="concKicker"></span>
+          <h2 class="editorial-title" id="concTitle"></h2>
+          <p class="editorial-text" id="concText"></p>
+        </div>
+
+        <div class="number-list">
+          <div class="number-row">
+            <div class="number-info">
+              <span id="lblOrderNum"></span>
+              <strong id="orderPhoneDisplayEl">0100 582 3798</strong>
+            </div>
+            <a href="#" id="concWaBtn" target="_blank" rel="noopener noreferrer" class="pill-btn-primary" style="padding-block:0.55rem; padding-inline:1.25rem; font-size:0.8rem;"></a>
+          </div>
+
+          <div class="number-row">
+            <div class="number-info">
+              <span id="lblPayNum"></span>
+              <strong id="transferNumberDisplayEl">0101 014 3989</strong>
+            </div>
+            <button type="button" class="copy-pill-dark" id="copyPayBtn"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="guaranteeFaq">
+      <div class="container" id="faqContainer"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div><strong class="ltr" style="color:#ffffff; letter-spacing:0.25em;">OZMO</strong> — <span id="footerTag"></span></div>
+      <div>© 2026 OZMO</div>
+    </div>
+  </footer>
+
+  <div class="modal-wrap" id="specModalWrap" onclick="if(event.target===this) closeSpecModal()">
+    <div class="spec-modal" id="specModalCard" role="dialog" aria-modal="true" aria-label="Watch details"></div>
+  </div>
+
+  <div class="modal-wrap" id="exchangeModalWrap" onclick="if(event.target===this) closeExchangeModal()">
+    <div class="exchange-modal" id="exchangeModalCard" role="dialog" aria-modal="true" aria-label="Exchange request"></div>
+  </div>
+
+  <aside class="bag-drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+    <div class="bag-head">
+      <h2 style="font-size:1.05rem; font-weight:600;" id="bagDrawerTitle"></h2>
+      <button type="button" class="hdr-btn" id="closeBagBtn" aria-label="Close Bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="bag-body" id="bagDrawerBody"></div>
+  </aside>
+
+  <script>
+    const CONFIG = {
+      supabaseUrl: 'https://phgkvxzehqcntdkbmica.supabase.co',
+      supabaseKey: 'sb_publishable_3x722HC1dDuSEJFdfpB2Kw_N08eivN0',
+      orderPhoneDisplay: '0100 582 3798',
+      orderWaNumber: '201005823798',
+      transferNumber: '01010143989',
+      shippingFee: 150
+    };
+
+    const ozmoDb = (window.supabase && typeof window.supabase.createClient === 'function')
+      ? window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey)
+      : null;
+
+    function getSmartWatchSpecs(product) {
+      const title = String(product?.title || product?.name || '');
+      const desc = String(typeof product?.desc === 'object'
+        ? ((product.desc.ar || '') + ' ' + (product.desc.en || ''))
+        : (product?.desc || product?.description || ''));
+      const text = (title + ' ' + desc).toLowerCase();
+
+      let diameter = '40 mm';
+      const sizeMatch = title.match(/\b(28|31|34|36|37|40|41|42|43|44)\b/);
+      if (sizeMatch) {
+        diameter = sizeMatch[1] + ' mm';
+      } else if (/deepsea/i.test(text)) {
+        diameter = '44 mm';
+      } else if (/sea-dweller/i.test(text)) {
+        diameter = '43 mm';
+      } else if (/sky-dweller|yacht-master\s*ii/i.test(text)) {
+        diameter = '42 mm';
+      } else if (/datejust\s*41|submariner/i.test(text)) {
+        diameter = '41 mm';
+      } else if (/datejust\s*36|explorer\b(?!\s*ii)|day-date\s*36/i.test(text)) {
+        diameter = '36 mm';
+      }
+
+      let bezel = 'Fluted Bezel';
+      if (/yacht-master/i.test(text) || /ثنائي الاتجاه|bidirectional/i.test(text)) {
+        bezel = 'Bidirectional Cerachrom';
+      } else if (/deepsea|submariner|sea-dweller|gmt-master/i.test(text) || /سيراكروم|cerachrom/i.test(text)) {
+        bezel = 'Unidirectional Cerachrom';
+      } else if (/daytona/i.test(text)) {
+        bezel = 'Tachymeter Bezel';
+      } else if (/oyster perpetual|explorer|air-king|milgauss/i.test(text)) {
+        bezel = 'Smooth Domed Bezel';
+      }
+
+      let bracelet = 'Oyster / Jubilee';
+      if (/oysterflex|أويستر فليكس|مطاط|rubber/i.test(text) || (/yacht-master/i.test(text) && /42|ذهب|gold/i.test(text))) {
+        bracelet = 'Oysterflex';
+      } else if (/day-date/i.test(text) || /president/i.test(text)) {
+        bracelet = 'President';
+      } else if (/deepsea|submariner|sea-dweller|daytona|explorer|air-king/i.test(text)) {
+        bracelet = 'Oyster';
+      } else if (/datejust/i.test(text)) {
+        bracelet = 'Jubilee';
+      }
+
+      return { diameter, bezel, bracelet };
+    }
+
+    const SPOTLIGHT_WATCH = {
+      id: 'w-spotlight',
+      cat: 'op',
+      featured: 'new',
+      ref: 'REF. 127334',
+      title: 'Rolex Land-Dweller 40',
+      price: 8000,
+      stock: 5,
+      image: 'm127334-0001_v01-portrait.jpeg',
+      badge: { ar: 'إصدار حصري', en: 'Spotlight Edition' },
+      desc: {
+        ar: 'ميناء أبيض ناصع بنقشة خلية النحل (Honeycomb) وأرقام 6 و 9 مع إطار مخدّد وسوار Flat Jubilee المدمج.',
+        en: 'Intense white honeycomb-motif dial with open 6 & 9 numerals, fluted bezel, and integrated Flat Jubilee bracelet.'
+      },
+      specs: { diameter: '40 mm', bezel: 'Fluted Bezel', bracelet: 'Flat Jubilee' }
+    };
+
+    const BASE_WATCHES = [];
+
+    let WATCHES = [];
+
+    function normalizePhone(raw) {
+      const digits = String(raw || '').replace(/\D+/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('20')) return digits;
+      if (digits.startsWith('0')) return '2' + digits;
+      return '20' + digits;
+    }
+
+    function formatDisplayPhone(raw) {
+      const digits = String(raw || '').replace(/\D+/g, '');
+      if (digits.length === 11) {
+        return `${digits.slice(0, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}`;
+      }
+      return String(raw || '').trim();
+    }
+
+    function normalizeCatKey(catText) {
+      return String(catText || '')
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, '-');
+    }
+
+    function mapDbProductToWatch(row) {
+      const priceNum = Number(row.price || 0);
+      const stockNum = Number(row.stock ?? 10);
+      const descText = row.description || 'إصدار مختار من مجموعة ساعات OZMO.';
+      const cleanImg = String(row.image_url || '').trim();
+      const titleText = row.name || 'Rolex Timepiece';
+      const rawCategory = String(row.category || '').trim();
+      const catKey = normalizeCatKey(rawCategory);
+      return {
+        id: 'db-' + row.id,
+        dbId: row.id,
+        cat: catKey,
+        catLabel: rawCategory,
+        featured: priceNum < 7000 ? 'under7' : 'new',
+        ref: rawCategory ? rawCategory.toUpperCase().slice(0, 22) : 'OZMO EDITION',
+        title: titleText,
+        price: priceNum,
+        stock: stockNum,
+        image: cleanImg,
+        badge: stockNum <= 0
+          ? { ar: 'نفدت الكمية', en: 'Sold Out' }
+          : (stockNum <= 2 ? { ar: `آخر ${stockNum} قطع`, en: `Only ${stockNum} Left` } : { ar: 'متاح الآن', en: 'Available' }),
+        desc: { ar: descText, en: descText },
+        specs: getSmartWatchSpecs({ title: titleText, description: descText })
+      };
+    }
+
+    async function syncSettingsFromSupabase() {
+      if (!ozmoDb) return;
+      try {
+        const { data, error } = await ozmoDb
+          .from('store_settings')
+          .select('*')
+          .order('id', { ascending: false })
+          .limit(1)
+          .maybeSingle();
+
+        if (!error && data) {
+          const waRaw = data.whatsapp_number || data.support_phone || data.whatsapp_display;
+          if (waRaw) {
+            const waDigits = normalizePhone(waRaw);
+            if (waDigits) CONFIG.orderWaNumber = waDigits;
+            CONFIG.orderPhoneDisplay = formatDisplayPhone(waRaw);
+          }
+          if (data.transfer_number) {
+            CONFIG.transferNumber = String(data.transfer_number).replace(/\s+/g, '');
+          }
+          if (data.shipping_fee !== null && data.shipping_fee !== undefined && !Number.isNaN(Number(data.shipping_fee))) {
+            CONFIG.shippingFee = Number(data.shipping_fee);
+          }
+          applyTranslations();
+        }
+      } catch (err) {
+        console.warn('OZMO settings sync:', err?.message || err);
+      }
+    }
+
+    async function syncProductsFromSupabase() {
+      if (!ozmoDb) return;
+      try {
+        const { data, error } = await ozmoDb
+          .from('products')
+          .select('*')
+          .eq('is_active', true);
+
+        if (error || !Array.isArray(data)) return;
+        const sorted = [...data].sort((a, b) => {
+          const tA = a.created_at ? new Date(a.created_at).getTime() : 0;
+          const tB = b.created_at ? new Date(b.created_at).getTime() : 0;
+          if (tB !== tA) return tB - tA;
+          return String(b.id).localeCompare(String(a.id));
+        });
+        const dbWatches = sorted.map(mapDbProductToWatch);
+        WATCHES = [...dbWatches, ...BASE_WATCHES];
+        loadBag();
+        updateBagBadge();
+        renderFilters();
+        renderGallery();
+      } catch (err) {
+        console.warn('OZMO products sync:', err?.message || err);
+      }
+    }
+
+    async function persistOrderToSupabase({ customerName, customerPhone, governorate, city, addressDetails, notes, paymentMethod, couponCode, bagItems, fallbackSubtotal, fallbackShipping, fallbackTotal }) {
+      if (!ozmoDb) return { ok: false, error: 'Database client unavailable' };
+
+      const dbItems = bagItems
+        .filter((i) => i.dbId)
+        .map((i) => ({ product_id: i.dbId, quantity: Math.max(1, Number(i.qty || 1)) }));
+
+      if (dbItems.length > 0) {
+        const { data, error } = await ozmoDb.rpc('create_ozmo_order', {
+          p_customer_name: customerName,
+          p_customer_phone: customerPhone,
+          p_governorate: governorate,
+          p_city: city,
+          p_address_details: addressDetails,
+          p_notes: notes,
+          p_payment_method: paymentMethod,
+          p_coupon_code: couponCode || null,
+          p_items: dbItems
+        });
+
+        if (!error) {
+          const row = Array.isArray(data) ? data[0] : data;
+          await syncProductsFromSupabase();
+          return {
+            ok: true,
+            orderNumber: row?.order_number || null,
+            totalAmount: row?.total_amount ?? fallbackTotal
+          };
+        }
+        return { ok: false, error: error.message || 'Order RPC failed' };
+      }
+
+      const fallbackOrderNumber = 'OZMO-' + Date.now().toString(36).slice(-5).toUpperCase();
+      const { error: insErr } = await ozmoDb.from('orders').insert([{
+        order_number: fallbackOrderNumber,
+        customer_name: customerName,
+        customer_phone: customerPhone,
+        governorate: governorate,
+        city: city,
+        address_details: addressDetails,
+        notes: notes,
+        payment_method: paymentMethod,
+        payment_status: paymentMethod === 'instapay' || paymentMethod === 'wallet' ? 'awaiting_verification' : 'pending',
+        shipping_status: 'pending',
+        subtotal_amount: fallbackSubtotal,
+        shipping_amount: fallbackShipping,
+        discount_amount: 0,
+        total_amount: fallbackTotal
+      }]);
+
+      if (insErr) {
+        return { ok: false, error: insErr.message || 'Order insert failed' };
+      }
+      return { ok: true, orderNumber: fallbackOrderNumber, totalAmount: fallbackTotal };
+    }
+
+    const I18N = {
+      ar: {
+        menuBtn: 'القائمة',
+        searchPlaceholder: 'ابحث باسم الموديل أو الرقم المرجعي (مثال: Batman, Day-Date, 126610)...',
+        colCollections: 'المجموعات',
+        colFeatured: 'مختارات مميزة',
+        catAll: 'الكل',
+        featBest: 'الأكثر طلبًا',
+        featNew: 'وصل حديثًا',
+        featGold: 'إصدارات الذهب',
+        featDiamond: 'إطارات مرصّعة',
+        featUnder7: 'أقل من 7,000 ج.م',
+        utilTrack: 'تتبع طلبك (واتساب)',
+        utilPay: 'أرقام التحويل والدفع',
+        utilPhotos: 'اطلب صور وفيديو مباشر',
+        utilExchange: 'الاستبدال',
+        utilFaq: 'الضمان والأسئلة الشائعة',
+        regionText: 'مصر • جنيه مصري',
+        heroHeadline: 'فخامة تُقاس بالتفاصيل.',
+        heroSub: 'مجموعة مختارة من ساعات Rolex بتقفيل استثنائي وأسعار من 6,200 إلى 8,000 ج.م. اطلب مباشرة أو استلم صور القطعة الحية على واتساب.',
+        heroExplore: 'اكتشف المجموعة',
+        heroWa: 'اطلب الصور على واتساب',
+        editKicker: 'الإصدار الحصري • LAND-DWELLER 40',
+        editTitle: 'توازن المستقبل والأناقة.',
+        editText: 'ساعة Oyster Perpetual Land-Dweller 40 بميناء أبيض ناصع بنقشة خلية النحل وأرقام 6 و 9 مع إطار مخدّد وسوار Flat Jubilee المدمج بانسيابية استثنائية.',
+        editDetails: 'مواصفات القطعة',
+        editBag: 'أضف للسلة — 8,000 ج.م',
+        catKicker: 'CATALOGUE • OZMO TIMEPIECES',
+        catTitle: 'مجموعة ساعات Rolex',
+        catDesc: 'اضغط على أي ساعة لمعاينة تفاصيلها الكاملة، أو أضفها للسلة لإتمام الدفع عبر إنستا باي، المحافظ الإلكترونية، الفيزا، أو عند الاستلام.',
+        addToBag: 'أضف للسلة',
+        soldOutBtn: 'نفدت الكمية',
+        waShort: 'واتساب',
+        concKicker: 'DIRECT CONCIERGE & PAYMENTS',
+        concTitle: 'قنوات الطلب والتحويل المعتمدة',
+        concText: 'لضمان وضوح وسرعة إتمام طلبك، نعتمد رقمًا مخصصًا لاستقبال الطلبات وإرسال الصور الحية عبر واتساب، ورقمًا مستقلًا لتحويلات إنستا باي والمحافظ الإلكترونية.',
+        lblOrderNum: 'رقم الطلبات وإرسال الصور والموديلات (واتساب واتصال)',
+        lblPayNum: 'رقم تحويل الأموال (InstaPay + محفظة إلكترونية كاش)',
+        waConciergeBtn: 'تواصل واتساب',
+        copyBtn: 'نسخ رقم التحويل',
+        copiedBtn: 'تم النسخ',
+        footerTag: 'مجموعة ساعات Rolex المختارة',
+        bagTitle: 'سلة المشتريات وإتمام الدفع',
+        bagEmptyTitle: 'سلة المشتريات فارغة',
+        bagEmptySub: 'تصفح الموديلات واختر الساعة المناسبة لإضافتها إلى حقيبتك.',
+        browseBtn: 'تصفح الساعات',
+        step1: '1. بيانات الاستلام والشحن',
+        lblName: 'الاسم الكامل',
+        phName: 'أدخل اسمك الكامل',
+        lblPhone: 'رقم الموبايل (واتساب)',
+        lblCity: 'المحافظة',
+        lblAddress: 'العنوان بالتفصيل',
+        phAddress: 'الشارع، رقم العقار، أقرب علامة مميزة',
+        lblNotes: 'ملاحظات إضافية (اختياري)',
+        phNotes: 'مثال: مقاس المعصم أو وقت مناسب للتواصل',
+        step2: '2. اختر وسيلة الدفع',
+        payInsta: 'إنستا باي',
+        payWallet: 'محفظة إلكترونية',
+        payVisa: 'فيزا / ماستركارد',
+        payVisaSub: 'رابط دفع آمن على واتساب',
+        payCod: 'عند الاستلام',
+        payCodSub: 'معاينة قبل الدفع',
+        subtotal: 'المجموع الفرعي',
+        shipping: 'الشحن المؤمّن',
+        grandTotal: 'الإجمالي المستحق',
+        confirmOrder: 'تأكيد الطلب وإرسال الفاتورة',
+        submittingOrder: 'جاري تسجيل الطلب...',
+        specDia: 'قطر الهيكل',
+        specBezel: 'الإطار (Bezel)',
+        specBracelet: 'السوار',
+        specPrice: 'السعر',
+        exKicker: 'EXCHANGE POLICY • سياسة الاستبدال',
+        exTitle: 'طلب استبدال ساعة',
+        exPolicyReturn: 'لا يوجد استرجاع نهائيًا إلا في حالة وجود مشكلة تصنيع في الساعة فقط.',
+        exPolicyPeriod: 'أقصى مدة للاستبدال: أسبوع واحد (7 أيام) من تاريخ الاستلام.',
+        exNameLbl: 'الاسم الكامل',
+        exNamePh: 'أدخل اسمك',
+        exModelLbl: 'موديل الساعة أو رقم الطلب',
+        exModelPh: 'مثال: Rolex Datejust 41 أو #OZMO-1234',
+        exReasonLbl: 'سبب الاستبدال',
+        exReasonPh: 'اكتب سبب الاستبدال أو تفاصيل مشكلة التصنيع في الساعة...',
+        exAckText: 'أقر بأن طلب الاستبدال يتم خلال أقصى مدة (أسبوع واحد من الاستلام) وبناءً على الشروط الموضحة أعلاه.',
+        exSubmitBtn: 'متابعة وإرسال السبب على واتساب'
+      },
+      en: {
+        menuBtn: 'Menu',
+        searchPlaceholder: 'Search by model name or reference (e.g., Batman, Day-Date, 126610)...',
+        colCollections: 'COLLECTIONS',
+        colFeatured: 'FEATURED',
+        catAll: 'All Models',
+        featBest: 'Best Sellers',
+        featNew: 'New Arrivals',
+        featGold: 'Gold-Tone Editions',
+        featDiamond: 'Diamond Bezel',
+        featUnder7: 'Under 7,000 EGP',
+        utilTrack: 'Track Your Order',
+        utilPay: 'Payment & Transfer Numbers',
+        utilPhotos: 'Request Live Photos',
+        utilExchange: 'Exchange',
+        utilFaq: 'Guarantee & FAQ',
+        regionText: 'Egypt • EGP',
+        heroHeadline: 'Presence in Every Detail.',
+        heroSub: 'A curated selection of Rolex timepieces priced from 6,200 to 8,000 EGP. Order online or request live photos directly via WhatsApp.',
+        heroExplore: 'Discover Collection',
+        heroWa: 'Request Live Photos',
+        editKicker: 'SPOTLIGHT EDITION • LAND-DWELLER 40',
+        editTitle: 'Bridging Architectural Precision.',
+        editText: 'The Oyster Perpetual Land-Dweller 40 features an intense white honeycomb-motif dial with open 6 & 9 numerals, a fluted bezel, and an integrated Flat Jubilee bracelet.',
+        editDetails: 'View Specifications',
+        editBag: 'Add to Bag — 8,000 EGP',
+        catKicker: 'CATALOGUE • OZMO TIMEPIECES',
+        catTitle: 'The Rolex Collection',
+        catDesc: 'Select any timepiece for full technical specifications, or add to bag to checkout via InstaPay, Mobile Wallet, Visa, or Cash on Delivery.',
+        addToBag: 'Add to Bag',
+        soldOutBtn: 'Sold Out',
+        waShort: 'WhatsApp',
+        concKicker: 'DIRECT CONCIERGE & PAYMENTS',
+        concTitle: 'Official Order & Transfer Lines',
+        concText: 'For seamless service, orders and live watch photos are handled exclusively via our dedicated WhatsApp line, while transfers use our official InstaPay and Wallet number.',
+        lblOrderNum: 'Orders & Live Watch Photos (WhatsApp & Call)',
+        lblPayNum: 'Money Transfers (InstaPay + Mobile Cash Wallets)',
+        waConciergeBtn: 'WhatsApp Orders',
+        copyBtn: 'Copy Number',
+        copiedBtn: 'Copied',
+        footerTag: 'Curated Rolex Timepieces',
+        bagTitle: 'Shopping Bag & Checkout',
+        bagEmptyTitle: 'Your Bag is Empty',
+        bagEmptySub: 'Explore our Rolex models and select a timepiece to add to your bag.',
+        browseBtn: 'Explore Watches',
+        step1: '1. Delivery & Shipping Details',
+        lblName: 'Full Name',
+        phName: 'Enter your full name',
+        lblPhone: 'Mobile Number (WhatsApp)',
+        lblCity: 'Governorate',
+        lblAddress: 'Detailed Street Address',
+        phAddress: 'Street, building number, landmark',
+        lblNotes: 'Additional Notes (Optional)',
+        phNotes: 'e.g. wrist size or preferred contact time',
+        step2: '2. Select Payment Method',
+        payInsta: 'InstaPay',
+        payWallet: 'Mobile Wallet',
+        payVisa: 'Visa / Mastercard',
+        payVisaSub: 'Secure link via WhatsApp',
+        payCod: 'Cash on Delivery',
+        payCodSub: 'Inspect before paying',
+        subtotal: 'Subtotal',
+        shipping: 'Insured Shipping',
+        grandTotal: 'Total Payable',
+        confirmOrder: 'Confirm Order & Send Invoice',
+        submittingOrder: 'Registering order...',
+        specDia: 'Case Diameter',
+        specBezel: 'Bezel',
+        specBracelet: 'Bracelet',
+        specPrice: 'Price',
+        exKicker: 'EXCHANGE POLICY',
+        exTitle: 'Watch Exchange Request',
+        exPolicyReturn: 'No returns are accepted unless there is a manufacturing defect in the watch only.',
+        exPolicyPeriod: 'Maximum exchange period: One week (7 days) from the date of delivery.',
+        exNameLbl: 'Full Name',
+        exNamePh: 'Enter your full name',
+        exModelLbl: 'Watch Model or Order ID',
+        exModelPh: 'e.g. Rolex Datejust 41 or #OZMO-1234',
+        exReasonLbl: 'Reason for Exchange',
+        exReasonPh: 'Write the reason for exchange or details of the manufacturing defect...',
+        exAckText: 'I confirm this exchange request is within the maximum 7-day period from delivery and meets the policy above.',
+        exSubmitBtn: 'Submit Reason & Open WhatsApp'
+      }
+    };
+
+    let lang = 'ar';
+    let activeFilter = { type: 'cat', value: 'all' };
+    let searchQuery = '';
+    let bag = [];
+    let selectedPayment = 'instapay';
+
+    function t(key) {
+      return I18N[lang][key] || key;
+    }
+
+    function formatPrice(val) {
+      return lang === 'ar'
+        ? Number(val || 0).toLocaleString('ar-EG') + ' ج.م'
+        : Number(val || 0).toLocaleString('en-US') + ' EGP';
+    }
+
+    function buildWaLink(msg) {
+      return `https://wa.me/${CONFIG.orderWaNumber}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function findWatchById(id) {
+      return [SPOTLIGHT_WATCH, ...WATCHES].find((item) => item.id === id);
+    }
+
+    function renderFaqSection() {
+      const isAr = lang === 'ar';
+      document.getElementById('faqContainer').innerHTML = isAr ? `
+        <span class="editorial-kicker" style="color:var(--champagne-light);">OZMO GUARANTEE & FAQ</span>
+        <h2 class="catalogue-title" style="margin-block-end:0.75rem;">ضمان المعاينة والأسئلة الشائعة</h2>
+        <p style="font-size:0.92rem; color:var(--text-light-muted); max-inline-size:56ch;">كل قطعة تمر بفحص دقيق للتقفيل والحركة والوزن قبل الشحن لضمان تجربة شراء آمنة بالكامل.</p>
+
+        <div class="trust-grid">
+          <div class="trust-card">
+            <strong>معاينة كاملة قبل الدفع</strong>
+            <p>يحق لك فتح الشحنة ومعاينة الساعة ومطابقة تفاصيل الميناء والسوار أمام المندوب قبل سداد أي مبلغ عند اختيار الدفع عند الاستلام.</p>
+          </div>
+          <div class="trust-card">
+            <strong>شحن مؤمّن لجميع المحافظات</strong>
+            <p>تغليف محكم ومؤمّن يصلك خلال 24 إلى 48 ساعة للقاهرة والجيزة، ومن 2 إلى 4 أيام لباقي محافظات مصر.</p>
+          </div>
+          <div class="trust-card">
+            <strong>استبدال خلال 7 أيام</strong>
+            <p>في حالة وجود أي عيب تصنيع، نضمن لك الاستبدال خلال 7 أيام من تاريخ الاستلام عبر نموذج الاستبدال المباشر.</p>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>هل يمكنني طلب صور أو فيديو حي للساعة قبل الشحن؟ <span>+</span></summary>
+            <p>نعم، اضغط على زر "واتساب" أسفل أي موديل وسنرسل لك صورًا وفيديو واضحًا للقطعة نفسها قبل تأكيد الشحن.</p>
+          </details>
+          <details class="faq-item">
+            <summary>ما هي وسائل الدفع المتاحة في OZMO؟ <span>+</span></summary>
+            <p>يمكنك الدفع عند الاستلام بعد المعاينة، أو التحويل عبر إنستا باي (InstaPay) أو المحافظ الإلكترونية على رقم <span class="ltr">${esc(CONFIG.transferNumber)}</span>، أو طلب رابط دفع بالبطاقة.</p>
+          </details>
+          <details class="faq-item">
+            <summary>كيف يتم ضبط مقاس السوار ليناسب معصمي؟ <span>+</span></summary>
+            <p>السوار يأتي بالمقاس الكامل ويمكن تضييقه بسهولة عند أي فني ساعات خلال دقائق، أو أخبرنا بمقاس معصمك في رسالة واتساب بعد الطلب.</p>
+          </details>
+        </div>
+      ` : `
+        <span class="editorial-kicker" style="color:var(--champagne-light);">OZMO GUARANTEE & FAQ</span>
+        <h2 class="catalogue-title" style="margin-block-end:0.75rem;">Inspection Guarantee & FAQ</h2>
+        <p style="font-size:0.92rem; color:var(--text-light-muted); max-inline-size:56ch;">Every timepiece undergoes strict quality, finishing, and movement checks prior to insured dispatch.</p>
+
+        <div class="trust-grid">
+          <div class="trust-card">
+            <strong>Full Inspection Before Payment</strong>
+            <p>Open your parcel and inspect the dial, bezel, and bracelet in front of the courier before paying on Cash on Delivery orders.</p>
+          </div>
+          <div class="trust-card">
+            <strong>Insured Nationwide Delivery</strong>
+            <p>Protected packaging delivered within 24–48 hours in Cairo & Giza, and 2–4 business days across all Egyptian governorates.</p>
+          </div>
+          <div class="trust-card">
+            <strong>7-Day Exchange Coverage</strong>
+            <p>Manufacturing defects are covered for exchange within 7 days from delivery via our instant exchange form.</p>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Can I request live photos or video before shipping? <span>+</span></summary>
+            <p>Yes, tap WhatsApp on any timepiece to receive live photos and video of the exact watch before dispatch.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which payment methods are accepted? <span>+</span></summary>
+            <p>Cash on Delivery with full inspection, InstaPay or Mobile Wallet transfer to <span class="ltr">${esc(CONFIG.transferNumber)}</span>, or a secure card payment link.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can the bracelet size be adjusted? <span>+</span></summary>
+            <p>Yes, all bracelets ship full-length and can be sized easily to your wrist at any watchmaker or upon request via WhatsApp.</p>
+          </details>
+        </div>
+      `;
+    }
+
+    function applyTranslations() {
+      const isAr = lang === 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+      const cleanOrderNum = CONFIG.orderPhoneDisplay.replace(/\s+/g, '');
+      document.getElementById('topAnnouncement').innerHTML = isAr
+        ? `شحن مؤمّن لجميع المحافظات • <span>معاينة كاملة قبل الاستلام</span> • واتساب الطلبات: <span class="ltr">${esc(cleanOrderNum)}</span>`
+        : `Insured Nationwide Delivery • <span>Inspect Before Payment</span> • Orders WhatsApp: <span class="ltr">${esc(cleanOrderNum)}</span>`;
+
+      document.getElementById('headerMenuText').textContent = t('menuBtn');
+      document.getElementById('headerLangBtn').textContent = isAr ? 'EN' : 'عربي';
+      document.getElementById('drawerLangLabel').textContent = isAr ? 'English' : 'العربية';
+      document.getElementById('drawerRegionLabel').textContent = t('regionText');
+      document.getElementById('liveSearchInput').placeholder = t('searchPlaceholder');
+
+      document.getElementById('heroHeadline').textContent = t('heroHeadline');
+      document.getElementById('heroSub').textContent = t('heroSub');
+      document.getElementById('heroCtaExplore').textContent = t('heroExplore');
+      document.getElementById('heroCtaWa').textContent = t('heroWa');
+
+      const defaultWaMsg = isAr
+        ? 'مرحبًا OZMO، أرغب في استلام صور وموديلات ساعات Rolex المتاحة للطلب.'
+        : 'Hello OZMO, I would like to receive live photos and available Rolex models.';
+      document.getElementById('heroCtaWa').href = buildWaLink(defaultWaMsg);
+      document.getElementById('concWaBtn').href = buildWaLink(defaultWaMsg);
+
+      document.getElementById('editKicker').textContent = t('editKicker');
+      document.getElementById('editTitle').textContent = t('editTitle');
+      document.getElementById('editText').textContent = t('editText');
+      document.getElementById('editBtnDetails').textContent = t('editDetails');
+      document.getElementById('editBtnBag').textContent = t('editBag');
+
+      document.getElementById('catKicker').textContent = t('catKicker');
+      document.getElementById('catTitle').textContent = t('catTitle');
+      document.getElementById('catDesc').textContent = t('catDesc');
+
+      document.getElementById('concKicker').textContent = t('concKicker');
+      document.getElementById('concTitle').textContent = t('concTitle');
+      document.getElementById('concText').textContent = t('concText');
+      document.getElementById('lblOrderNum').textContent = t('lblOrderNum');
+      document.getElementById('lblPayNum').textContent = t('lblPayNum');
+      document.getElementById('orderPhoneDisplayEl').textContent = CONFIG.orderPhoneDisplay;
+      document.getElementById('transferNumberDisplayEl').textContent = CONFIG.transferNumber;
+      document.getElementById('concWaBtn').textContent = t('waConciergeBtn');
+
+      const copyBtn = document.getElementById('copyPayBtn');
+      copyBtn.textContent = t('copyBtn');
+      copyBtn.onclick = function () { copyNumber(CONFIG.transferNumber, copyBtn); };
+
+      document.getElementById('footerTag').textContent = t('footerTag');
+      document.getElementById('bagDrawerTitle').textContent = t('bagTitle');
+
+      renderNavDrawer();
+      renderFilters();
+      renderGallery();
+      renderFaqSection();
+      renderBag();
+      if (document.getElementById('exchangeModalWrap').classList.contains('open')) {
+        renderExchangeModal();
+      }
+    }
+
+    window.toggleLanguage = function () {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      applyTranslations();
+    };
+
+    function getDynamicCategoryPills() {
+      const pills = [{ type: 'cat', value: 'all', label: t('catAll') }];
+      if (WATCHES.length === 0) return pills;
+
+      const seenKeys = new Set(['all']);
+      for (const w of WATCHES) {
+        const key = normalizeCatKey(w.cat);
+        if (!key || seenKeys.has(key)) continue;
+        seenKeys.add(key);
+        pills.push({
+          type: 'cat',
+          value: key,
+          label: w.catLabel || w.ref || key
+        });
+      }
+
+      return pills;
+    }
+
+    function renderNavDrawer() {
+      const waGeneral = buildWaLink(
+        lang === 'ar'
+          ? 'مرحبًا OZMO، أرغب في طلب صور حية للساعات المتاحة.'
+          : 'Hello OZMO, I would like to request live watch photos.'
+      );
+      const waTrack = buildWaLink(
+        lang === 'ar'
+          ? 'مرحبًا OZMO، أرغب في متابعة حالة طلبي.'
+          : 'Hello OZMO, I would like to track my order status.'
+      );
+      const catItemsHtml = getDynamicCategoryPills()
+        .map((p) => `<li><button type="button" onclick="selectMenuFilter('${p.type}', '${esc(p.value)}')">${esc(p.label)}</button></li>`)
+        .join('');
+
+      document.getElementById('navDrawerBody').innerHTML = `
+        <div class="mega-columns">
+          <div>
+            <div class="mega-col-title">${t('colCollections')}</div>
+            <ul class="mega-list">
+              ${catItemsHtml}
+            </ul>
+          </div>
+
+          <div>
+            <div class="mega-col-title">${t('colFeatured')}</div>
+            <ul class="mega-list">
+              <li><button type="button" onclick="selectMenuFilter('featured', 'bestseller')">${t('featBest')}</button></li>
+              <li><button type="button" onclick="selectMenuFilter('featured', 'new')">${t('featNew')} <span class="tag-new">NEW</span></button></li>
+              <li><button type="button" onclick="selectMenuFilter('featured', 'gold')">${t('featGold')}</button></li>
+              <li><button type="button" onclick="selectMenuFilter('featured', 'diamond')">${t('featDiamond')}</button></li>
+              <li><button type="button" onclick="selectMenuFilter('featured', 'under7')">${t('featUnder7')}</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="drawer-utility-grid">
+          <a href="${waTrack}" target="_blank" rel="noopener noreferrer">${t('utilTrack')}</a>
+          <a href="#concierge" onclick="closeAllDrawers()">${t('utilPay')}</a>
+          <a href="${waGeneral}" target="_blank" rel="noopener noreferrer">${t('utilPhotos')}</a>
+          <button type="button" onclick="openExchangeModal()">${t('utilExchange')}</button>
+          <a href="#guaranteeFaq" onclick="closeAllDrawers()">${t('utilFaq')}</a>
+        </div>
+      `;
+    }
+
+    function renderExchangeModal() {
+      document.getElementById('exchangeModalCard').innerHTML = `
+        <button type="button" class="exchange-close" onclick="closeExchangeModal()" aria-label="Close">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <div>
+          <span class="editorial-kicker" style="margin-block-end:0.35rem;">${t('exKicker')}</span>
+          <h3 style="font-size:1.45rem; font-weight:700; color:var(--text-dark);">${t('exTitle')}</h3>
+        </div>
+
+        <div class="policy-rule-card">
+          <div class="policy-rule-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <strong>${t('exPolicyReturn')}</strong>
+          </div>
+          <div class="policy-duration-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>${t('exPolicyPeriod')}</span>
+          </div>
+        </div>
+
+        <form class="field-grid" onsubmit="submitExchangeRequest(event)">
+          <div class="field-2col">
+            <div class="field">
+              <label>${t('exNameLbl')}</label>
+              <input type="text" id="exCustomerName" required placeholder="${t('exNamePh')}" />
+            </div>
+            <div class="field">
+              <label>${t('exModelLbl')}</label>
+              <input type="text" id="exWatchModel" required placeholder="${t('exModelPh')}" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>${t('exReasonLbl')}</label>
+            <textarea id="exReasonText" required placeholder="${t('exReasonPh')}"></textarea>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="exAckBox" required />
+            <span>${t('exAckText')}</span>
+          </label>
+
+          <button type="submit" class="pill-btn-primary" style="inline-size:100%; padding-block:0.9rem;">
+            ${t('exSubmitBtn')}
+          </button>
+        </form>
+      `;
+    }
+
+    window.openExchangeModal = function () {
+      closeAllDrawers();
+      renderExchangeModal();
+      document.getElementById('exchangeModalWrap').classList.add('open');
+    };
+
+    window.closeExchangeModal = function () {
+      document.getElementById('exchangeModalWrap').classList.remove('open');
+    };
+
+    window.submitExchangeRequest = function (e) {
+      e.preventDefault();
+      const name = document.getElementById('exCustomerName').value.trim();
+      const model = document.getElementById('exWatchModel').value.trim();
+      const reason = document.getElementById('exReasonText').value.trim();
+
+      const msg = lang === 'ar'
+        ? [
+            `طلب استبدال ساعة — OZMO`,
+            `الاسم: ${name}`,
+            `الساعة / رقم الطلب: ${model}`,
+            `سبب الاستبدال: ${reason}`,
+            `---`,
+            `السياسة المثبتة: لا يوجد استرجاع إلا في حالة وجود مشكلة تصنيع في الساعة فقط، وأقصى مدة للاستبدال أسبوع (7 أيام) من الاستلام.`
+          ].join('\n')
+        : [
+            `Watch Exchange Request — OZMO`,
+            `Name: ${name}`,
+            `Watch / Order ID: ${model}`,
+            `Reason for Exchange: ${reason}`,
+            `---`,
+            `Policy: No returns except for manufacturing defects in the watch only. Maximum exchange period is 7 days from delivery.`
+          ].join('\n');
+
+      const waUrl = buildWaLink(msg);
+      closeExchangeModal();
+      window.location.href = waUrl;
+    };
+
+    window.selectMenuFilter = function (type, value) {
+      activeFilter = { type, value };
+      searchQuery = '';
+      document.getElementById('liveSearchInput').value = '';
+      closeAllDrawers();
+      renderFilters();
+      renderGallery();
+      document.getElementById('catalogue').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    function renderFilters() {
+      const pills = getDynamicCategoryPills();
+
+      document.getElementById('filterPills').innerHTML = pills.map((p) => {
+        const isActive = activeFilter.type === p.type && normalizeCatKey(activeFilter.value) === normalizeCatKey(p.value);
+        return `<button type="button" class="f-pill ${isActive ? 'active' : ''}" aria-pressed="${isActive}" onclick="selectMenuFilter('${p.type}', '${esc(p.value)}')">${esc(p.label)}</button>`;
+      }).join('');
+    }
+
+    function getFilteredWatches() {
+      return WATCHES.filter((w) => {
+        if (searchQuery.trim()) {
+          const q = searchQuery.toLowerCase();
+          const match =
+            w.title.toLowerCase().includes(q) ||
+            w.ref.toLowerCase().includes(q) ||
+            w.desc.ar.includes(q) ||
+            w.desc.en.toLowerCase().includes(q);
+          if (!match) return false;
+        }
+        if (activeFilter.type === 'cat' && activeFilter.value !== 'all') {
+          return normalizeCatKey(w.cat) === normalizeCatKey(activeFilter.value);
+        }
+        if (activeFilter.type === 'featured') {
+          if (activeFilter.value === 'under7') return w.price < 7000;
+          return w.featured === activeFilter.value;
+        }
+        return true;
+      });
+    }
+
+    function renderGallery() {
+      const list = getFilteredWatches();
+      const gallery = document.getElementById('watchesGallery');
+
+      if (list.length === 0) {
+        gallery.innerHTML = `<p style="color:var(--text-light-muted); grid-column:1/-1; text-align:center; padding-block:3rem;">${lang === 'ar' ? 'سيتم عرض الساعات المضافة من لوحة التحكم هنا تلقائيًا.' : 'Timepieces added from the admin dashboard will appear here automatically.'}</p>`;
+        return;
+      }
+
+      gallery.innerHTML = list.map((w) => {
+        const isSoldOut = typeof w.stock === 'number' && w.stock <= 0;
+        const waMsg = lang === 'ar'
+          ? `مرحبًا OZMO، أرغب في طلب صور وتفاصيل هذه الساعة:\nالموديل: ${w.title}\nالمرجع: ${w.ref}\nالسعر: ${formatPrice(w.price)}`
+          : `Hello OZMO, I would like live photos and details for:\nModel: ${w.title}\nReference: ${w.ref}\nPrice: ${formatPrice(w.price)}`;
+
+        return `
+          <article class="watch-piece">
+            <div class="piece-stage" role="button" tabindex="0" aria-label="${esc(w.title)}" onclick="openSpecModal('${esc(w.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSpecModal('${esc(w.id)}')}">
+              <span class="piece-tag ${isSoldOut ? 'soldout' : ''}">${isSoldOut ? t('soldOutBtn') : esc(w.badge[lang])}</span>
+              ${w.image ? `<img src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy" />` : ''}
+            </div>
+            <div class="piece-meta">
+              <span class="piece-ref">${esc(w.ref)}</span>
+              <h3 class="piece-name" onclick="openSpecModal('${esc(w.id)}')">${esc(w.title)}</h3>
+              <p class="piece-subtitle">${esc(w.desc[lang])}</p>
+              <div class="piece-bottom">
+                <span class="piece-price">${formatPrice(w.price)}</span>
+                <div class="piece-btns">
+                  <button type="button" class="btn-add-pill" ${isSoldOut ? 'disabled' : ''} onclick="addToBag('${esc(w.id)}')">${isSoldOut ? t('soldOutBtn') : t('addToBag')}</button>
+                  <a href="${buildWaLink(waMsg)}" target="_blank" rel="noopener noreferrer" class="btn-wa-pill">${t('waShort')}</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.openSpecModal = function (watchId) {
+      const w = findWatchById(watchId);
+      if (!w) return;
+
+      const smartSpecs = w.dbId ? getSmartWatchSpecs(w) : (w.specs || getSmartWatchSpecs(w));
+      const isSoldOut = typeof w.stock === 'number' && w.stock <= 0;
+      const waMsg = lang === 'ar'
+        ? `مرحبًا OZMO، أرغب في صور حية لهذه الساعة:\n${w.title} (${w.ref}) - ${formatPrice(w.price)}`
+        : `Hello OZMO, I would like live photos for:\n${w.title} (${w.ref}) - ${formatPrice(w.price)}`;
+
+      document.getElementById('specModalCard').innerHTML = `
+        <button type="button" class="spec-close" onclick="closeSpecModal()" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <div class="spec-media">
+          ${w.image ? `<img src="${esc(w.image)}" alt="${esc(w.title)}" style="${w.id === 'w-spotlight' ? 'object-position:center 32%;' : ''}" />` : ''}
+        </div>
+        <div class="spec-details">
+          <div>
+            <span class="piece-ref" style="display:block; margin-block-end:0.35rem;">${esc(w.ref)}</span>
+            <h3 class="piece-name" style="font-size:1.5rem; margin-block-end:0.75rem; cursor:default;">${esc(w.title)}</h3>
+            <p style="font-size:0.9rem; color:var(--text-light-muted); line-height:1.7; margin-block-end:1.25rem;">${esc(w.desc[lang])}</p>
+
+            <div class="spec-table">
+              <div class="spec-row"><span>${t('specDia')}</span><span class="ltr">${esc(smartSpecs.diameter)}</span></div>
+              <div class="spec-row"><span>${t('specBezel')}</span><span class="ltr">${esc(smartSpecs.bezel)}</span></div>
+              <div class="spec-row"><span>${t('specBracelet')}</span><span class="ltr">${esc(smartSpecs.bracelet)}</span></div>
+              <div class="spec-row"><span>${t('specPrice')}</span><span style="color:var(--champagne-light); font-weight:700;">${formatPrice(w.price)}</span></div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+            <button type="button" class="pill-btn-primary" style="flex:1;" ${isSoldOut ? 'disabled' : ''} onclick="closeSpecModal(); addToBag('${esc(w.id)}')">${isSoldOut ? t('soldOutBtn') : t('addToBag')}</button>
+            <a href="${buildWaLink(waMsg)}" target="_blank" rel="noopener noreferrer" class="pill-btn-glass">${t('heroWa')}</a>
+          </div>
+        </div>
+      `;
+      document.getElementById('specModalWrap').classList.add('open');
+    };
+
+    window.closeSpecModal = function () {
+      document.getElementById('specModalWrap').classList.remove('open');
+    };
+
+    document.getElementById('toggleSearchBtn').addEventListener('click', () => {
+      const wrap = document.getElementById('searchBarWrap');
+      wrap.classList.toggle('open');
+      if (wrap.classList.contains('open')) {
+        document.getElementById('liveSearchInput').focus();
+      }
+    });
+
+    window.handleSearch = function (val) {
+      searchQuery = val;
+      renderGallery();
+    };
+
+    window.clearSearch = function () {
+      searchQuery = '';
+      document.getElementById('liveSearchInput').value = '';
+      document.getElementById('searchBarWrap').classList.remove('open');
+      renderGallery();
+    };
+
+    const backdrop = document.getElementById('globalBackdrop');
+    const navDrawer = document.getElementById('navDrawer');
+    const bagDrawer = document.getElementById('bagDrawer');
+
+    window.closeAllDrawers = function () {
+      backdrop.classList.remove('open');
+      navDrawer.classList.remove('open');
+      bagDrawer.classList.remove('open');
+    };
+
+    document.getElementById('openMenuBtn').addEventListener('click', () => {
+      closeAllDrawers();
+      backdrop.classList.add('open');
+      navDrawer.classList.add('open');
+    });
+
+    document.getElementById('closeMenuBtn').addEventListener('click', closeAllDrawers);
+
+    document.getElementById('openBagBtn').addEventListener('click', () => {
+      closeAllDrawers();
+      renderBag();
+      backdrop.classList.add('open');
+      bagDrawer.classList.add('open');
+    });
+
+    document.getElementById('closeBagBtn').addEventListener('click', closeAllDrawers);
+    backdrop.addEventListener('click', closeAllDrawers);
+
+    window.copyNumber = function (text, btn) {
+      const done = () => {
+        const prev = btn.textContent;
+        btn.textContent = t('copiedBtn');
+        setTimeout(() => { btn.textContent = prev; }, 1500);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    };
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    function updateBagBadge() {
+      const count = bag.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById('bagCountBadge').textContent = count;
+      saveBag();
+    }
+
+    window.addToBag = function (watchId) {
+      const w = findWatchById(watchId);
+      if (!w || (typeof w.stock === 'number' && w.stock <= 0)) return;
+      const found = bag.find((item) => item.id === watchId);
+      if (found) {
+        if (typeof w.stock === 'number' && found.qty >= w.stock) return;
+        found.qty += 1;
+      } else {
+        bag.push({ ...w, qty: 1 });
+      }
+
+      updateBagBadge();
+      closeAllDrawers();
+      renderBag();
+      backdrop.classList.add('open');
+      bagDrawer.classList.add('open');
+    };
+
+    window.updateBagQty = function (watchId, delta) {
+      const idx = bag.findIndex((i) => i.id === watchId);
+      if (idx === -1) return;
+      bag[idx].qty += delta;
+      if (bag[idx].qty <= 0) bag.splice(idx, 1);
+      updateBagBadge();
+      renderBag();
+    };
+
+    function getPaymentPanelHTML(method) {
+      const isAr = lang === 'ar';
+      if (method === 'instapay') {
+        return `
+          <div class="transfer-notice">
+            <strong>${isAr ? 'التحويل عبر إنستا باي (InstaPay)' : 'InstaPay Transfer'}</strong>
+            <p style="color:var(--text-dark-muted);">${isAr ? 'حوّل إجمالي المبلغ إلى الرقم المعتمد التالي:' : 'Transfer total amount to our verified InstaPay number:'}</p>
+            <div class="copy-strip">
+              <span class="ltr" style="font-weight:700; color:var(--rolex-green);">${esc(CONFIG.transferNumber)}</span>
+              <button type="button" class="copy-pill-dark" style="padding-block:0.35rem; font-size:0.74rem;" onclick="copyNumber('${esc(CONFIG.transferNumber)}', this)">${t('copyBtn')}</button>
+            </div>
+            <div class="field">
+              <label>${isAr ? 'عنوان IPA المحوِّل أو رقم العملية' : 'Sender IPA or Reference Number'}</label>
+              <input type="text" id="payRefInput" required placeholder="${isAr ? 'مثال: name@instapay' : 'e.g. name@instapay'}" />
+            </div>
+          </div>
+        `;
+      }
+      if (method === 'wallet') {
+        return `
+          <div class="transfer-notice">
+            <strong>${isAr ? 'محفظة إلكترونية (فودافون / أورنج / اتصالات كاش)' : 'Mobile Cash Wallet Transfer'}</strong>
+            <p style="color:var(--text-dark-muted);">${isAr ? 'حوّل المبلغ إلى الرقم التالي ثم أدخل رقم محفظتك:' : 'Transfer to the number below and enter your sender wallet:'}</p>
+            <div class="copy-strip">
+              <span class="ltr" style="font-weight:700; color:var(--rolex-green);">${esc(CONFIG.transferNumber)}</span>
+              <button type="button" class="copy-pill-dark" style="padding-block:0.35rem; font-size:0.74rem;" onclick="copyNumber('${esc(CONFIG.transferNumber)}', this)">${t('copyBtn')}</button>
+            </div>
+            <div class="field">
+              <label>${isAr ? 'رقم المحفظة المحوِّلة' : 'Sender Wallet Number'}</label>
+              <input type="tel" id="payRefInput" required placeholder="010XXXXXXXX" />
+            </div>
+          </div>
+        `;
+      }
+      if (method === 'visa') {
+        return `
+          <div class="transfer-notice">
+            <strong>${isAr ? 'الدفع بالبطاقة (Visa / Mastercard)' : 'Visa / Mastercard'}</strong>
+            <p style="color:var(--text-dark-muted);">${isAr ? 'بعد تأكيد الطلب سنرسل لك رابط دفع آمن على واتساب. لا تُدخل بيانات البطاقة هنا.' : 'After you confirm, we send a secure payment link on WhatsApp. Never enter card details here.'}</p>
+          </div>
+        `;
+      }
+      return `
+        <div class="transfer-notice">
+          <strong>${isAr ? 'الدفع عند الاستلام (معاينة كاملة)' : 'Cash on Delivery (Full Inspection)'}</strong>
+          <p style="color:var(--text-dark-muted);">${isAr ? 'يحق لك معاينة الساعة ومطابقة المواصفات أمام المندوب قبل سداد المبلغ نقدًا.' : 'Inspect the timepiece in person upon delivery before paying in cash.'}</p>
+        </div>
+      `;
+    }
+
+    window.setPaymentMethod = function (m) {
+      selectedPayment = m;
+      const box = document.getElementById('paymentPanelBox');
+      if (box) box.innerHTML = getPaymentPanelHTML(m);
+    };
+
+    function renderBag() {
+      const body = document.getElementById('bagDrawerBody');
+      if (bag.length === 0) {
+        body.innerHTML = `
+          <div style="text-align:center; padding-block:3.5rem;">
+            <p style="font-size:1.05rem; font-weight:700; margin-block-end:0.4rem;">${t('bagEmptyTitle')}</p>
+            <p style="font-size:0.86rem; color:var(--text-dark-muted); margin-block-end:1.5rem;">${t('bagEmptySub')}</p>
+            <button type="button" class="pill-btn-primary" onclick="closeAllDrawers()">${t('browseBtn')}</button>
+          </div>
+        `;
+        return;
+      }
+
+      const subtotal = bag.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
+      const grandTotal = subtotal + Number(CONFIG.shippingFee || 0);
+      const transferSub = lang === 'ar' ? `تحويل على ${CONFIG.transferNumber}` : `Transfer to ${CONFIG.transferNumber}`;
+
+      const itemsMarkup = bag.map((item) => `
+        <div class="bag-item">
+          ${item.image ? `<img src="${esc(item.image)}" alt="${esc(item.title)}" style="${item.id === 'w-spotlight' ? 'object-position:center 32%;' : ''}" />` : '<div style="inline-size:72px;block-size:72px;background:#060807;"></div>'}
+          <div>
+            <div class="ltr" style="font-weight:600; font-size:0.9rem;">${esc(item.title)}</div>
+            <div style="font-size:0.84rem; font-weight:700; color:var(--rolex-green);">${formatPrice(item.price)}</div>
+            <div class="qty-box">
+              <button type="button" onclick="updateBagQty('${esc(item.id)}', -1)">−</button>
+              <span class="ltr" style="font-size:0.8rem;">${item.qty}</span>
+              <button type="button" onclick="updateBagQty('${esc(item.id)}', 1)">+</button>
+            </div>
+          </div>
+          <button type="button" style="background:transparent; border:none; color:var(--text-dark-muted); cursor:pointer;" onclick="updateBagQty('${esc(item.id)}', -${item.qty})" aria-label="Remove">✕</button>
+        </div>
+      `).join('');
+
+      body.innerHTML = `
+        <div>${itemsMarkup}</div>
+        <form id="ozmoCheckoutForm" class="field-grid" onsubmit="completeOrder(event)">
+          <div id="checkoutErrorBox" class="order-alert" style="display:none;"></div>
+          <div>
+            <div class="checkout-group-title">${t('step1')}</div>
+            <div class="field-grid">
+              <div class="field">
+                <label>${t('lblName')}</label>
+                <input type="text" id="ordName" required placeholder="${t('phName')}" />
+              </div>
+              <div class="field-2col">
+                <div class="field">
+                  <label>${t('lblPhone')}</label>
+                  <input type="tel" id="ordPhone" required placeholder="010XXXXXXXX" />
+                </div>
+                <div class="field">
+                  <label>${t('lblCity')}</label>
+                  <select id="ordCity">
+                    <option value="القاهرة">القاهرة • Cairo</option>
+                    <option value="الجيزة">الجيزة • Giza</option>
+                    <option value="الإسكندرية">الإسكندرية • Alexandria</option>
+                    <option value="البحيرة">البحيرة • Beheira</option>
+                    <option value="الدقهلية">الدقهلية • Dakahlia</option>
+                    <option value="محافظة أخرى">محافظة أخرى • Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label>${t('lblAddress')}</label>
+                <input type="text" id="ordAddress" required placeholder="${t('phAddress')}" />
+              </div>
+              <div class="field">
+                <label>${t('lblNotes')}</label>
+                <input type="text" id="ordNotes" placeholder="${t('phNotes')}" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="checkout-group-title">${t('step2')}</div>
+            <div class="pay-grid">
+              <label class="pay-radio">
+                <input type="radio" name="pm" value="instapay" ${selectedPayment === 'instapay' ? 'checked' : ''} onchange="setPaymentMethod('instapay')" />
+                <div class="pay-box"><strong>${t('payInsta')}</strong><span>${esc(transferSub)}</span></div>
+              </label>
+              <label class="pay-radio">
+                <input type="radio" name="pm" value="wallet" ${selectedPayment === 'wallet' ? 'checked' : ''} onchange="setPaymentMethod('wallet')" />
+                <div class="pay-box"><strong>${t('payWallet')}</strong><span>${esc(transferSub)}</span></div>
+              </label>
+              <label class="pay-radio">
+                <input type="radio" name="pm" value="visa" ${selectedPayment === 'visa' ? 'checked' : ''} onchange="setPaymentMethod('visa')" />
+                <div class="pay-box"><strong>${t('payVisa')}</strong><span>${t('payVisaSub')}</span></div>
+              </label>
+              <label class="pay-radio">
+                <input type="radio" name="pm" value="cod" ${selectedPayment === 'cod' ? 'checked' : ''} onchange="setPaymentMethod('cod')" />
+                <div class="pay-box"><strong>${t('payCod')}</strong><span>${t('payCodSub')}</span></div>
+              </label>
+            </div>
+          </div>
+
+          <div id="paymentPanelBox">${getPaymentPanelHTML(selectedPayment)}</div>
+
+          <div class="summary-box">
+            <div class="summary-line"><span>${t('subtotal')}</span><span>${formatPrice(subtotal)}</span></div>
+            <div class="summary-line"><span>${t('shipping')}</span><span>${formatPrice(CONFIG.shippingFee)}</span></div>
+            <div class="summary-line total"><span>${t('grandTotal')}</span><span>${formatPrice(grandTotal)}</span></div>
+          </div>
+
+          <button type="submit" id="confirmOrderBtn" class="pill-btn-primary" style="inline-size:100%; padding-block:0.95rem;">${t('confirmOrder')}</button>
+        </form>
+      `;
+    }
+
+    function showCheckoutError(msg) {
+      const box = document.getElementById('checkoutErrorBox');
+      if (!box) return;
+      box.textContent = msg;
+      box.style.display = 'block';
+    }
+
+    window.completeOrder = async function (e) {
+      e.preventDefault();
+      if (!Array.isArray(bag) || bag.length === 0) return;
+
+      const isAr = lang === 'ar';
+      const name = document.getElementById('ordName').value.trim();
+      const phone = document.getElementById('ordPhone').value.trim();
+      const governorate = document.getElementById('ordCity').value.trim();
+      const addressDetails = document.getElementById('ordAddress').value.trim();
+      const notes = (document.getElementById('ordNotes')?.value || '').trim();
+      const refInput = document.getElementById('payRefInput');
+      const payRef = refInput ? refInput.value.trim() : '';
+
+      if (!name || !phone || !addressDetails) {
+        showCheckoutError(isAr ? 'يرجى استكمال الاسم ورقم الموبايل والعنوان بالتفصيل.' : 'Please fill in name, mobile number, and street address.');
+        return;
+      }
+
+      if ((selectedPayment === 'instapay' || selectedPayment === 'wallet') && !payRef) {
+        showCheckoutError(isAr ? 'يرجى إدخال عنوان IPA أو رقم التحويل/المحفظة.' : 'Please enter your sender IPA or wallet transfer reference.');
+        return;
+      }
+
+      const submitBtn = document.getElementById('confirmOrderBtn');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = t('submittingOrder');
+      }
+
+      let payNote = '';
+      if (selectedPayment === 'instapay') payNote = `InstaPay -> ${CONFIG.transferNumber} (${payRef})`;
+      else if (selectedPayment === 'wallet') payNote = `Wallet -> ${CONFIG.transferNumber} (${payRef})`;
+      else if (selectedPayment === 'visa') payNote = 'Card - payment link requested';
+      else payNote = 'Cash on Delivery';
+
+      const combinedNotes = [notes, payRef ? `Ref: ${payRef}` : ''].filter(Boolean).join(' | ');
+      const fallbackSubtotal = bag.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
+      const fallbackShipping = Number(CONFIG.shippingFee || 0);
+      const fallbackTotal = fallbackSubtotal + fallbackShipping;
+      const itemsSnapshot = [...bag];
+
+      const saved = await persistOrderToSupabase({
+        customerName: name,
+        customerPhone: phone,
+        governorate: governorate,
+        city: governorate,
+        addressDetails: addressDetails,
+        notes: combinedNotes,
+        paymentMethod: selectedPayment,
+        couponCode: null,
+        bagItems: itemsSnapshot,
+        fallbackSubtotal,
+        fallbackShipping,
+        fallbackTotal
+      });
+
+      if (!saved.ok) {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = t('confirmOrder');
+        }
+        showCheckoutError(
+          isAr
+            ? `تعذر تسجيل الطلب حاليًا: ${saved.error || 'حاول مرة أخرى'}`
+            : `Could not place order: ${saved.error || 'Please try again'}`
+        );
+        return;
+      }
+
+      const orderNumber = saved.orderNumber || ('OZMO-' + Date.now().toString(36).slice(-5).toUpperCase());
+      const finalTotal = Number(saved.totalAmount ?? fallbackTotal);
+      const itemsText = itemsSnapshot.map((i) => `- ${i.title} (${i.ref}) x${i.qty} = ${Number(i.price || 0) * Number(i.qty || 1)} EGP`).join('\n');
+
+      const waReceipt = [
+        `New Order — OZMO`,
+        `Order ID: #${orderNumber}`,
+        `Customer: ${name}`,
+        `Phone: ${phone}`,
+        `Address: ${governorate} - ${addressDetails}`,
+        combinedNotes ? `Notes: ${combinedNotes}` : '',
+        `Payment: ${payNote}`,
+        `--- Watches ---`,
+        itemsText,
+        `Shipping: ${fallbackShipping} EGP`,
+        `Total: ${finalTotal} EGP`
+      ].filter(Boolean).join('\n');
+
+      bag = [];
+      updateBagBadge();
+
+      document.getElementById('bagDrawerBody').innerHTML = `
+        <div style="background:#ffffff; border:1px solid var(--rolex-green); padding:1.5rem; display:grid; gap:1rem;">
+          <span style="display:inline-block; background:var(--rolex-green); color:#fff; font-size:0.75rem; font-weight:600; padding:0.25rem 0.75rem; border-radius:999px; inline-size:fit-content;">
+            ${isAr ? 'تم تسجيل الطلب بنجاح' : 'Order Registered'}
+          </span>
+          <h3 class="ltr" style="font-size:1.25rem;">#${esc(orderNumber)}</h3>
+          <p style="font-size:0.86rem; color:var(--text-dark-muted);">
+            ${isAr
+              ? `شكرًا لك يا <strong>${esc(name)}</strong>. تم تسجيل طلبك واضغط بالأسفل لإرسال الفاتورة وإيصال التحويل إلى واتساب الطلبات (<span class="ltr">${esc(CONFIG.orderPhoneDisplay.replace(/\s+/g, ''))}</span>).`
+              : `Thank you, <strong>${esc(name)}</strong>. Your order is recorded; click below to send your invoice directly to our WhatsApp line (<span class="ltr">${esc(CONFIG.orderPhoneDisplay.replace(/\s+/g, ''))}</span>).`}
+          </p>
+          <a href="${buildWaLink(waReceipt)}" target="_blank" rel="noopener noreferrer" class="pill-btn-primary" style="inline-size:100%;">
+            ${isAr ? `إرسال الفاتورة على واتساب (${esc(CONFIG.orderPhoneDisplay.replace(/\s+/g, ''))})` : `Send Invoice via WhatsApp (${esc(CONFIG.orderPhoneDisplay.replace(/\s+/g, ''))})`}
+          </a>
+          <button type="button" class="copy-pill-dark" onclick="closeAllDrawers()" style="inline-size:100%; padding-block:0.75rem;">
+            ${isAr ? 'العودة للمتجر' : 'Back to Boutique'}
+          </button>
+        </div>
+      `;
+    };
+
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+    function saveBag() {
+      try { localStorage.setItem('ozmo_bag', JSON.stringify(bag.map((i) => ({ id: i.id, qty: i.qty })))); } catch (e) {}
+    }
+    function loadBag() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('ozmo_bag') || '[]');
+        bag = saved.map((r) => { const w = findWatchById(r.id); return w && r.qty > 0 ? { ...w, qty: r.qty } : null; }).filter(Boolean);
+      } catch (e) { bag = []; }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeAllDrawers(); closeSpecModal(); closeExchangeModal(); }
+    });
+
+    let fieldUid = 0;
+    const linkLabels = (root) => root.querySelectorAll('.field').forEach((f) => {
+      const l = f.querySelector('label'), c = f.querySelector('input, select, textarea');
+      if (l && c) { if (!c.id) c.id = 'fld' + (++fieldUid); l.htmlFor = c.id; }
+    });
+    ['bagDrawerBody', 'exchangeModalCard'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) new MutationObserver(() => linkLabels(el)).observe(el, { childList: true, subtree: true });
+    });
+
+    loadBag();
+    applyTranslations();
+    updateBagBadge();
+    syncSettingsFromSupabase();
+    syncProductsFromSupabase();
+  </script>
+</body>
+</html>
